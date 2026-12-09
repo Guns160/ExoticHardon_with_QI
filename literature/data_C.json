@@ -1,0 +1,496 @@
+{
+  "channel": "C",
+  "title": "e+e- -> Lambda_c+ Lambda_c-bar electromagnetic form factors, transverse polarization, and VMD parameterization",
+  "extracted_at": "2026-12-09",
+  "extraction_method": "Direct verbatim extraction from arXiv LaTeX e-print source files",
+  "papers": {
+    "2508.11400": {
+      "arxiv_id": "2508.11400",
+      "source_url": "https://arxiv.org/abs/2508.11400",
+      "eprint_source_file": "draft.tex",
+      "collaboration": "BESIII Collaboration",
+      "title": "Production and Decay Dynamics of the Charmed Baryon Lambda_c+ in e+e- Annihilations near Threshold",
+      "journal_ref": "Phys. Rev. X 16, 031058 (2026)",
+      "doi": "10.1103/5v2c-55m1",
+      "integrated_luminosity_fb_inv": 6.4,
+      "n_energy_points": 13,
+      "energy_range_MeV": [4600, 4951],
+      "tag_method": "single_tag (5 channels: Lambda_c+ -> p K_S^0, Lambda pi+, Sigma^0 pi+, Sigma^+ pi^0, and p K^- pi^+)",
+      "overall_polarization_significance": "> 10 sigma",
+      "conventions_and_errata": {
+        "theta_0_definition": "Polar angle between the positron (e+) beam direction and the Lambda_c+ momentum in the e+e- c.m. frame (draft.tex lines 91, 313).",
+        "polarization_formula": "P_B^y(cos theta_0) = [sqrt(1 - alpha_0^2) / (1 + alpha_0 cos^2 theta_0)] * sin(theta_0) cos(theta_0) sin(Delta_Phi) (Eq. hel:pt, line 83).",
+        "rms_polarization_definition": "<|P_y|^2> = (3/2) * integral_{-1}^{1} |P_y(cos theta_0)|^2 * [(1 + alpha_0 cos^2 theta_0)/(3 + alpha_0)] d(cos theta_0) (line 129).",
+        "Delta_Phi_definition": "Delta_Phi = arg(G_M) - arg(G_E) (line 81). NOTE: opposite sign convention from Chen et al. arXiv:2407.19445 which uses G_E/G_M = |G_E/G_M| exp(i Delta_Phi) => arg(G_E) - arg(G_M)!",
+        "alpha_0_prose_typo_warning": "CRITICAL SIGN NOTE: Lines 81 and 131 of 2508.11400 draft.tex print alpha_0 = (|G_E|^2(1-v^2) - |G_M|^2) / (|G_E|^2(1-v^2) + |G_M|^2), which has the numerator inverted relative to standard convention and relative to their own Table II! Table II (tab:PT) directly compares their alpha_0 (e.g. -0.226 at 4600 MeV, +0.746 at 4951 MeV) with BESIII PRL 131, 191901 (2023) [2307.07316] where alpha = (|G_M|^2 - |G_E|^2(1-v^2)) / (|G_M|^2 + |G_E|^2(1-v^2)) = (1 - kappa R^2)/(1 + kappa R^2), kappa = 4 m_Lc^2 / s = 1 - v^2, R = |G_E/G_M|. Thus the tabulated numerical alpha_0 values in 2508.11400 obey alpha_0 = (1 - kappa R^2)/(1 + kappa R^2), NOT the inverted prose formula.",
+        "sign_of_sin_Delta_Phi": "All 13 measured values of sin(Delta_Phi) in Table II (tab:PT) are negative."
+      },
+      "missing_or_gap": {
+        "cos_Delta_Phi_and_quadrant_ambiguity": "GENUINELY_UNPUBLISHED_GAP: Because 2508.11400 employs a single-tag analysis (Eqs. hel:formulalmdpi and eq:lhcb-decay-rate), the joint angular distribution depends ONLY on alpha_0 and sin(Delta_Phi), NOT on cos(Delta_Phi). Therefore cos(Delta_Phi) = +/- sqrt(1 - sin^2(Delta_Phi)) (i.e. Delta_Phi vs pi - Delta_Phi branch) is genuinely unmeasured; double-tag spin correlations are required to resolve it.",
+        "R_GE_GM_numerical_table": "NOT_TABULATED_IN_2508.11400 (only plotted in Fig. CompGeGm2.pdf; exact R = |G_E/G_M| is deterministically derived from alpha_0 via R = sqrt((1 - alpha_0) / (kappa * (1 + alpha_0))) with kappa = 4 m_Lc^2 / s).",
+        "cross_sections": "NOT_MEASURED_IN_2508.11400 (available in 2307.07316 and 1710.00150)."
+      },
+      "table_II_PT_13_energy_points": [
+        {
+          "sqrt_s_MeV_nominal": 4600,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.5995,
+          "alpha_0_prev": {"val": -0.20, "stat": 0.04, "syst": 0.02},
+          "alpha_0": {"val": -0.226, "stat": 0.030, "syst": 0.004},
+          "sin_Delta_Phi": {"val": -0.098, "stat": 0.069, "syst": 0.009},
+          "significance_sigma": 2.2,
+          "Py_rms_percent": {"val": 3.81, "stat_plus": 2.66, "stat_minus": 2.41, "syst": 0.23}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4612,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.6119,
+          "alpha_0_prev": {"val": -0.26, "stat": 0.09, "syst": 0.01},
+          "alpha_0": {"val": -0.163, "stat": 0.082, "syst": 0.012},
+          "sin_Delta_Phi": {"val": -0.139, "stat": 0.160, "syst": 0.033},
+          "significance_sigma": 1.1,
+          "Py_rms_percent": {"val": 5.34, "stat_plus": 5.84, "stat_minus": 3.68, "syst": 0.92}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4628,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.6280,
+          "alpha_0_prev": {"val": -0.21, "stat": 0.04, "syst": 0.01},
+          "alpha_0": {"val": -0.181, "stat": 0.038, "syst": 0.001},
+          "sin_Delta_Phi": {"val": -0.368, "stat": 0.077, "syst": 0.011},
+          "significance_sigma": 6.8,
+          "Py_rms_percent": {"val": 14.19, "stat": 2.96, "syst": 0.42}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4641,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.6409,
+          "alpha_0_prev": {"val": -0.09, "stat": 0.05, "syst": 0.01},
+          "alpha_0": {"val": -0.060, "stat": 0.039, "syst": 0.004},
+          "sin_Delta_Phi": {"val": -0.386, "stat": 0.067, "syst": 0.014},
+          "significance_sigma": 7.5,
+          "Py_rms_percent": {"val": 14.41, "stat": 2.49, "syst": 0.34}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4661,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.6612,
+          "alpha_0_prev": {"val": -0.02, "stat": 0.05, "syst": 0.01},
+          "alpha_0": {"val": 0.008, "stat": 0.044, "syst": 0.003},
+          "sin_Delta_Phi": {"val": -0.484, "stat": 0.079, "syst": 0.018},
+          "significance_sigma": 8.6,
+          "Py_rms_percent": {"val": 17.63, "stat": 2.85, "syst": 0.22}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4682,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.6819,
+          "alpha_0_prev": {"val": 0.15, "stat": 0.03, "syst": 0.01},
+          "alpha_0": {"val": 0.102, "stat": 0.029, "syst": 0.003},
+          "sin_Delta_Phi": {"val": -0.482, "stat": 0.048, "syst": 0.019},
+          "significance_sigma": 14.1,
+          "Py_rms_percent": {"val": 16.86, "stat": 1.63, "syst": 0.28}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4699,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.6988,
+          "alpha_0_prev": {"val": 0.34, "stat": 0.07, "syst": 0.01},
+          "alpha_0": {"val": 0.305, "stat": 0.055, "syst": 0.010},
+          "sin_Delta_Phi": {"val": -0.524, "stat": 0.098, "syst": 0.025},
+          "significance_sigma": 7.2,
+          "Py_rms_percent": {"val": 16.35, "stat": 2.98, "syst": 0.37}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4740,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.7397,
+          "alpha_0_prev": {"val": 0.49, "stat": 0.16, "syst": 0.03},
+          "alpha_0": {"val": 0.358, "stat": 0.126, "syst": 0.009},
+          "sin_Delta_Phi": {"val": -0.074, "stat": 0.189, "syst": 0.015},
+          "significance_sigma": 0.3,
+          "Py_rms_percent": {"val": 2.22, "stat_plus": 5.10, "stat_minus": 1.52, "syst": 0.45}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4750,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.7500,
+          "alpha_0_prev": {"val": 0.42, "stat": 0.10, "syst": 0.01},
+          "alpha_0": {"val": 0.347, "stat": 0.079, "syst": 0.005},
+          "sin_Delta_Phi": {"val": -0.318, "stat": 0.135, "syst": 0.018},
+          "significance_sigma": 3.2,
+          "Py_rms_percent": {"val": 9.64, "stat_plus": 4.02, "stat_minus": 4.04, "syst": 0.51}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4781,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.7805,
+          "alpha_0_prev": {"val": 0.17, "stat": 0.07, "syst": 0.01},
+          "alpha_0": {"val": 0.157, "stat": 0.062, "syst": 0.008},
+          "sin_Delta_Phi": {"val": -0.380, "stat": 0.114, "syst": 0.025},
+          "significance_sigma": 5.1,
+          "Py_rms_percent": {"val": 12.94, "stat_plus": 3.79, "stat_minus": 3.86, "syst": 0.44}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4843,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.8431,
+          "alpha_0_prev": {"val": 0.38, "stat": 0.10, "syst": 0.01},
+          "alpha_0": {"val": 0.282, "stat": 0.089, "syst": 0.020},
+          "sin_Delta_Phi": {"val": -0.375, "stat": 0.140, "syst": 0.032},
+          "significance_sigma": 3.6,
+          "Py_rms_percent": {"val": 11.87, "stat_plus": 4.35, "stat_minus": 4.39, "syst": 0.91}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4918,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.9180,
+          "alpha_0_prev": {"val": 0.62, "stat": 0.17, "syst": 0.01},
+          "alpha_0": {"val": 0.609, "stat": 0.152, "syst": 0.019},
+          "sin_Delta_Phi": {"val": -0.420, "stat": 0.248, "syst": 0.022},
+          "significance_sigma": 1.9,
+          "Py_rms_percent": {"val": 9.95, "stat_plus": 5.33, "stat_minus": 5.55, "syst": 0.34}
+        },
+        {
+          "sqrt_s_MeV_nominal": 4951,
+          "sqrt_s_GeV_precise_from_2307_07316": 4.9509,
+          "alpha_0_prev": {"val": 0.63, "stat": 0.21, "syst": 0.01},
+          "alpha_0": {"val": 0.746, "stat": 0.183, "syst": 0.009},
+          "sin_Delta_Phi": {"val": -0.618, "stat": 0.326, "syst": 0.050},
+          "significance_sigma": 1.7,
+          "Py_rms_percent": {"val": 11.81, "stat_plus": 6.10, "stat_minus": 6.72, "syst": 0.97}
+        }
+      ],
+      "decay_asymmetry_parameters_CP_conserving_table_III": {
+        "p_KS0": {"alpha_BP": {"val": -0.914, "stat_plus": 0.132, "stat_minus": 0.086, "syst": 0.030}},
+        "Lambda_pi+": {
+          "alpha_BP": {"val": -0.789, "stat": 0.032, "syst": 0.011},
+          "Delta_BP_rad": {"val": 0.638, "stat": 0.444, "syst": 0.015},
+          "beta_BP": {"val": 0.366, "stat_plus": 0.173, "stat_minus": 0.246, "syst": 0.011},
+          "gamma_BP": {"val": 0.493, "stat_plus": 0.103, "stat_minus": 0.202, "syst": 0.013},
+          "Delta_S_rad": {"val": 2.71, "stat_plus": 0.28, "stat_minus": 0.17, "syst": 0.02}
+        },
+        "Sigma0_pi+": {
+          "alpha_BP": {"val": -0.499, "stat": 0.079, "syst": 0.010},
+          "Delta_BP_rad": {"val": 1.083, "stat": 0.634, "syst": 0.027}
+        },
+        "Sigma+_pi0": {
+          "alpha_BP": {"val": -0.590, "stat": 0.049, "syst": 0.023},
+          "Delta_BP_rad": {"val": 1.898, "stat": 0.602, "syst": 0.044}
+        }
+      }
+    },
+    "2307.07316": {
+      "arxiv_id": "2307.07316",
+      "journal_ref": "Phys. Rev. Lett. 131, 191901 (2023)",
+      "source_url": "https://arxiv.org/abs/2307.07316",
+      "eprint_source_files": ["draft.tex", "predata.tex"],
+      "collaboration": "BESIII Collaboration",
+      "title": "Measurement of the Energy-Dependent Electromagnetic Form Factors of a Charmed Baryon",
+      "conventions": {
+        "theta_definition": "Angle between momenta of Lambda_c+ and positron (e+) in the rest frame of virtual photon (draft.tex line 76).",
+        "angular_distribution": "f(cos theta) = N_0 (1 + alpha_Lc cos^2 theta)",
+        "alpha_Lc_formula": "alpha_Lc = (1 - kappa R^2) / (1 + kappa R^2), where kappa = 4 m_Lc^2 / s = 1 - beta^2, R = |G_E/G_M| (line 246).",
+        "G_eff_formula": "G_eff = sqrt(sigma / [(sigma_0 / 3) * (1 + kappa/2)]), sigma_0 = 4 pi alpha^2 beta C / s (line 223).",
+        "oscillation_fit_R": "|G_E/G_M|(s) = (1 / (1 + omega^2/r_0)) * [1 + r_1 exp(-r_2 omega) sin(r_3 omega)], omega = sqrt(s) - 2 m_Lc, r_3 = (32 +/- 1) GeV^-1 (Eq. fitcrosecs, lines 275-279).",
+        "DT_BR_pKpi_avg": {"val_percent": 6.66, "stat_percent": 0.22, "syst_percent": 0.05},
+        "total_DT_yield": {"val": 1007, "stat": 32}
+      },
+      "note_on_16_points": "Main Table I lists 12 new energy points (A-L: 4.6119 to 4.9509 GeV). predata.tex ALSO contains the 4 re-evaluated near-threshold points (M-P: 4.5745, 4.5800, 4.5900, 4.5995 GeV, from Supplemental Material) updated with the DT method! Note that alpha_Lc and R at 4.5745 and 4.5995 in predata.tex are the re-evaluated pKpi-mode values (M and P), whereas lines 206-210 give the original 1710.00150 10-mode values (-0.13 and -0.20).",
+      "all_16_energy_points": [
+        {
+          "label": "M (re-evaluated near-threshold, SupMat)",
+          "sqrt_s_GeV": 4.5745,
+          "luminosity_pb_inv": 48.9,
+          "f_ISR": 0.445,
+          "sigma_Born_pb": {"val": 241.0, "stat": 13.0, "syst": 45.0},
+          "G_eff_1e_2": {"val": 99.0, "stat": 3.0, "syst": 9.0},
+          "alpha_Lc_pkpi": {"val": -0.25, "stat": 0.14, "syst": 0.73},
+          "R_GE_GM_pkpi": {"val": 1.29, "stat": 0.19, "syst": 0.70},
+          "GM_1e_2": {"val": 88.8, "stat": 10.9, "syst": 17.0},
+          "GE_1e_2": {"val": 115.0, "stat": 4.6, "syst": 64.4}
+        },
+        {
+          "label": "N (re-evaluated near-threshold, SupMat)",
+          "sqrt_s_GeV": 4.5800,
+          "luminosity_pb_inv": 8.84,
+          "f_ISR": 0.661,
+          "sigma_Born_pb": {"val": 191.0, "stat": 23.0, "syst": 7.0},
+          "G_eff_1e_2": {"val": 67.0, "stat": 4.0, "syst": 1.0},
+          "alpha_Lc_pkpi": null,
+          "R_GE_GM_pkpi": null,
+          "GM_1e_2": null,
+          "GE_1e_2": null
+        },
+        {
+          "label": "O (re-evaluated near-threshold, SupMat)",
+          "sqrt_s_GeV": 4.5900,
+          "luminosity_pb_inv": 8.49,
+          "f_ISR": 0.714,
+          "sigma_Born_pb": {"val": 237.0, "stat": 25.0, "syst": 9.0},
+          "G_eff_1e_2": {"val": 63.0, "stat": 3.0, "syst": 1.0},
+          "alpha_Lc_pkpi": null,
+          "R_GE_GM_pkpi": null,
+          "GM_1e_2": null,
+          "GE_1e_2": null
+        },
+        {
+          "label": "P (re-evaluated near-threshold, SupMat)",
+          "sqrt_s_GeV": 4.5995,
+          "luminosity_pb_inv": 586.9,
+          "f_ISR": 0.7428,
+          "sigma_Born_pb": {"val": 215.8, "stat": 2.9, "syst": 7.3},
+          "G_eff_1e_2": {"val": 54.3, "stat": 0.4, "syst": 0.9},
+          "alpha_Lc_pkpi": {"val": -0.23, "stat": 0.04, "syst": 0.01},
+          "R_GE_GM_pkpi": {"val": 1.27, "stat": 0.05, "syst": 0.02},
+          "GM_1e_2": {"val": 49.5, "stat": 1.6, "syst": 1.7},
+          "GE_1e_2": {"val": 62.8, "stat": 0.7, "syst": 2.1}
+        },
+        {
+          "label": "A (Table I)",
+          "sqrt_s_GeV": 4.6119,
+          "luminosity_pb_inv": 103.7,
+          "f_ISR": 0.7657,
+          "sigma_Born_pb": {"val": 208.4, "stat": 6.9, "syst": 7.0},
+          "G_eff_1e_2": {"val": 49.2, "stat": 0.8, "syst": 0.8},
+          "alpha_Lc": {"val": -0.26, "stat": 0.09, "syst": 0.01},
+          "R_GE_GM": {"val": 1.31, "stat": 0.12, "syst": 0.01},
+          "GM_1e_2": {"val": 43.5, "stat": 3.3, "syst": 1.5},
+          "GE_1e_2": {"val": 57.1, "stat": 1.4, "syst": 2.0}
+        },
+        {
+          "label": "B (Table I)",
+          "sqrt_s_GeV": 4.6280,
+          "luminosity_pb_inv": 521.5,
+          "f_ISR": 0.7868,
+          "sigma_Born_pb": {"val": 206.4, "stat": 3.1, "syst": 6.9},
+          "G_eff_1e_2": {"val": 45.5, "stat": 0.3, "syst": 0.8},
+          "alpha_Lc": {"val": -0.21, "stat": 0.04, "syst": 0.01},
+          "R_GE_GM": {"val": 1.25, "stat": 0.06, "syst": 0.01},
+          "GM_1e_2": {"val": 41.8, "stat": 1.5, "syst": 1.5},
+          "GE_1e_2": {"val": 52.1, "stat": 0.7, "syst": 1.8}
+        },
+        {
+          "label": "C (Table I)",
+          "sqrt_s_GeV": 4.6409,
+          "luminosity_pb_inv": 551.6,
+          "f_ISR": 0.8001,
+          "sigma_Born_pb": {"val": 205.1, "stat": 3.0, "syst": 6.9},
+          "G_eff_1e_2": {"val": 43.4, "stat": 0.3, "syst": 0.7},
+          "alpha_Lc": {"val": -0.09, "stat": 0.05, "syst": 0.01},
+          "R_GE_GM": {"val": 1.11, "stat": 0.05, "syst": 0.01},
+          "GM_1e_2": {"val": 41.8, "stat": 1.4, "syst": 1.4},
+          "GE_1e_2": {"val": 46.5, "stat": 0.7, "syst": 1.6}
+        },
+        {
+          "label": "D (Table I)",
+          "sqrt_s_GeV": 4.6612,
+          "luminosity_pb_inv": 529.4,
+          "f_ISR": 0.8193,
+          "sigma_Born_pb": {"val": 200.3, "stat": 2.9, "syst": 6.8},
+          "G_eff_1e_2": {"val": 40.6, "stat": 0.3, "syst": 0.7},
+          "alpha_Lc": {"val": -0.02, "stat": 0.05, "syst": 0.01},
+          "R_GE_GM": {"val": 1.04, "stat": 0.05, "syst": 0.01},
+          "GM_1e_2": {"val": 40.2, "stat": 1.4, "syst": 1.4},
+          "GE_1e_2": {"val": 41.7, "stat": 0.7, "syst": 1.4}
+        },
+        {
+          "label": "E (Table I)",
+          "sqrt_s_GeV": 4.6819,
+          "luminosity_pb_inv": 1667.4,
+          "f_ISR": 0.8422,
+          "sigma_Born_pb": {"val": 188.1, "stat": 1.6, "syst": 6.3},
+          "G_eff_1e_2": {"val": 37.7, "stat": 0.2, "syst": 0.6},
+          "alpha_Lc": {"val": 0.15, "stat": 0.03, "syst": 0.01},
+          "R_GE_GM": {"val": 0.88, "stat": 0.03, "syst": 0.01},
+          "GM_1e_2": {"val": 39.2, "stat": 0.8, "syst": 1.3},
+          "GE_1e_2": {"val": 34.4, "stat": 0.5, "syst": 1.2}
+        },
+        {
+          "label": "F (Table I)",
+          "sqrt_s_GeV": 4.6988,
+          "luminosity_pb_inv": 535.5,
+          "f_ISR": 0.8668,
+          "sigma_Born_pb": {"val": 172.3, "stat": 2.7, "syst": 6.0},
+          "G_eff_1e_2": {"val": 35.1, "stat": 0.3, "syst": 0.6},
+          "alpha_Lc": {"val": 0.34, "stat": 0.07, "syst": 0.01},
+          "R_GE_GM": {"val": 0.72, "stat": 0.06, "syst": 0.01},
+          "GM_1e_2": {"val": 38.2, "stat": 1.4, "syst": 1.3},
+          "GE_1e_2": {"val": 27.6, "stat": 1.2, "syst": 1.0}
+        },
+        {
+          "label": "G (Table I)",
+          "sqrt_s_GeV": 4.7397,
+          "luminosity_pb_inv": 163.9,
+          "f_ISR": 0.9300,
+          "sigma_Born_pb": {"val": 123.5, "stat": 4.2, "syst": 5.0},
+          "G_eff_1e_2": {"val": 28.2, "stat": 0.5, "syst": 0.6},
+          "alpha_Lc": {"val": 0.49, "stat": 0.16, "syst": 0.03},
+          "R_GE_GM": {"val": 0.61, "stat": 0.13, "syst": 0.02},
+          "GM_1e_2": {"val": 31.4, "stat": 2.4, "syst": 1.3},
+          "GE_1e_2": {"val": 19.2, "stat": 2.6, "syst": 1.0}
+        },
+        {
+          "label": "H (Table I)",
+          "sqrt_s_GeV": 4.7500,
+          "luminosity_pb_inv": 366.6,
+          "f_ISR": 0.9072,
+          "sigma_Born_pb": {"val": 128.5, "stat": 2.8, "syst": 4.4},
+          "G_eff_1e_2": {"val": 28.5, "stat": 0.3, "syst": 0.5},
+          "alpha_Lc": {"val": 0.42, "stat": 0.10, "syst": 0.01},
+          "R_GE_GM": {"val": 0.66, "stat": 0.08, "syst": 0.01},
+          "GM_1e_2": {"val": 31.4, "stat": 1.6, "syst": 1.1},
+          "GE_1e_2": {"val": 20.8, "stat": 1.5, "syst": 0.8}
+        },
+        {
+          "label": "I (Table I)",
+          "sqrt_s_GeV": 4.7805,
+          "luminosity_pb_inv": 511.5,
+          "f_ISR": 0.9185,
+          "sigma_Born_pb": {"val": 124.0, "stat": 2.4, "syst": 4.2},
+          "G_eff_1e_2": {"val": 27.2, "stat": 0.3, "syst": 0.5},
+          "alpha_Lc": {"val": 0.17, "stat": 0.07, "syst": 0.01},
+          "R_GE_GM": {"val": 0.88, "stat": 0.07, "syst": 0.01},
+          "GM_1e_2": {"val": 28.2, "stat": 1.2, "syst": 1.0},
+          "GE_1e_2": {"val": 24.8, "stat": 0.9, "syst": 0.9}
+        },
+        {
+          "label": "J (Table I)",
+          "sqrt_s_GeV": 4.8431,
+          "luminosity_pb_inv": 525.2,
+          "f_ISR": 0.9662,
+          "sigma_Born_pb": {"val": 84.8, "stat": 2.0, "syst": 2.9},
+          "G_eff_1e_2": {"val": 21.6, "stat": 0.3, "syst": 0.4},
+          "alpha_Lc": {"val": 0.38, "stat": 0.10, "syst": 0.01},
+          "R_GE_GM": {"val": 0.71, "stat": 0.09, "syst": 0.01},
+          "GM_1e_2": {"val": 23.4, "stat": 1.3, "syst": 0.8},
+          "GE_1e_2": {"val": 16.7, "stat": 1.2, "syst": 0.6}
+        },
+        {
+          "label": "K (Table I)",
+          "sqrt_s_GeV": 4.9180,
+          "luminosity_pb_inv": 207.8,
+          "f_ISR": 0.9583,
+          "sigma_Born_pb": {"val": 98.1, "stat": 3.3, "syst": 3.5},
+          "G_eff_1e_2": {"val": 22.4, "stat": 0.4, "syst": 0.4},
+          "alpha_Lc": {"val": 0.62, "stat": 0.17, "syst": 0.01},
+          "R_GE_GM": {"val": 0.52, "stat": 0.15, "syst": 0.01},
+          "GM_1e_2": {"val": 25.3, "stat": 1.9, "syst": 0.9},
+          "GE_1e_2": {"val": 13.2, "stat": 2.7, "syst": 0.5}
+        },
+        {
+          "label": "L (Table I)",
+          "sqrt_s_GeV": 4.9509,
+          "luminosity_pb_inv": 159.3,
+          "f_ISR": 0.9557,
+          "sigma_Born_pb": {"val": 89.6, "stat": 3.6, "syst": 3.1},
+          "G_eff_1e_2": {"val": 21.2, "stat": 0.4, "syst": 0.4},
+          "alpha_Lc": {"val": 0.63, "stat": 0.21, "syst": 0.01},
+          "R_GE_GM": {"val": 0.52, "stat": 0.18, "syst": 0.01},
+          "GM_1e_2": {"val": 24.1, "stat": 2.2, "syst": 0.9},
+          "GE_1e_2": {"val": 12.5, "stat": 3.1, "syst": 0.5}
+        }
+      ],
+      "missing_or_gap": {
+        "Delta_Phi_and_Py": "GENUINELY_UNPUBLISHED_GAP in 2307.07316 (polar-angle only; polarization/phase measured later in 2508.11400)."
+      }
+    },
+    "1710.00150": {
+      "arxiv_id": "1710.00150",
+      "journal_ref": "Phys. Rev. Lett. 120, 132001 (2018)",
+      "source_url": "https://arxiv.org/abs/1710.00150",
+      "eprint_source_files": ["draft.tex", "predef.tex"],
+      "collaboration": "BESIII Collaboration",
+      "title": "Precision measurement of the e+e- -> Lambda_c+ Lambda_c-bar cross section near threshold",
+      "method": "Single-tag weighted average of 10 Cabibbo-favored hadronic decay modes (20 charge-conjugate modes total)",
+      "table_III_and_IV_4_energy_points": [
+        {
+          "sqrt_s_MeV": 4574.5,
+          "sqrt_s_MeV_err": 0.72,
+          "luminosity_pb_inv": 47.67,
+          "f_ISR": 0.45,
+          "sigma_Born_pb": {"val": 236.0, "stat": 11.0, "syst": 46.0},
+          "alpha_Lc": {"val": -0.13, "stat": 0.12, "syst": 0.08},
+          "R_GE_GM": {"val": 1.14, "stat": 0.14, "syst": 0.07}
+        },
+        {
+          "sqrt_s_MeV": 4580.0,
+          "luminosity_pb_inv": 8.54,
+          "f_ISR": 0.66,
+          "sigma_Born_pb": {"val": 207.0, "stat": 17.0, "syst": 13.0},
+          "alpha_Lc": null,
+          "R_GE_GM": null
+        },
+        {
+          "sqrt_s_MeV": 4590.0,
+          "luminosity_pb_inv": 8.16,
+          "f_ISR": 0.71,
+          "sigma_Born_pb": {"val": 245.0, "stat": 19.0, "syst": 16.0},
+          "alpha_Lc": null,
+          "R_GE_GM": null
+        },
+        {
+          "sqrt_s_MeV": 4599.5,
+          "luminosity_pb_inv": 566.93,
+          "f_ISR": 0.74,
+          "sigma_Born_pb": {"val": 237.0, "stat": 3.0, "syst": 15.0},
+          "alpha_Lc": {"val": -0.20, "stat": 0.04, "syst": 0.02},
+          "R_GE_GM": {"val": 1.23, "stat": 0.05, "syst": 0.03}
+        }
+      ],
+      "missing_or_gap": {
+        "Delta_Phi_and_Py": "GENUINELY_UNPUBLISHED_GAP in 1710.00150 (only Born cross sections and polar-angle alpha_Lc / |G_E/G_M| at 4574.5 and 4599.5 MeV)."
+      }
+    },
+    "2407.19445": {
+      "arxiv_id": "2407.19445",
+      "journal_ref": "Chin. Phys. C 49, 023102 (2025)",
+      "source_url": "https://arxiv.org/abs/2407.19445",
+      "eprint_source_file": "Lambdac-polarized.tex",
+      "authors": ["Cheng Chen", "Bing Yan", "Ju-Jun Xie"],
+      "title": "The electromagnetic form factors and spin polarization of Lambda_c+ in the process e+e- -> Lambda_c+ Lambda_c-bar",
+      "model_framework": "Extended Vector Meson Dominance (VMD) model with 4 charmonium-like vector resonances (built on Chen, Yan, Xie, Chin. Phys. Lett. 41, 021302 (2024))",
+      "formulas": {
+        "G_E": "G_E(s) = F_1(s) + tau * F_2(s), tau = s / (4 M_Lc^2)",
+        "G_M": "G_M(s) = F_1(s) + F_2(s)",
+        "F_1": "F_1(s) = (1 / (1 - gamma * s)^2) * (f_1 + sum_{i=1}^4 beta_i * B_{R_i}(s))",
+        "F_2": "F_2(s) = (1 / (1 - gamma * s)^2) * (f_2 * B_{R_1}(s) + sum_{i=2}^4 alpha_i * B_{R_i}(s))",
+        "B_Ri": "B_{R_i}(s) = M_{R_i}^2 / (M_{R_i}^2 - s - i * M_{R_i} * Gamma_{R_i})",
+        "Flatte_R1": "Gamma_{psi(4500)}(s) = Gamma_0 + g_Lc * sqrt(s/4 - M_Lc^2) (above threshold; below threshold analytic continuation i*sqrt(M_Lc^2 - s/4) - standard Flatte)",
+        "f_1_constraint": "f_1 = 1 - beta_1 - beta_2 - beta_3 - beta_4 (from G_E(0) = 1 at Gamma=0)",
+        "f_2_constraint": "f_2 = mu_Lc - 1 - alpha_2 - alpha_3 - alpha_4 (from G_M(0) = mu_Lc at Gamma=0)",
+        "Delta_Phi_definition": "G_E / G_M = exp(i * Delta_Phi) * |G_E / G_M| => Delta_Phi = arg(G_E) - arg(G_M) (Eq. line 153). OPPOSITE SIGN from BESIII 2508.11400!",
+        "alpha_formula": "alpha = (s |G_M|^2 - 4 M^2 |G_E|^2) / (s |G_M|^2 + 4 M^2 |G_E|^2)",
+        "Coulomb_factor_C": "C = y / (1 - exp(-y)), y = 2 pi alpha_em M / (beta sqrt(s)), beta = sqrt(1 - 4 M^2 / s)",
+        "coordinate_system": "z along Lambda_c+ momentum p, y along p x k (k = electron momentum), theta = angle between e- and Lambda_c+"
+      },
+      "fixed_inputs": {
+        "mu_Lambda_c_plus_nuclear_magneton_mu_N": 0.24,
+        "mu_Lambda_c_plus_dimless_in_Lc_magnetons": 0.58485,
+        "CRITICAL_MAGNETON_CONVERSION_NOTE": "In 2312.16753 (CPL 41, 021302) and 2407.19445 (CPC 49, 023102), mu_{Lambda_c+} = 0.24 mu_N is in NUCLEAR magnetons e/(2 m_p), whereas G_M(0) = F_1(0) + F_2(0) is in Lambda_c+ magnetons e/(2 M_Lc)! Thus the dimensionless G_M(0) entering f_2 = mu_dimless - 1 - alpha_2 - alpha_3 - alpha_4 is mu_dimless = 0.24 * (M_Lc / m_p) = 0.24 * (2.28646 / 0.938272) = 0.58485! Using mu_dimless = 0.58485 reproduces ALL numerical benchmarks of 2312.16753 & 2407.19445: G_E(E=0) = G_M(E=0) = 0.913 - 0.707i (paper: 0.92 - 0.71i), |G_eff(thr)| = 1.155 (paper: 1.16), sigma_thr = 191.4 pb (paper: 193.1 pb), <r_E^2> = 0.068 fm^2 (paper: 0.07 fm^2), Delta_Phi(4.69 GeV) ~ +60 deg, sin(Delta_Phi) > 0.8 in [4.68, 4.78] GeV, and zero crossing at 4.84 GeV!",
+        "resonances": [
+          {"index": 1, "name": "psi(4500)", "mass_MeV": 4500.0, "width_type": "Flatte", "Gamma_0_MeV": 125.0, "g_Lambda_c": {"val": 1.173, "err": 0.259}},
+          {"index": 2, "name": "psi(4660)", "mass_MeV": 4670.0, "width_type": "constant_BW", "Gamma_MeV": 115.0},
+          {"index": 3, "name": "psi(4790)", "mass_MeV": 4790.0, "width_type": "constant_BW", "Gamma_MeV": 100.0},
+          {"index": 4, "name": "psi(4900)", "mass_MeV": 4900.0, "width_type": "constant_BW", "Gamma_MeV": 100.0}
+        ]
+      },
+      "fitted_parameters": {
+        "gamma_GeV_inv2": {"val": 0.147, "err": 0.017},
+        "g_Lambda_c": {"val": 1.173, "err": 0.259},
+        "beta_1": {"val": 1.883, "err": 0.484},
+        "beta_2": {"val": -1.101, "err": 0.302},
+        "beta_3": {"val": -0.439, "err": 0.194},
+        "beta_4": {"val": -0.141, "err": 0.097},
+        "alpha_2": {"val": 1.089, "err": 0.297},
+        "alpha_3": {"val": 0.438, "err": 0.192},
+        "alpha_4": {"val": 0.133, "err": 0.096},
+        "derived_f_1_central": 0.798,
+        "derived_f_2_central": -2.07515
+      },
+      "key_numerical_predictions_stated_in_text": {
+        "sigma_at_threshold_E0_pb_note": "Line 194 writes 'about 193 nb' (sic - typo in author tex for 193 pb, since BESIII threshold cross section is ~200-240 pb!)",
+        "GE_GM_at_threshold_E0": "G_E(E=0) = G_M(E=0) = 0.92 - 0.71 i",
+        "Delta_Phi_near_E_120_MeV": "Increases from 0 deg at E=0 and plateaus at ~60 deg around E = 120 MeV (sqrt(s) ~ 4.693 GeV) in Fig. Angle.pdf",
+        "Py_moment_prediction_energy_GeV": 4.7,
+        "alpha_Lc_decay_inputs_used": {
+          "Lambda_pi+": {"val": -0.84, "err": 0.09},
+          "Sigma0_pi+": {"val": -0.73, "err": 0.18},
+          "Sigma+_pi0": {"val": -0.55, "err": 0.11}
+        }
+      },
+      "missing_or_gap": {
+        "parameter_covariance_matrix": "UNAVAILABLE_IN_RETRIEVED_SOURCE: Only 1D marginalized uncertainties on gamma, g_Lc, beta_i, alpha_i are published; full covariance matrix is not printed.",
+        "discrepancy_with_2508_11400": "BESIII 2508.11400 (Discussion, line 263) explicitly notes that neither Wan et al. nor Chen et al. [2407.19445 / CPL 41, 021302] reproduces the measured sin(Delta_Phi) curve (note also sign convention difference + magnitude/shape discrepancy)."
+      }
+    }
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "channel": "B",
+  "title": "Scalar mesons / glueball-molecule candidates f_0(1710)/X(1810) -> omega phi and f_0(2100) -> phi phi (two-qutrit VV entanglement)",
+  "extracted_at": "2026-12-09",
+  "extraction_method": "Direct verbatim extraction from arXiv LaTeX e-print source files and PDG 2025/2026",
+  "pdg_reference_parameters": {
+    "source": "https://pdg.lbl.gov/2025/mcdata/mass_width_2025.txt and RPP 2020/2024 listings",
+    "omega_782": {"mass_MeV": {"val": 782.66, "err": 0.13}, "width_MeV": {"val": 8.68, "err": 0.13}},
+    "phi_1020": {"mass_MeV": {"val": 1019.460, "err": 0.016}, "width_MeV": {"val": 4.249, "err": 0.013}},
+    "Kstar_892_0": {"mass_MeV": {"val": 895.55, "err": 0.20}, "width_MeV": {"val": 47.3, "err": 0.5}},
+    "Kstar_892_plus": {"mass_MeV": {"val": 891.67, "err": 0.26}, "width_MeV": {"val": 51.4, "err": 0.8}},
+    "f0_1710": {
+      "mass_MeV": {"val": 1733.0, "err_plus": 8.0, "err_minus": 7.0},
+      "width_MeV": {"val": 150.0, "err_plus": 12.0, "err_minus": 10.0},
+      "source_note": "PDG 2025 mass_width_2025.txt (ID 10331)"
+    },
+    "f0_2100": {
+      "PDG_2025_OUR_AVERAGE": {
+        "mass_MeV": {"val": 2095.0, "err_plus": 17.0, "err_minus": 19.0},
+        "width_MeV": {"val": 287.0, "err_plus": 32.0, "err_minus": 24.0},
+        "source": "https://pdg.lbl.gov/2025/listings/rpp2025-list-f0-2100.pdf (PDG PRD 110, 030001 (2024) and 2025 update; omitted from summary table)"
+      },
+      "RPP_2020_quoted_in_2103_09680": {"mass_MeV": {"val": 2086.0, "err_plus": 20.0, "err_minus": 24.0}, "width_MeV": {"val": 284.0, "err_plus": 60.0, "err_minus": 32.0}},
+      "PDG_2014_fixed_in_1602_01523": {"mass_MeV": 2101.0, "width_MeV": 224.0}
+    },
+    "thresholds_MeV": {
+      "omega_phi": 1802.12,
+      "phi_phi": 2038.92,
+      "Kstar0_Kstarbar0": 1791.10,
+      "Kstarplus_Kstarminus": 1783.34
+    }
+  },
+  "papers": {
+    "1602.01523": {
+      "arxiv_id": "1602.01523",
+      "journal_ref": "Phys. Rev. D 93, 112011 (2016)",
+      "doi": "10.1103/PhysRevD.93.112011",
+      "source_url": "https://arxiv.org/abs/1602.01523",
+      "eprint_source_file": "gphiphi_draft.tex",
+      "collaboration": "BESIII Collaboration",
+      "title": "Observation of pseudoscalar and tensor resonances in J/psi -> gamma phi phi",
+      "data_sample": "(1310.6 +/- 10.5) x 10^6 J/psi events; 58,049 total gamma phi phi candidates; 45,852 events with M(phi phi) < 2.7 GeV/c^2 used in PWA (5.4% non-phi phi background).",
+      "pwa_baseline_table_I_and_II": [
+        {
+          "resonance": "f_0(2100)",
+          "JPC": "0++",
+          "mass_MeV": 2101.0,
+          "width_MeV": 224.0,
+          "mass_width_status": "fixed to PDG 2014",
+          "product_BF_1e_4": {"val": 0.43, "stat": 0.04, "syst_plus": 0.24, "syst_minus": 0.03},
+          "significance_sigma": 24,
+          "fit_fraction_percent": {"val": 6.5, "stat": 0.6}
+        },
+        {
+          "resonance": "eta(2225)",
+          "JPC": "0-+",
+          "mass_MeV": {"val": 2216, "stat_plus": 4, "stat_minus": 5, "syst_plus": 21, "syst_minus": 11},
+          "width_MeV": {"val": 185, "stat_plus": 12, "stat_minus": 14, "syst_plus": 43, "syst_minus": 17},
+          "product_BF_1e_4": {"val": 2.40, "stat": 0.10, "syst_plus": 2.47, "syst_minus": 0.18},
+          "significance_sigma": 28,
+          "fit_fraction_percent": {"val": 41.0, "stat": 1.6}
+        },
+        {
+          "resonance": "eta(2100)",
+          "JPC": "0-+",
+          "mass_MeV": {"val": 2050, "stat_plus": 30, "stat_minus": 24, "syst_plus": 75, "syst_minus": 26},
+          "width_MeV": {"val": 250, "stat_plus": 36, "stat_minus": 30, "syst_plus": 181, "syst_minus": 164},
+          "product_BF_1e_4": {"val": 3.30, "stat": 0.09, "syst_plus": 0.18, "syst_minus": 3.04},
+          "significance_sigma": 22,
+          "fit_fraction_percent": {"val": 54.2, "stat": 1.5}
+        },
+        {
+          "resonance": "X(2500)",
+          "JPC": "0-+",
+          "mass_MeV": {"val": 2470, "stat_plus": 15, "stat_minus": 19, "syst_plus": 101, "syst_minus": 23},
+          "width_MeV": {"val": 230, "stat_plus": 64, "stat_minus": 35, "syst_plus": 56, "syst_minus": 33},
+          "product_BF_1e_4": {"val": 0.17, "stat": 0.02, "syst_plus": 0.02, "syst_minus": 0.08},
+          "significance_sigma": 8.8,
+          "fit_fraction_percent": {"val": 3.2, "stat": 0.3}
+        },
+        {
+          "resonance": "f_2(2010)",
+          "JPC": "2++",
+          "mass_MeV": 2011.0,
+          "width_MeV": 202.0,
+          "product_BF_1e_4": {"val": 0.35, "stat": 0.05, "syst_plus": 0.28, "syst_minus": 0.15},
+          "significance_sigma": 9.5,
+          "fit_fraction_percent": {"val": 5.9, "stat": 0.8}
+        },
+        {
+          "resonance": "f_2(2300)",
+          "JPC": "2++",
+          "mass_MeV": 2297.0,
+          "width_MeV": 149.0,
+          "product_BF_1e_4": {"val": 0.44, "stat": 0.07, "syst_plus": 0.09, "syst_minus": 0.15},
+          "significance_sigma": 6.4,
+          "fit_fraction_percent": {"val": 8.8, "stat": 1.4}
+        },
+        {
+          "resonance": "f_2(2340)",
+          "JPC": "2++",
+          "mass_MeV": 2339.0,
+          "width_MeV": 319.0,
+          "product_BF_1e_4": {"val": 1.91, "stat": 0.14, "syst_plus": 0.72, "syst_minus": 0.73},
+          "significance_sigma": 11,
+          "fit_fraction_percent": {"val": 38.4, "stat": 2.8}
+        },
+        {
+          "resonance": "0-+ PHSP",
+          "JPC": "0-+",
+          "product_BF_1e_4": {"val": 2.74, "stat": 0.15, "syst_plus": 0.16, "syst_minus": 1.48},
+          "significance_sigma": 6.8,
+          "fit_fraction_percent": {"val": 42.8, "stat": 2.3}
+        }
+      ],
+      "missing_or_gap": {
+        "Gap_B_f0_2100_fL_and_D_over_S": "GENUINELY_UNPUBLISHED_GAP: BESIII 1602.01523 constructs covariant tensor amplitudes (Zou-Bugg) for f_0(2100) -> phi phi (which has 4 free parameters = 2 complex partial-wave couplings, S-wave and D-wave, note Table III shows Delta Ndof = 4 for 0++ states!), BUT ONLY reports the total fit fraction (6.5 +/- 0.6 %) and product BF (0.43 +/- 0.04 +0.24 -0.03) x 10^-4. Neither the longitudinal polarization fraction f_L = |H_00|^2 / (|H_00|^2 + 2|H_11|^2), nor the D/S partial-wave amplitude ratio |a_D/a_S| and relative phase delta, nor the 9x9 phi-phi spin density matrix is published!"
+      }
+    },
+    "1211.5668": {
+      "arxiv_id": "1211.5668",
+      "journal_ref": "Phys. Rev. D 87, 032008 (2013)",
+      "doi": "10.1103/PhysRevD.87.032008",
+      "source_url": "https://arxiv.org/abs/1211.5668",
+      "eprint_source_file": "draft.tex",
+      "collaboration": "BESIII Collaboration",
+      "title": "Study of the near-threshold omega phi mass enhancement in doubly OZI suppressed J/psi -> gamma omega phi decays",
+      "data_sample": "(225.3 +/- 2.8) x 10^6 J/psi events",
+      "X_1810_results_Table_I": {
+        "name": "X(1810) [widely associated with f_0(1710)/f_0(1770) tail/threshold enhancement]",
+        "JPC": "0++ (favored over 2++ by Delta S = 227; significance > 30 sigma with Delta S = 783, Delta ndf = 4)",
+        "mass_MeV": {"val": 1795, "stat": 7, "syst_plus": 13, "syst_minus": 5, "model": 19},
+        "width_MeV": {"val": 95, "stat": 10, "syst_plus": 21, "syst_minus": 34, "model": 75},
+        "product_BF_1e_4": {"val": 2.00, "stat": 0.08, "syst_plus": 0.45, "syst_minus": 1.00, "model": 1.30},
+        "signal_events": {"val": 1319, "stat": 52},
+        "efficiency_percent": 6.8,
+        "BESII_2006_comparison": {"mass_MeV": "1812 +19 -26 +/- 18", "width_MeV": "105 +/- 20 +/- 28", "product_BF_1e_4": "2.61 +/- 0.27 +/- 0.65"}
+      },
+      "other_components_Table_I": [
+        {"name": "f_2(1950)", "JPC": "2++", "mass_MeV": 1944, "width_MeV": 472, "events": "665 +/- 40", "sig_sigma": 20.4},
+        {"name": "f_0(2020)", "JPC": "0++", "mass_MeV": 1992, "width_MeV": 442, "events": "715 +/- 45", "sig_sigma": 13.9},
+        {"name": "eta(2225)", "JPC": "0-+", "mass_MeV": 2226, "width_MeV": 185, "events": "70 +/- 30", "sig_sigma": 6.4},
+        {"name": "phase space", "JPC": "0-+", "events": "319 +/- 24", "sig_sigma": 9.1}
+      ],
+      "missing_or_gap": {
+        "Gap_B_omega_phi_D_wave_and_fL": "GENUINELY_UNPUBLISHED_GAP: Line 566-569 of 1211.5668 draft.tex explicitly states: 'For the production of a 0++, 1++ or 2++ resonance, both S and D waves are possible for both the radiative and hadronic decays, but ONLY the S wave contribution is considered in the fit, since the D wave can be expected to be highly suppressed near the mass threshold.' Thus D/S ratio, f_L, phase delta, and the omega-phi spin density matrix are NOT measured in 1211.5668! Note that pure S-wave fixes H_00 : H_11 : H_-1-1 = 1 : -1 : -1 (or sign convention) -> f_L = 1/3 at threshold (maximally entangled spin-0 singlet!) whereas relativistic kinematical boost / D-wave / molecular vs glueball form factors shift f_L away from 1/3!"
+      }
+    },
+    "0812.1199": {
+      "arxiv_id": "0812.1199",
+      "journal_ref": "Phys. Rev. D 79, 074009 (2009)",
+      "doi": "10.1103/PhysRevD.79.074009",
+      "source_url": "https://arxiv.org/abs/0812.1199",
+      "eprint_source_file": "vvscat.tex",
+      "authors": ["L. S. Geng", "E. Oset"],
+      "title": "Vector meson-vector meson interaction in a hidden gauge unitary approach",
+      "framework": "Hidden local gauge symmetry + coupled-channel Bethe-Salpeter equation T = (1 - VG)^{-1} V in S-wave for VV nonet scattering (channels for S=0, I=0: K*K*bar, rho rho, omega omega, omega phi, phi phi).",
+      "input_parameters": {
+        "g_formula": "g = M_V / (2 f) with M_V = M_rho = 775.49 MeV, f = 93 MeV => g = 4.1693",
+        "masses_MeV": {"M_rho": 775.49, "Gamma_rho": 149.4, "M_Kstar": 893.83, "Gamma_Kstar": 50.55, "M_omega": 782.65, "M_phi": 1019.455},
+        "subtraction_constants_mu_1000MeV": {"a_rhorho": -1.636, "a_KstarKstar": -1.726, "a_omega_phi_channels": -1.65},
+        "box_form_factor_cutoff_Lambda_b_GeV": [1.4, 1.5]
+      },
+      "contact_potential_S0_I0_J0_Table_V": {
+        "order": ["K*K*bar", "rho rho", "omega omega", "omega phi", "phi phi"],
+        "row_KstarKstar": ["6 g^2", "2 sqrt(3) g^2", "-2 g^2", "4 g^2", "-4 g^2"],
+        "V_rhorho_rhorho": "8 g^2",
+        "all_other_entries": "0 (omega/phi pairs have zero direct contact interaction; they couple ONLY via K*K*bar!)"
+      },
+      "t_u_exchange_S0_I0_J0_Table_XVIII": {
+        "V_KstarKstar_to_omega_phi": "g^2 (M_phi^2 + M_omega^2 + 2 M_K*^2 - 3 s) / M_K*^2",
+        "V_KstarKstar_to_phi_phi": "g^2 (-2 M_phi^2 - 2 M_K*^2 + 3 s) / M_K*^2",
+        "V_KstarKstar_to_omega_omega": "-g^2 (2 M_omega^2 + 2 M_K*^2 - 3 s) / (2 M_K*^2)"
+      },
+      "f0_1710_pole_and_couplings_Table_I_and_IV": {
+        "pole_position_no_box_MeV": "1726 - i 14 (M = 1726 MeV, Gamma = 28 MeV)",
+        "real_axis_with_box_MeV": {
+          "Lambda_b_1.4_GeV": {"M": 1721, "Gamma": 133},
+          "Lambda_b_1.5_GeV": {"M": 1717, "Gamma": 151}
+        },
+        "couplings_g_MeV": {
+          "Kstar_Kstarbar": "7124 + i 96",
+          "rho_rho": "-1030 + i 1086",
+          "omega_omega": "-1763 + i 108",
+          "omega_phi": "3010 - i 210",
+          "phi_phi": "-2493 - i 204"
+        },
+        "predicted_branching_fractions_percent": {"KKbar": 55, "eta_eta": 27, "pi_pi": "< 1", "VV": 18},
+        "polarization_structure_note": "In Geng-Oset (0812.1199), the scalar molecular vertex is built strictly from the non-relativistic S-wave spin-0 projector P^(0) = (1/3) (eps_1 . eps_2)(eps_3 . eps_4) (Eq. eq:projector), i.e. Lorentz structure a * g^{mu nu} eps_1^*_mu eps_2^*_nu with b = 0! For a * g^{mu nu} (pure metric/S-wave-like contact coupling), H_00 = -a * x and H_11 = H_-1-1 = a where x = (M^2 - m1^2 - m2^2) / (2 m1 m2) = gamma_1 gamma_2 + beta_1 beta_2 gamma_1 gamma_2 > 1 above threshold! Wait: let's note carefully the difference between pure nonrelativistic L=0 (eps_1^* . eps_2^* in 3-space => H_00 = -H_11 => f_L = 1/3) vs covariant g^{mu nu} (H_00 = -x H_11 => f_L = x^2/(x^2+2) > 1/3) vs glueball F_{mu nu} F^{mu nu} (which has BOTH g^{mu nu} and p_1^nu p_2^mu terms, giving H_00 = +a and H_11 = a*x => f_L = 1/(1+2x^2) < 1/3)!"
+      },
+      "f0_1370_and_f2_1525_poles_Table_I": {
+        "f0_1370_pole_MeV": "1512 - i 26 (couplings: rho rho 7920-i1071, K*K* 1208-i419, omega phi 33-i43, phi phi 12+i24)",
+        "f2_1525_pole_MeV": "1525 - i 3 (couplings: K*K* 10121+i101, omega phi 5016-i17, phi phi -4615+i17)"
+      }
+    },
+    "hep-ph/0607206": {
+      "arxiv_id": "hep-ph/0607206",
+      "journal_ref": "Phys. Rev. D 74, 094005 (2006)",
+      "doi": "10.1103/PhysRevD.74.094005",
+      "source_url": "https://arxiv.org/abs/hep-ph/0607206",
+      "eprint_source_file": "main.tex",
+      "authors": ["Hai-Yang Cheng", "Chun-Khiang Chua", "Keh-Fei Liu"],
+      "title": "Scalar Glueball, Scalar Quarkonia, and their Mixing",
+      "mixing_basis": ["|N> = (|u ubar> + |d dbar>)/sqrt(2)", "|S> = |s sbar>", "|G> = |gg> (scalar glueball)"],
+      "CCL_2006_mixing_matrix_Eq_wf": {
+        "f0_1370": {"N": 0.78, "S": 0.51, "G": -0.36},
+        "f0_1500": {"N": -0.54, "S": 0.84, "G": 0.03},
+        "f0_1710": {"N": 0.32, "S": 0.18, "G": 0.93},
+        "glueball_fraction_f0_1710_percent": 86.5
+      },
+      "fitted_bare_masses_and_params_Table_I": {
+        "case_i_rs_1.55": {"M_N_MeV": 1474, "M_S_MeV": 1507, "M_G_MeV": 1665, "x_MeV": -44, "y_MeV": 64, "r_a": 1.21, "rho_s": -0.48, "rho_ss": 0.0},
+        "case_ii_rs_3.15_favored": {"M_N_MeV": 1474, "M_S_MeV": 1498, "M_G_MeV": 1666, "x_MeV": -44, "y_MeV": 64, "r_a": 1.22, "rho_s": 0.10, "rho_ss": 0.12}
+      },
+      "comparison_mixing_matrices_Appendix_A": {
+        "Close_Zhao_2005": {
+          "f0_1370": {"N": -0.91, "S": -0.07, "G": 0.40},
+          "f0_1500": {"N": -0.41, "S": 0.35, "G": -0.84},
+          "f0_1710": {"N": 0.09, "S": 0.93, "G": 0.36}
+        },
+        "Lee_Weingarten_1999": {
+          "f0_1370": {"N": 0.819, "S": 0.290, "G": -0.495},
+          "f0_1500": {"N": -0.399, "S": 0.908, "G": -0.128},
+          "f0_1710": {"N": 0.413, "S": 0.302, "G": 0.859}
+        },
+        "Burakovsky_Page_1998": {
+          "f0_1370": {"N": 0.908, "S": 0.133, "G": -0.397},
+          "f0_1500": {"N": -0.305, "S": 0.860, "G": -0.410},
+          "f0_1710": {"N": 0.287, "S": 0.493, "G": 0.821}
+        }
+      },
+      "radiative_Jpsi_decay_benchmark": "BR(J/psi -> gamma f_0(1710)) ~ 1.4 x 10^-3 vs BR(J/psi -> gamma f_0(1500)) = (2.9 +/- 1.2) x 10^-4; Gamma(J/psi -> omega f_0(1710)) / Gamma(J/psi -> phi f_0(1710)) = 4.1 (pred) vs 6.6 +/- 2.7 (exp)."
+    },
+    "2103.09680": {
+      "arxiv_id": "2103.09680",
+      "journal_ref": "Phys. Lett. B 816, 136227 (2021)",
+      "doi": "10.1016/j.physletb.2021.136227",
+      "source_url": "https://arxiv.org/abs/2103.09680",
+      "eprint_source_file": "Scalar-final.tex",
+      "authors": ["A. V. Sarantsev", "I. Denisenko", "U. Thoma", "E. Klempt"],
+      "title": "Scalar isoscalar mesons and the scalar glueball from radiative J/psi decays",
+      "framework": "Bonn-Gatchina coupled-channel K-matrix / D-matrix + Breit-Wigner analysis of BESIII J/psi -> gamma (pi0 pi0, KS KS, eta eta, omega phi) + pi pi scattering + 15 pbar N Dalitz plots.",
+      "scalar_glueball_result": {
+        "M_G_MeV": {"val": 1865, "stat": 25, "syst_plus": 10, "syst_minus": 30},
+        "Gamma_G_MeV": {"val": 370, "stat": 50, "syst_plus": 30, "syst_minus": 20},
+        "total_radiative_Jpsi_yield": {"val": 5.8e-3, "err": 1.0e-3},
+        "largest_glueball_component_states": ["f_0(1770)", "f_0(2020)", "f_0(2100)", "f_0(1710)"],
+        "note_on_omega_phi": "Ascribes the BESIII omega phi threshold peak X(1810) to f_0(1770) (M=1765+/-15 MeV, Gamma=180+/-20 MeV) with BR(J/psi -> gamma f_0(1770) -> gamma omega phi) = (22 +/- 4) x 10^-5 vs f_0(1710) = (1 +/- 1) x 10^-5."
+      },
+      "selected_pole_masses_widths_Table_MW_and_yields_Table_decays": {
+        "f0_1710": {"M_MeV": "1700 +/- 18", "Gamma_MeV": "255 +/- 25", "BR_Jpsi_gamma_total_1e_5": "56 +/- 10", "BR_gamma_omega_phi_1e_5": "1 +/- 1"},
+        "f0_1770": {"M_MeV": "1765 +/- 15", "Gamma_MeV": "180 +/- 20", "BR_Jpsi_gamma_total_1e_5": "181 +/- 26", "BR_gamma_omega_phi_1e_5": "22 +/- 4"},
+        "f0_2020": {"M_MeV": "1925 +/- 25", "Gamma_MeV": "320 +/- 35", "BR_Jpsi_gamma_total_1e_5": "145 +/- 32"},
+        "f0_2100": {"M_MeV": "2075 +/- 20", "Gamma_MeV": "260 +/- 25", "BR_Jpsi_gamma_total_1e_5": "108 +/- 25"}
+      }
+    },
+    "2412.13455": {
+      "arxiv_id": "2412.13455",
+      "journal_ref": "arXiv:2412.13455 [hep-ph] (revised Nov 2026)",
+      "source_url": "https://arxiv.org/abs/2412.13455",
+      "eprint_source_file": "TetraquarkDecayfRevise1121.tex",
+      "authors": ["Kaiwen Chen", "Feng-Xiao Liu", "Qiang Zhao", "Xian-Hui Zhong", "Ruilin Zhu", "Bing-Song Zou"],
+      "title": "Helicity Amplitudes and Quantum Entanglement Analysis in Fully Charm Tetraquark Decays into Double Vector Charmonia or Charmed Mesons",
+      "exact_0pp_VV_formalism": {
+        "Lorentz_amplitude_Eq_3": "A(0++ -> 1- + 1-) = eps_1^*_mu eps_2^*_nu (a g^{mu nu} + b p_1^nu p_2^mu / (m_1 m_2) + i c eps^{mu nu alpha beta} p_{1 alpha} p_beta / (m_1 m_2))",
+        "helicity_amplitudes_Eq_306_308": {
+          "F0_11": "a + sqrt(x^2 - 1) c",
+          "F0_m1m1": "a - sqrt(x^2 - 1) c",
+          "F0_00": "-a x - b (x^2 - 1)",
+          "kinematic_x_formula": "x = (M^2 - m_1^2 - m_2^2) / (2 m_1 m_2), x^2 = p_m^2 M^2 / (m_1^2 m_2^2) + 1",
+          "parity_conserving_limit": "c = 0 => F0_11 = F0_m1m1 = a, F0_00 = -a x - b (x^2 - 1)"
+        },
+        "two_qutrit_state_and_concurrence": {
+          "state": "|Psi> = (1/sqrt(N)) sum_{lambda1,lambda2} F_{lambda1,lambda2} |V(lambda1) V(lambda2)>, N = |F_00|^2 + 2 |F_11|^2 (for 0++ parity-conserving)",
+          "reduced_density_matrix_rhoA": "diag(|F_-1-1|^2, |F_00|^2, |F_11|^2) / N = diag((1-f_L)/2, f_L, (1-f_L)/2)",
+          "concurrence_formula": "C = sqrt(2 (1 - Tr(rho_A^2))) = sqrt(2 (1 - f_L^2 - (1 - f_L)^2 / 2)) = sqrt(1 + 2 f_L - 3 f_L^2), range [0, 2/sqrt(3)], maximized at f_L = 1/3 with C_max = 2/sqrt(3) = 1.15470!",
+          "lower_bound_LB": "LB = sqrt(1/3) * ((sum_i sqrt(eig_i))^2 - 1)"
+        },
+        "angular_distribution_V_to_PP_Eq_191_243": {
+          "note": "DIRECTLY APPLICABLE to phi -> K+ K- (spin-1 -> 0- + 0-) and omega -> pi+ pi- pi0 (normal n_omega acts as spin-1 -> 0- + 0- with same analyzing tensor!) for 0++ -> V1 V2:",
+          "formula": "d^3 Gamma / (d cos theta_1 d cos theta_2 d Phi) propto cos^2 theta_1 cos^2 theta_2 |F_00|^2 + (1/2) sin^2 theta_1 sin^2 theta_2 |F_11|^2 (1 + cos 2 Phi) + (1/2) sin 2 theta_1 sin 2 theta_2 Re(F_11 F_00^*) cos Phi"
+        },
+        "angular_distribution_V_to_ll_Eq_227": "d^3 Gamma / (d cos theta_1 d cos theta_2 d Phi) propto sin^2 theta_1 sin^2 theta_2 |F_00|^2 + (1/2) (1 + cos^2 theta_1)(1 + cos^2 theta_2) |F_11|^2 + (1/8) sin^2 theta_1 sin^2 theta_2 |F_11|^2 cos 2 Phi + (1/8) sin 2 theta_1 sin 2 theta_2 Re(F_11 F_00^*) cos Phi"
+      }
+    }
+  }
+}

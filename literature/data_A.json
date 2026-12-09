@@ -1,0 +1,368 @@
+{
+  "channel": "A",
+  "title": "Hidden-charm strange pentaquarks P_cs(4459)^0 and P_cs(4338)^0 -> J/psi Lambda",
+  "extracted_at": "2026-12-09",
+  "extraction_method": "Direct verbatim extraction from arXiv LaTeX e-print source files and PDG 2025/2026 API",
+  "pdg_reference_parameters": {
+    "source": "https://pdg.lbl.gov/2025/mcdata/mass_width_2025.txt and https://pdgapi.lbl.gov/summaries/S018",
+    "J_psi_mass_MeV": {"val": 3096.900, "err": 0.006},
+    "J_psi_width_keV": {"val": 92.6, "err": 1.7},
+    "Lambda_mass_MeV": {"val": 1115.683, "err": 0.006},
+    "alpha_Lambda_PDG2025_2026": {"val": 0.748, "err": 0.008, "exact_fit": 0.74772, "note": "PDG 2025/2026 OUR FIT for alpha_- (Lambda -> p pi-); alpha_+ (Lambdabar -> pbar pi+) = -0.758 +/- 0.005"},
+    "alpha_Lambda_PDG2020_2022_BESIII": {"val": 0.750, "err": 0.010, "note": "BESIII Nature Phys. 15, 631 (2019) / PDG 2020-2022 value; LHCb 2210.10346 fixes alpha_+ = -0.758, phi_+ = +6.5 deg"},
+    "Xi_c_plus_mass_MeV": {"val": 2467.71, "err": 0.23},
+    "Xi_c_0_mass_MeV": {"val": 2470.44, "err": 0.28},
+    "Xi_c_prime_plus_mass_MeV": {"val": 2578.2, "err": 0.5},
+    "Xi_c_prime_0_mass_MeV": {"val": 2578.7, "err": 0.5},
+    "Xi_c_star_plus_mass_MeV": {"val": 2645.10, "err": 0.30},
+    "Xi_c_star_0_mass_MeV": {"val": 2646.16, "err": 0.25},
+    "D_plus_mass_MeV": {"val": 1869.66, "err": 0.05},
+    "D_0_mass_MeV": {"val": 1864.84, "err": 0.05},
+    "D_star_0_mass_MeV": {"val": 2006.85, "err": 0.05},
+    "D_star_plus_mass_MeV": {"val": 2010.26, "err": 0.05},
+    "B_minus_mass_MeV": {"val": 5279.41, "err": 0.07},
+    "Xi_b_minus_mass_MeV": {"val": 5797.0, "err": 0.4},
+    "proton_mass_MeV": {"val": 938.27208816, "err": 0.00000029},
+    "Lambda_c_plus_mass_MeV": {"val": 2286.46, "err": 0.14},
+    "thresholds_MeV": {
+      "J_psi_Lambda": 4212.583,
+      "Xi_c0_Dbar0": 4335.28,
+      "Xi_cplus_Dminus": 4337.37,
+      "Xi_c0_Dbarstar0": 4477.29,
+      "Xi_cplus_Dstarminus": 4477.97
+    }
+  },
+  "papers": {
+    "2012.10380": {
+      "arxiv_id": "2012.10380",
+      "journal_ref": "Science Bulletin 66 (2021) 1278-1287",
+      "source_url": "https://arxiv.org/abs/2012.10380",
+      "eprint_source_file": "main.tex",
+      "collaboration": "LHCb Collaboration",
+      "title": "Evidence of a J/psi Lambda structure and observation of excited Xi- states in the Xi_b- -> J/psi Lambda K- decay",
+      "data_sample": "9 fb^-1 pp collisions (3 fb^-1 Run 1 at 7, 8 TeV + 6 fb^-1 Run 2 at 13 TeV)",
+      "total_Xib_signal_yield": {"val": 1750, "err": 50},
+      "J_psi_Lambda_mass_resolution_MeV": 2.6,
+      "single_peak_fit": {
+        "name": "P_cs(4459)^0",
+        "mass_MeV": {"val": 4458.8, "stat": 2.9, "syst_plus": 4.7, "syst_minus": 1.1},
+        "width_MeV": {"val": 17.3, "stat": 6.5, "syst_plus": 8.0, "syst_minus": 5.7},
+        "fit_fraction_percent": {"val": 2.7, "stat_plus": 1.9, "stat_minus": 0.6, "syst_plus": 0.7, "syst_minus": 1.3},
+        "delta_2lnL": 43,
+        "added_params": 6,
+        "statistical_significance_sigma": 4.3,
+        "total_significance_incl_syst_LEE_sigma": 3.1,
+        "p_value_percent": 0.2
+      },
+      "two_peak_fit_hypothesis": {
+        "note": "Tested with predicted J^P = 1/2^- and 3/2^- (uncertainties statistical only; data cannot confirm or refute two-peak hypothesis)",
+        "state_1": {"mass_MeV": {"val": 4454.9, "stat": 2.7}, "width_MeV": {"val": 7.5, "stat": 9.7}},
+        "state_2": {"mass_MeV": {"val": 4467.8, "stat": 3.7}, "width_MeV": {"val": 5.2, "stat": 5.3}},
+        "delta_2lnL_vs_1peak": 4.8,
+        "additional_free_params": 4
+      },
+      "JP_status": "Undetermined due to limited statistics; tested J = 1/2, 3/2, 5/2 and P = +/-1; all J^P assignments with delta(-2lnL) < 9 included in systematic uncertainty.",
+      "other_measured_states_Table2": {
+        "Xi(1690)-": {"mass_MeV": {"val": 1692.0, "stat": 1.3, "syst_plus": 1.2, "syst_minus": 0.4}, "width_MeV": {"val": 25.9, "stat": 9.5, "syst_plus": 14.0, "syst_minus": 13.5}, "FF_percent": 22.1},
+        "Xi(1820)-": {"mass_MeV": {"val": 1822.7, "stat": 1.5, "syst_plus": 1.0, "syst_minus": 0.6}, "width_MeV": {"val": 36.0, "stat": 4.4, "syst_plus": 7.8, "syst_minus": 8.2}, "FF_percent": 32.9}
+      },
+      "missing_or_gap": {
+        "Gap_A_Jpsi_Lambda_helicity_amplitudes": "GENUINELY_UNPUBLISHED_GAP: Default fit treats Lambda as stable (Lambda -> p pi- angles only used as a systematic check) and fixes only the smallest allowed L; individual J/psi Lambda helicity amplitudes H_{lambda_psi, lambda_Lambda}, spin-density matrix rho_{J/psi Lambda}, and J^P of P_cs(4459)^0 are NOT published."
+      }
+    },
+    "2210.10346": {
+      "arxiv_id": "2210.10346",
+      "journal_ref": "Phys. Rev. Lett. 131, 031901 (2023)",
+      "source_url": "https://arxiv.org/abs/2210.10346",
+      "eprint_source_files": ["body.tex", "appendix.tex"],
+      "collaboration": "LHCb Collaboration",
+      "title": "Observation of a J/psi Lambda resonance consistent with a strange pentaquark candidate in B- -> J/psi Lambda pbar decays",
+      "data_sample": "9 fb^-1 pp collisions (Run 1 + Run 2)",
+      "B_minus_decay_kinematics": {
+        "Q_value_MeV": 128,
+        "measured_B_minus_mass_MeV": {"val": 5279.44, "stat": 0.05, "syst": 0.07},
+        "total_signal_yield": {"val": 4620, "stat": 70},
+        "amplitude_analysis_candidates": 4400,
+        "purity_percent": 93.0,
+        "bkg_fraction_beta": {"val": 0.07, "err": 0.01},
+        "J_psi_Lambda_mass_resolution_MeV": 1.0,
+        "Lambda_decay_inputs_fixed": {"alpha_plus": -0.758, "phi_plus_deg": 6.5, "note": "CP conservation enforced => alpha_- = +0.758"}
+      },
+      "P_cs_4338_results": {
+        "name": "P_{psi s}^{Lambda}(4338)^0",
+        "mass_MeV": {"val": 4338.2, "stat": 0.7, "syst": 0.4},
+        "width_MeV": {"val": 7.0, "stat": 1.2, "syst": 1.3},
+        "fit_fraction": {"val": 0.125, "stat": 0.007, "syst": 0.019},
+        "significance_sigma": "> 15 (Wilks, -2 Delta ln L = 243)",
+        "JP_determination": "J = 1/2 established (J^P = 3/2^+/- discarded with -2 Delta ln L > 9); J^P = 1/2^- preferred; J^P = 1/2^+ excluded at 90% CL via CL_s.",
+        "nominal_LS_couplings_used": "L=0, S=1/2 ONLY for both B- -> P_cs pbar and P_cs -> J/psi Lambda (higher L=2, S=3/2 only tested in systematics!). Re_decay(L=0,S=1/2) = 0.16 +/- 0.04, Im_decay(L=0,S=1/2) = -0.04 +/- 0.08 (Table S1, appendix.tex).",
+        "nonresonant_fit_fractions": {
+          "NR_Jpsi_pbar": {"val": 0.840, "stat": 0.022, "syst": 0.014},
+          "NR_Lambda_pbar": {"val": 0.113, "stat": 0.013, "syst": 0.017}
+        },
+        "upper_limit_Pcs_4255_FF_95CL_percent": 8.7
+      },
+      "missing_or_gap": {
+        "Gap_A_helicity_ratios": "GENUINELY_UNPUBLISHED_GAP: In the nominal amplitude fit of 2210.10346, ONLY the S-wave (L=0, S=1/2) coupling is included for P_cs(4338)^0 -> J/psi Lambda (which fixes |H_{0,1/2}|^2 / |H_{1,1/2}|^2 = 1/2 by pure Clebsch-Gordan for J=1/2, L=0, S=1/2!). The D-wave (L=2, S=3/2) coupling ratio / helicity-amplitude ratio x = |H_L|^2 / (|H_L|^2 + |H_T|^2) and full 6x6 J/psi-Lambda spin density matrix are NOT published as measured observables (L=2, S=3/2 was only varied internally for systematic uncertainties)."
+      }
+    },
+    "2101.10614": {
+      "arxiv_id": "2101.10614",
+      "journal_ref": "Eur. Phys. J. C 81, 122 (2021)",
+      "doi": "10.1140/epjc/s10052-021-08904-4",
+      "source_url": "https://arxiv.org/abs/2101.10614",
+      "eprint_source_file": "decay.tex",
+      "authors": ["Rui Chen"],
+      "title": "Strong decays of the newly P_cs(4459) as a strange hidden-charm Xi_c Dbar* molecule",
+      "molecular_assignment": {
+        "state": "P_cs(4459)",
+        "I_JP": "0(3/2^-)",
+        "coupled_channels": ["Xi_c Dbar*", "Xi_c* Dbar", "Xi_c' Dbar*", "Xi_c* Dbar*"],
+        "binding_energy_benchmark_MeV": -19.28,
+        "channel_probabilities_percent": {
+          "Xi_c_Dbar_star": 38.95,
+          "Xi_c_star_Dbar": 34.58,
+          "Xi_c_prime_Dbar_star": 6.61,
+          "Xi_c_star_Dbar_star": 18.86
+        }
+      },
+      "effective_Lagrangian_and_SU4_couplings": {
+        "L_PPV": "(i G / (2 sqrt(2))) <d^mu P (P V_mu - V_mu P)>",
+        "L_VVP": "(G' / sqrt(2)) eps^{mu nu alpha beta} <d_mu V_nu d_alpha V_beta P>",
+        "L_VVV": "(i G / (2 sqrt(2))) <d^mu V^nu (V_mu V_nu - V_nu V_mu)>",
+        "L_BBP": "g_p <Bbar i gamma_5 P B>",
+        "L_BBV": "g_v <Bbar gamma^mu V_mu B> + (f_v / (2m)) <Bbar sigma^{mu nu} d_mu V_nu B>",
+        "L_BDP": "(g_BDP / m_P) (Dbar^mu B + Bbar D^mu) d_mu P",
+        "L_BDV": "-i (g_BDV / m_V) (Dbar^mu gamma^5 gamma^nu B + Bbar gamma^5 gamma^nu D^mu) (d_mu V_nu - d_nu V_mu)",
+        "couplings": {
+          "b_over_a": 5.3,
+          "g_piNN": 13.5,
+          "g_rhoNN": 3.25,
+          "f_rhoNN": 6.1,
+          "g_BDP": 2.127,
+          "g_BDV": 16.03,
+          "G": 12.00,
+          "f_pi_GeV": 0.132,
+          "G_prime_formula": "3 G^2 / (32 sqrt(2) pi^2 f_pi^2)",
+          "sin_theta_omega_phi": -0.761
+        },
+        "cutoff_convention": "In 2101.10614, wave functions psi(r) are imported from OBE companion paper arXiv:2011.07214; upper momentum cutoff k_Max in Eq. (2.2) is fixed by normalization int_0^{k_Max} d^3k psi(k)^2 = 1. No separate monopole Lambda range is printed in 2101.10614 itself (binding energy E scanned from -0.75 to -30 MeV)."
+      },
+      "decay_widths": {
+        "Gamma_tot_MeV_range": [10.0, 25.0],
+        "Gamma_Lambda_c_D_s_star_MeV_range": [0.6, 2.0],
+        "ratio_Lambda_c_D_s_star_to_J_psi_Lambda": "~10",
+        "Gamma_J_psi_Lambda_MeV": "few hundredths of MeV ('several percents MeV', i.e. ~0.06-0.2 MeV)",
+        "dominant_ccbar_annihilation_modes": "K* Xi and omega Lambda (~80% of total width)"
+      },
+      "missing_or_gap": {
+        "helicity_amplitudes_Jpsi_Lambda": "GENUINELY_UNPUBLISHED_GAP: Only S-wave spin-averaged partial widths are computed; J/psi Lambda helicity ratios and spin density matrix are NOT published."
+      }
+    },
+    "2402.14467": {
+      "arxiv_id": "2402.14467",
+      "journal_ref": "Phys. Rev. D 109, 094003 (2024)",
+      "source_url": "https://arxiv.org/abs/2402.14467",
+      "eprint_source_file": "pcs4338_R1.tex",
+      "authors": ["Qi Wu", "Dian-Yong Chen"],
+      "title": "Production of P_{psi s}^{Lambda}(4338) from Xi_b decay",
+      "note_on_paper_scope": "Focuses on production Xi_b^- -> P_cs(4338) K^- via triangle loop D_s^{*-} Xi_c^0 (Dbar^0 exchange) in the Xi_c Dbar molecular picture (J^P = 1/2^-).",
+      "effective_Lagrangians_and_couplings": {
+        "L_Pcs_Xic_Dbar": "g_{Pcs Xic D} Xic_bar P_cs Dbar^0 + h.c.",
+        "Weinberg_compositeness_formula": "g^2 = (4 pi / (4 m_0 m_2)) * ((m_1 + m_2)^{5/2} / (m_1 m_2)^{1/2}) * sqrt(32 E_b)",
+        "g_Pcs4338_Xic_D": 1.21,
+        "g_K_D_Ds_star": 5.0,
+        "f_Ds_star_GeV": 0.247,
+        "a_1": 1.07,
+        "Xib_to_Xic_FFs": {"f1_0": 0.533, "g1_0": 0.580, "mXib_f2_0": -0.124, "mXib_g2_0": -0.019, "m_V_GeV": 6.34, "m_A_GeV": 6.73},
+        "monopole_form_factor": "F(q^2, m^2) = (m^2 - Lambda^2) / (q^2 - Lambda^2), Lambda = m + alpha * Lambda_QCD, Lambda_QCD = 220 MeV, alpha in [0.8, 1.2]"
+      },
+      "predicted_branching_fractions": {
+        "BR_Xib_to_Pcs4338_K": "(0.75 ~ 1.06) x 10^-4 for alpha in [0.8, 1.2]",
+        "R1_4338_over_4459_1half": "0.81 ~ 0.89",
+        "R2_4338_over_4459_3half": "(7.5 ~ 8.5) x 10^-2",
+        "BR_Pcs4338_to_Jpsi_Lambda_quoted_from_Wu2010": "(9.74 +2.69 -2.36) x 10^-2",
+        "BR_chain_ratio_4459_over_4338": "0.71 +0.71 -0.60"
+      },
+      "missing_or_gap": {
+        "decay_helicity_amplitudes": "GENUINELY_UNPUBLISHED_GAP: Paper calculates production BRs, not J/psi Lambda decay helicity amplitudes."
+      }
+    },
+    "2504.07693": {
+      "arxiv_id": "2504.07693",
+      "source_url": "https://arxiv.org/abs/2504.07693",
+      "eprint_source_file": "Pcs_20250620_Resubmitted_Final.tex",
+      "authors": ["Samson Clymton", "Hyun-Chul Kim", "Terry Mart"],
+      "title": "Production mechanism of hidden-charm pentaquark states P_{ccbar s} with strangeness S=-1",
+      "formalism": "Off-shell coupled-channel Blankenbecler-Sugar Bethe-Salpeter equation with 9 channels (J/psi Lambda, Dbar_s Lambda_c, Dbar Xi_c, Dbar_s* Lambda_c, Dbar Xi_c', Dbar* Xi_c, Dbar Xi_c*, Dbar* Xi_c', Dbar* Xi_c*), t-channel OBE respecting HQSS, SU(3), HLS.",
+      "form_factor_convention": "F(q^2) = ((n Lambda^2 - m^2) / (n Lambda^2 - q^2))^n, Lambda = Lambda_0 + m with Lambda_0 = 600 MeV (lower channels) or 700 MeV (higher channels).",
+      "effective_couplings": {
+        "g_Dstar_D_pi": 0.59,
+        "g_V": 5.8,
+        "f_pi_MeV": 132,
+        "beta": 0.9,
+        "lambda_GeV_inv": -0.56,
+        "g_sigma": "3.73 / (2 sqrt(6))",
+        "beta_3bar": "6 / g_V",
+        "beta_6": "-2 * beta_3bar",
+        "lambda_6_GeV_inv": -3.31,
+        "lambda_6_3bar": "-lambda_6 / sqrt(8)",
+        "g_1": 0.942,
+        "g_4": 0.999,
+        "l_3bar": -3.1,
+        "l_6": 6.2,
+        "g_psi_GeV_m3half": 0.679,
+        "g_I3bar_GeV_m1half": -9.88,
+        "g_I6_GeV_m1half": 1.14
+      },
+      "negative_parity_poles_Table_II_and_III": [
+        {
+          "JP": "1/2-",
+          "dominant_channel": "Dbar Xi_c (S=1/2)",
+          "pole_M_MeV": 4333.6,
+          "pole_Gamma_MeV": 4.6,
+          "experiment_match": "P_ccs(4338) LHCb",
+          "g_Jpsi_Lambda_2S": "0.08 - 0.02i",
+          "g_Jpsi_Lambda_4D": "0.00 - 0.00i",
+          "g_Dbar_Xic_2S": "9.60 + 2.41i",
+          "g_Dbar_star_Xic_star_2S": "-9.66 + 1.50i"
+        },
+        {
+          "JP": "1/2-",
+          "dominant_channel": "Dbar Xi_c' (two-pole lower)",
+          "pole_M_MeV": 4397.8,
+          "pole_Gamma_MeV": 0.08,
+          "g_Jpsi_Lambda_2S": "0.1 + 0.01i",
+          "g_Jpsi_Lambda_4D": "0.02 + 0.00i",
+          "g_Dbar_Xic_prime_2S": "6.89 + 0.08i",
+          "g_Dbar_s_star_Lc_2S": "-6.24 - 0.07i"
+        },
+        {
+          "JP": "1/2-",
+          "dominant_channel": "Dbar Xi_c' (two-pole upper)",
+          "pole_M_MeV": 4429.8,
+          "pole_Gamma_MeV": 19.9,
+          "g_Jpsi_Lambda_2S": "0.04 + 0.1i",
+          "g_Jpsi_Lambda_4D": "0.01 - 0.02i",
+          "g_Dbar_Xic_prime_2S": "15.99 + 5.04i",
+          "g_Dbar_star_Xic_2S": "-13.72 + 3.56i"
+        },
+        {
+          "JP": "1/2-",
+          "dominant_channel": "Dbar* Xi_c (S=1/2)",
+          "pole_M_MeV": 4474.9,
+          "pole_Gamma_MeV": 27.9,
+          "experiment_match": "P_ccs(4472) Belle (M=4471.7+/-4.8, Gamma=21.9+/-13.1 MeV)",
+          "g_Jpsi_Lambda_2S": "0.03 - 0.01i",
+          "g_Jpsi_Lambda_4D": "0.04 - 0.04i",
+          "g_Dbar_star_Xic_2S": "-13.57 - 7.87i",
+          "NOTE_CRITICAL_FOR_CHANNEL_A": "Look at Table III: for J^P=1/2- P_ccs(4472), g_{J/psi Lambda (^2S_{1/2})} = 0.03 - 0.01i while g_{J/psi Lambda (^4D_{1/2})} = 0.04 - 0.04i (HUGE D-wave fraction!)"
+        },
+        {
+          "JP": "3/2-",
+          "dominant_channel": "Dbar* Xi_c (S=3/2)",
+          "pole_M_MeV": 4459.3,
+          "pole_Gamma_MeV": 2.0,
+          "experiment_match": "P_ccs(4459) LHCb",
+          "g_Jpsi_Lambda_2D": "0.01 + 0.00i",
+          "g_Jpsi_Lambda_4S": "0.06 + 0.02i",
+          "g_Jpsi_Lambda_4D": "0.06 + 0.01i",
+          "g_Dbar_star_Xic_4S": "-15.07 + 0.76i",
+          "g_Dbar_Xic_star_4S": "-14.75 - 2.00i",
+          "NOTE_CRITICAL_FOR_CHANNEL_A": "Look at Table III: for J^P=3/2- P_ccs(4459), g_{J/psi Lambda (^4S_{3/2})} = 0.06 + 0.02i, g_{J/psi Lambda (^4D_{3/2})} = 0.06 + 0.01i, g_{J/psi Lambda (^2D_{3/2})} = 0.01 + 0.00i! This directly gives non-zero D-wave / S-wave ratio in the molecular coupled-channel model!"
+        },
+        {
+          "JP": "3/2-",
+          "dominant_channel": "Dbar* Xi_c'",
+          "pole_M_MeV": 4581.5,
+          "pole_Gamma_MeV": 10.2,
+          "g_Jpsi_Lambda_2D": "0.01 - 0.00i",
+          "g_Jpsi_Lambda_4S": "0.02 - 0.01i",
+          "g_Jpsi_Lambda_4D": "0.03 - 0.02i"
+        },
+        {
+          "JP": "3/2-",
+          "dominant_channel": "Dbar* Xi_c*",
+          "pole_M_MeV": 4643.1,
+          "pole_Gamma_MeV": 39.6,
+          "g_Jpsi_Lambda_2D": "0.00 + 0.02i",
+          "g_Jpsi_Lambda_4S": "0.01 - 0.03i",
+          "g_Jpsi_Lambda_4D": "0.03 - 0.06i"
+        },
+        {
+          "JP": "5/2-",
+          "dominant_channel": "Dbar* Xi_c*",
+          "pole_M_MeV": 4646.4,
+          "pole_Gamma_MeV": 7.6,
+          "g_Jpsi_Lambda_2D": "0.01 + 0.00i",
+          "g_Jpsi_Lambda_4D": "0.03 + 0.00i"
+        }
+      ],
+      "positive_parity_poles_Table_IV": [
+        {"JP": "1/2+", "pole_MeV": "4533.7 - 32.4i", "g_Jpsi_Lambda_2P": "0.01 + 0.00i", "g_Jpsi_Lambda_4P": "0.21 - 0.10i"},
+        {"JP": "1/2+", "pole_MeV": "4658.2 - 17.2i", "g_Jpsi_Lambda_2P": "0.09 + 0.02i", "g_Jpsi_Lambda_4P": "0.16 + 0.03i"},
+        {"JP": "3/2+", "pole_MeV": "4588.9 - 20.6i", "g_Jpsi_Lambda_2P": "0.02 - 0.01i", "g_Jpsi_Lambda_4P": "0.04 - 0.00i", "g_Jpsi_Lambda_4F": "0.03 - 0.00i"}
+      ],
+      "Belle_2025_reference_cited": {
+        "state": "P_ccs(4472) / Belle confirmation of P_cs(4459)",
+        "mass_MeV": {"val": 4471.7, "stat": 4.8, "syst": 0.6},
+        "width_MeV": {"val": 21.9, "stat": 13.1, "syst": 2.7}
+      }
+    },
+    "1904.09891": {
+      "arxiv_id": "1904.09891",
+      "journal_ref": "Phys. Rev. D 100, 016014 (2019)",
+      "source_url": "https://arxiv.org/abs/1904.09891",
+      "eprint_source_file": "MMfour50.tex",
+      "authors": ["Xin-Zhen Weng", "Xiao-Lin Chen", "Wei-Zhen Deng", "Shi-Lin Zhu"],
+      "title": "Hidden-charm pentaquarks and P_c states",
+      "model": "Extended chromomagnetic interaction (CMI) model: H_CM = -(3/4) sum_{i<j} m_{ij} F_i.F_j - sum_{i<j} v_{ij} S_i.S_j F_i.F_j",
+      "CMI_parameters_MeV_Table_I": {
+        "m_nnbar": 615.95, "m_nsbar": 794.22, "m_ssbar": 936.40, "m_ncbar": 1973.22, "m_scbar": 2076.14, "m_ccbar": 3068.53,
+        "v_nnbar": 477.92, "v_nsbar": 298.57, "v_ssbar": 249.18, "v_ncbar": 106.01, "v_scbar": 107.87, "v_ccbar": 85.12,
+        "m_nn": 724.85, "m_ns": 906.65, "m_ss": 1049.36, "m_nc": 2079.96, "m_sc": 2183.68, "m_cc": 3171.51,
+        "v_nn": 305.34, "v_ns": 212.75, "v_ss": 195.30, "v_nc": 62.81, "v_sc": 70.63, "v_cc": 56.75
+      },
+      "basis_Type_B_nnscbar_I0": {
+        "JP_1half_minus_7_states": [
+          "Psi_B1 = [(nn)_1^6 s]_{3/2}^8 (c cbar)_1^8",
+          "Psi_B2 = [(nn)_1^6 s]_{1/2}^8 (c cbar)_1^8",
+          "Psi_B3 = [(nn)_1^6 s]_{1/2}^8 (c cbar)_0^8",
+          "Psi_B4 = [(nn)_0^{3bar} s]_{1/2}^8 (c cbar)_1^8",
+          "Psi_B5 = [(nn)_0^{3bar} s]_{1/2}^8 (c cbar)_0^8",
+          "Psi_B6 = [(nn)_0^{3bar} s]_{1/2}^1 (c cbar)_1^1  [= Lambda x J/psi color-singlet!]",
+          "Psi_B7 = [(nn)_0^{3bar} s]_{1/2}^1 (c cbar)_0^1  [= Lambda x eta_c color-singlet!]"
+        ],
+        "JP_3half_minus_5_states": [
+          "Psi_B1 = [(nn)_1^6 s]_{3/2}^8 (c cbar)_1^8",
+          "Psi_B2 = [(nn)_1^6 s]_{3/2}^8 (c cbar)_0^8",
+          "Psi_B3 = [(nn)_1^6 s]_{1/2}^8 (c cbar)_1^8",
+          "Psi_B4 = [(nn)_0^{3bar} s]_{1/2}^8 (c cbar)_1^8",
+          "Psi_B5 = [(nn)_0^{3bar} s]_{1/2}^1 (c cbar)_1^1  [= Lambda x J/psi color-singlet!]"
+        ]
+      },
+      "nnscbar_I0_eigenstates_Table_V_and_XIV": {
+        "JP_1half_minus": [
+          {"mass_MeV": 4086.1, "scattering": "Lambda eta_c (4100)", "c_Lambda_Jpsi": 0.002, "c_Lambda_etac": 0.979},
+          {"mass_MeV": 4197.4, "c_Lambda_Jpsi": 0.652, "c_Lambda_etac": -0.059, "c_Lc_Dbars_star": -0.089, "c_Lc_Dbars": 0.795, "c_Xic_Dbar_star": -0.105, "c_Xic_Dbar": -0.061, "Gamma_etac_over_Jpsi": "inf (below J/psi Lambda)"},
+          {"mass_MeV": 4208.6, "c_Lambda_Jpsi": -0.735, "c_Lambda_etac": -0.057, "c_Lc_Dbars_star": -0.009, "c_Lc_Dbars": 0.234, "c_Xic_Dbar_star": 0.208, "c_Xic_Dbar": -0.371},
+          {"mass_MeV": 4386.6, "c_Lambda_Jpsi": 0.095, "c_Lambda_etac": -0.078, "c_Lc_Dbars_star": -0.894, "c_Lc_Dbars": -0.006, "c_Xic_Dbar_star": 0.267, "c_Xic_Dbar": -0.188, "Gamma_etac_over_Jpsi": 0.87},
+          {"mass_MeV": 4465.0, "c_Lambda_Jpsi": -0.091, "c_Lambda_etac": 0.132, "c_Lc_Dbars_star": 0.103, "c_Lc_Dbars": -0.015, "c_Xic_Dbar_star": 0.344, "c_Xic_Dbar": 0.548, "Gamma_etac_over_Jpsi": 2.6},
+          {"mass_MeV": 4489.6, "c_Lambda_Jpsi": -0.112, "c_Lambda_etac": -0.096, "c_Lc_Dbars_star": -0.052, "c_Lc_Dbars": 0.474, "c_Xic_Dbar_star": 0.336, "c_Xic_Dbar": 0.251, "Gamma_etac_over_Jpsi": 0.87},
+          {"mass_MeV": 4607.0, "c_Lambda_Jpsi": 0.076, "c_Lambda_etac": 0.041, "c_Lc_Dbars_star": -0.365, "c_Lc_Dbars": -0.089, "c_Xic_Dbar_star": 0.191, "c_Xic_Dbar": 0.104, "Gamma_etac_over_Jpsi": 0.33}
+        ],
+        "JP_3half_minus": [
+          {"mass_MeV": 4209.5, "scattering": "Lambda J/psi (4212)", "c_Lambda_Jpsi": 0.994},
+          {"mass_MeV": 4387.3, "c_Lambda_Jpsi": -0.031, "c_Lc_Dbars_star": -0.865, "c_Xic_star_Dbar": 0.197, "c_Xic_prime_Dbar_star": -0.446, "c_Xic_Dbar_star": 0.213},
+          {"mass_MeV": 4501.5, "c_Lambda_Jpsi": -0.077, "c_Lc_Dbars_star": -0.253, "c_Xic_star_Dbar": 0.631, "c_Xic_prime_Dbar_star": 0.433, "c_Xic_Dbar_star": -0.212},
+          {"mass_MeV": 4603.6, "c_Lambda_Jpsi": -0.006, "c_Lc_Dbars_star": -0.236, "c_Xic_star_Dbar": -0.189, "c_Xic_prime_Dbar_star": -0.169, "c_Xic_Dbar_star": -0.738},
+          {"mass_MeV": 4656.0, "c_Lambda_Jpsi": -0.065, "c_Lc_Dbars_star": 0.204, "c_Xic_star_Dbar": 0.234, "c_Xic_prime_Dbar_star": -0.319, "c_Xic_Dbar_star": -0.178}
+        ],
+        "JP_5half_minus": [
+          {"mass_MeV": 4680.6, "c_Lambda_Jpsi": 0.0, "c_Xic_star_Dbar_star": 0.817, "note": "S-wave decay to J/psi Lambda forbidden; only D-wave allowed"}
+        ]
+      },
+      "compact_decay_physics_note": "In the S-wave CMI compact pentaquark picture, OZI-superallowed fall-apart decay proceeds PURELY in S-wave (L=0) via the color-singlet overlap c_{Lambda J/psi}: for J^P=1/2^-, S=1/2 ONLY; for J^P=3/2^-, S=3/2 ONLY! There is ZERO D-wave admixture in the pure S-wave CMI fall-apart amplitude (unlike the coupled-channel OBE molecular model in 2504.07693 Table III where tensor/D-wave couplings g_{4D} are large!)."
+    }
+  }
+}
