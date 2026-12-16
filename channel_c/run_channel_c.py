@@ -3,15 +3,15 @@
 for e+e- -> gamma* / psi(4660) / Y(1--) -> Lambda_c+ Lambda_c-bar.
 
 Uses:
-  - /home/antigravity/phys_2026_001/common/qi_observables.py (shared verified QI core)
-  - /home/antigravity/phys_2026_001/literature/data_C.json (verbatim BESIII + VMD data)
+  - common/qi_observables.py (shared verified QI core)
+  - literature/data_C.json (verbatim BESIII + VMD data)
 
 Produces:
-  - /home/antigravity/phys_2026_001/channel_c/results_C.json
-  - /home/antigravity/phys_2026_001/channel_c/figures/fig1_besiii_formfactors_models.png
-  - /home/antigravity/phys_2026_001/channel_c/figures/fig2_4d_qi_observables.png
-  - /home/antigravity/phys_2026_001/channel_c/figures/fig3_angular_tomography_and_branches.png
-  - /home/antigravity/phys_2026_001/channel_c/figures/fig4_gap_c_kappaR_audit.png
+  - channel_c/results_C.json
+  - channel_c/figures/fig1_besiii_formfactors_models.png
+  - channel_c/figures/fig2_4d_qi_observables.png
+  - channel_c/figures/fig3_angular_tomography_and_branches.png
+  - channel_c/figures/fig4_gap_c_kappaR_audit.png
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from scipy.optimize import brentq, least_squares
 from scipy.stats import chi2 as chi2_dist, norm
 
 # Ensure repo root is importable
-ROOT = Path("/home/antigravity/phys_2026_001")
+ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -1249,8 +1249,8 @@ def main():
         "process": "e+e- -> gamma*/psi(4660)/Y(1--) -> Lambda_c+ Lambda_c-bar",
         "hilbert_space": "2 x 2 angle-conditioned rank-2 mixed state in S=1 triplet subspace",
         "provenance": {
-            "qi_library": "/home/antigravity/phys_2026_001/common/qi_observables.py",
-            "data_source": "/home/antigravity/phys_2026_001/literature/data_C.json",
+            "qi_library": "common/qi_observables.py",
+            "data_source": "literature/data_C.json",
             "magneton_conversion_used": {
                 "mu_Lc_nuclear_magnetons": MU_LC_NUC,
                 "mu_Lc_natural_Lc_magnetons": MU_HAT_LC,
@@ -1287,10 +1287,10 @@ def main():
             ],
         },
         "figures": [
-            str(FIG_DIR / "fig1_besiii_formfactors_models.png"),
-            str(FIG_DIR / "fig2_4d_qi_observables.png"),
-            str(FIG_DIR / "fig3_angular_tomography_and_branches.png"),
-            str(FIG_DIR / "fig4_gap_c_kappaR_audit.png"),
+            "channel_c/figures/fig1_besiii_formfactors_models.png",
+            "channel_c/figures/fig2_4d_qi_observables.png",
+            "channel_c/figures/fig3_angular_tomography_and_branches.png",
+            "channel_c/figures/fig4_gap_c_kappaR_audit.png",
         ],
     }
 

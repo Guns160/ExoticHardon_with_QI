@@ -1,7 +1,7 @@
 # Channel A Final Verdict & Gap-A Audit Report: $P_{cs}(4338)^0 / P_{cs}(4459)^0 \to J/\psi\,\Lambda$ ($3 \otimes 2$ Mixed State)
 
 **CHANNEL STATUS**: `STATUS: BLOCKED_BY_INPUT_GAP`  
-**DATA PROVENANCE**: All experimental parameters, coupling constants, and partial-wave poles are loaded verbatim from [`literature/data_A.json`](file:///home/antigravity/phys_2026_001/literature/data_A.json). All QI observables are computed via [`common/qi_observables.py`](file:///home/antigravity/phys_2026_001/common/qi_observables.py) and reproduced by [`run_channel_a.py`](file:///home/antigravity/phys_2026_001/channel_a/run_channel_a.py) $\to$ [`results_A.json`](file:///home/antigravity/phys_2026_001/channel_a/results_A.json) (zero warnings, Cutkosky checks $<1.7\times 10^{-9}$, unbinned MC checks within $1.3\%$).
+**DATA PROVENANCE**: All experimental parameters, coupling constants, and partial-wave poles are loaded verbatim from [`literature/data_A.json`](../literature/data_A.json). All QI observables are computed via [`common/qi_observables.py`](../common/qi_observables.py) and reproduced by [`run_channel_a.py`](run_channel_a.py) $\to$ [`results_A.json`](results_A.json) (zero warnings, Cutkosky checks $<1.7\times 10^{-9}$, unbinned MC checks within $1.3\%$).
 
 ---
 
@@ -113,7 +113,7 @@ To lift Channel A out of `BLOCKED_BY_INPUT_GAP` into a decisive test:
 
 ## Figures Produced
 
-- [`fig1_4d_qi_landscape_pcs4338.png`](file:///home/antigravity/phys_2026_001/channel_a/figures/fig1_4d_qi_landscape_pcs4338.png): 4-panel QI landscape ($\mathcal{N}(x)$, non-redundant $M_2(x)$, controlled $|\vec{P}|\in[0,1]$ scan, and Dim II CHSH nonlocality onset & Procrustean $2\sqrt{2}$ limit).
-- [`fig2_pcs4459_twopole_dispersion.png`](file:///home/antigravity/phys_2026_001/channel_a/figures/fig2_pcs4459_twopole_dispersion.png): $P_{cs}(4459)/P_{cs}(4472)$ two-pole dispersion ($\mathcal{N}(\sqrt{s})$, $d\mathcal{N}/d\sqrt{s}$, purity dip $\mathrm{Tr}\rho^2$, and $\Xi_b^- \to P_{cs}(3/2^-)K^-$ $\theta_X$-alignment signature).
-- [`fig3_triangle_loop_cusp_and_cutoffs.png`](file:///home/antigravity/phys_2026_001/channel_a/figures/fig3_triangle_loop_cusp_and_cutoffs.png): Relativistic $D/D^*$-exchange triangle loop $x(\Lambda_0)$ and $\Delta\Phi(\Lambda_0)$ (monopole vs dipole) plus near-threshold $\Xi_c^0\bar{D}^0 / \Xi_c^+ D^-$ double square-root cusp and exact Watson turn-on of $\Delta\Phi(\sqrt{s})$.
-- [`fig4_fisher_Neff_LHCb.png`](file:///home/antigravity/phys_2026_001/channel_a/figures/fig4_fisher_Neff_LHCb.png): 4D Cramér–Rao statistical precision validated by unbinned 4-body Monte Carlo and $N_{\text{eff}}^{3\sigma}$ comparison against LHCb Run 1+2, Run 3, and Upgrade II yields.
+- [`fig1_4d_qi_landscape_pcs4338.png`](figures/fig1_4d_qi_landscape_pcs4338.png): 4-panel QI landscape ($\mathcal{N}(x)$, non-redundant $M_2(x)$, controlled $|\vec{P}|\in[0,1]$ scan, and Dim II CHSH nonlocality onset & Procrustean $2\sqrt{2}$ limit).
+- [`fig2_pcs4459_twopole_dispersion.png`](figures/fig2_pcs4459_twopole_dispersion.png): $P_{cs}(4459)/P_{cs}(4472)$ two-pole dispersion ($\mathcal{N}(\sqrt{s})$, $d\mathcal{N}/d\sqrt{s}$, purity dip $\mathrm{Tr}\rho^2$, and $\Xi_b^- \to P_{cs}(3/2^-)K^-$ $\theta_X$-alignment signature).
+- [`fig3_triangle_loop_cusp_and_cutoffs.png`](figures/fig3_triangle_loop_cusp_and_cutoffs.png): Relativistic $D/D^*$-exchange triangle loop $x(\Lambda_0)$ and $\Delta\Phi(\Lambda_0)$ (monopole vs dipole) plus near-threshold $\Xi_c^0\bar{D}^0 / \Xi_c^+ D^-$ double square-root cusp and exact Watson turn-on of $\Delta\Phi(\sqrt{s})$.
+- [`fig4_fisher_Neff_LHCb.png`](figures/fig4_fisher_Neff_LHCb.png): 4D Cramér–Rao statistical precision validated by unbinned 4-body Monte Carlo and $N_{\text{eff}}^{3\sigma}$ comparison against LHCb Run 1+2, Run 3, and Upgrade II yields.

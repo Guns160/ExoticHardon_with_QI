@@ -542,15 +542,19 @@ def verify_magic_M2_properties():
 
 
 def cross_check_qi_core():
-    """Once common/qi_observables.py exists, cross-check every single function against our reference."""
-    common_dir = "/home/antigravity/phys_2026_001/common"
-    if not os.path.exists(os.path.join(common_dir, "qi_observables.py")):
-        print("\n[INFO] common/qi_observables.py not yet created; skipping qi-core cross-check for now.")
-        return
+    """Cross-check every single function in common/qi_observables.py against our reference."""
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    common_dir = os.path.join(repo_root, "common")
+    qi_module_path = os.path.join(common_dir, "qi_observables.py")
+    if not os.path.exists(qi_module_path):
+        raise FileNotFoundError(
+            f"Required module not found at {qi_module_path}; cannot run qi-core cross-check."
+        )
     print("=" * 72)
     print("CROSS-CHECKING common/qi_observables.py")
     print("=" * 72)
-    sys.path.insert(0, "/home/antigravity/phys_2026_001")
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
     import common.qi_observables as qi
 
     # 1. Random mixed-state cross-checks for (2,2), (3,2), (3,3)

@@ -1,6 +1,6 @@
 # Channel C Final Verdict & Gap-C Audit Report
 **Process:** $e^+e^- \to \gamma^*/\psi(4660)/Y(1^{--}) \to \Lambda_c^+\bar{\Lambda}_c^-$ ($2 \otimes 2$ angle-conditioned mixed state)  
-**Overall Verdict:** **`STATUS: BLOCKED_BY_INPUT_GAP`** *(with decisive partial positive exclusions of hadro-charmonium $H_{C4}$ at $14.1\sigma$, single-resonance tetraquark $H_{C3,\text{1res}}$ at $12.4\sigma$, and the published VMD benchmark $H_{C1a}$ at $11.9\sigma$–$21.1\sigma$)*
+**Overall Verdict:** **`STATUS: BLOCKED_BY_INPUT_GAP`** *(with decisive model-prior exclusions of HQSS hadro-charmonium $H_{C4}$ ($\lvert\kappa_R\rvert\le 0.35$) at $14.1\sigma$, single-resonance tetraquark $H_{C3,\text{1res}}$ at $12.4\sigma$, and the published Chen VMD parameter set $H_{C1a}$ at $11.9\sigma$–$21.1\sigma$)*
 
 ---
 
@@ -94,4 +94,4 @@ To promote Channel C from `BLOCKED_BY_INPUT_GAP` to a decisive `POSITIVE` struct
    - **Double-tag $\Lambda_c^+\bar{\Lambda}_c^-$ spin correlation $C_{xz}(\Theta = \pi/4)$ at $4.68\text{ GeV}$ and $4.84\text{--}4.95\text{ GeV}$:** Achievable at the Super Tau-Charm Facility (STCF, $\mathcal{L} \sim 1\text{ ab}^{-1}/\text{yr}$, $>10^6$ $\Lambda_c\bar{\Lambda}_c$ pairs), directly resolving $\mathrm{sgn}(\cos\Delta\Phi)$, pinning down the physical Bell-test analyzer axes, and testing whether $\Delta\Phi(\sqrt{s})$ remains in Quadrant IV ($\cos\Delta\Phi > +0.7$) or winds across $\pm\pi/2$ above $4.85\text{ GeV}$.
 
 ---
-*Generated from reproducible pipeline `/home/antigravity/phys_2026_001/channel_c/run_channel_c.py` (`results_C.json`, `figures/fig1–fig4.png`) verified against `common/qi_observables.py` and `literature/data_C.json`.*
+*Generated from reproducible pipeline `channel_c/run_channel_c.py` (`results_C.json`, `figures/fig1–fig4.png`) verified against `common/qi_observables.py` and `literature/data_C.json`.*

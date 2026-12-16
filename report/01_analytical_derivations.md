@@ -1,9 +1,9 @@
 # PHYS-2026-001 统一解析推导文档：三大基准奇特强子衰变道中的终态量子信息可观测量体系与层析重构映射
 
 **项目代号：** PHYS-2026-001（*Final-State Quantum Information Observables as Structural Discriminants for Exotic Hadrons across Three Benchmark Decay Channels*）  
-**核心代码与独立验证：** 共享量子信息核心库 [`common/qi_observables.py`](file:///home/antigravity/phys_2026_001/common/qi_observables.py)（45/45 单元测试通过 [`test_qi_observables.py`](file:///home/antigravity/phys_2026_001/common/test_qi_observables.py)）、独立符号与数值交叉审计 [`verification/verify_foundations.py`](file:///home/antigravity/phys_2026_001/verification/verify_foundations.py) 及总审计报告 [`verification/final_audit_report.md`](file:///home/antigravity/phys_2026_001/verification/final_audit_report.md)  
-**原始文献溯源：** [`literature/sources_index.md`](file:///home/antigravity/phys_2026_001/literature/sources_index.md)（全部 16 篇指定论文 + 1 篇伴随论文 `2312.16753` 均直接由 arXiv 官方 LaTeX 源码逐字抽取，并经 INSPIRE-HEP 与 PDG 2025/2026 校验）  
-**分通道解析原文：** [`channel_a/derivation_A.md`](file:///home/antigravity/phys_2026_001/channel_a/derivation_A.md) · [`channel_b/derivation_B.md`](file:///home/antigravity/phys_2026_001/channel_b/derivation_B.md) · [`channel_c/derivation_C.md`](file:///home/antigravity/phys_2026_001/channel_c/derivation_C.md)
+**核心代码与独立验证：** 共享量子信息核心库 [`common/qi_observables.py`](../common/qi_observables.py)（45/45 单元测试通过 [`test_qi_observables.py`](../common/test_qi_observables.py)）、独立符号与数值交叉审计 [`verification/verify_foundations.py`](../verification/verify_foundations.py) 及总审计报告 [`verification/final_audit_report.md`](../verification/final_audit_report.md)  
+**原始文献溯源：** [`literature/sources_index.md`](../literature/sources_index.md)（全部 16 篇指定论文 + 1 篇伴随论文 `2312.16753` 均直接由 arXiv 官方 LaTeX 源码逐字抽取，并经 INSPIRE-HEP 与 PDG 2025/2026 校验）  
+**分通道解析原文：** [`channel_a/derivation_A.md`](../channel_a/derivation_A.md) · [`channel_b/derivation_B.md`](../channel_b/derivation_B.md) · [`channel_c/derivation_C.md`](../channel_c/derivation_C.md)
 
 ---
 
@@ -50,6 +50,9 @@ $$\rho_{AB}(\sqrt{s}, \Omega) = \frac{T(\sqrt{s}, \Omega)\,\rho_X(\sqrt{s}, \Ome
      $$B_{\text{corr}} = \begin{pmatrix} 0 & 2/\sqrt{3} & 2 \\ 2/\sqrt{3} & 0 & 2/\sqrt{3} \\ 2 & 2/\sqrt{3} & 0 \end{pmatrix},$$
      对最大纠缠态 $|\Phi_3^+\rangle$ 给出精确值 $I_3(|\Phi_3^+\rangle) = \frac{4(3+2\sqrt{3})}{9} \approx 2.87293335$，对 Acín–Durt–Gisin–Latorre 最优态（$\gamma = \frac{\sqrt{11}-\sqrt{3}}{2} \approx 0.792287$）达到量子全局上界 $\lambda_{\max}(\mathcal{B}_{\text{CGLMP}}) = 1 + \sqrt{11/3} \approx 2.91485422$。库函数同时计算物理螺旋度固定基期望 $I_3^{\text{fixed}} = \mathrm{Tr}(\rho \mathcal{B}_{\text{CGLMP}})$ 与连续局部幺正极值 $I_3^{\max} = \max_{U_A, U_B \in SU(3)} \mathrm{Tr}[\rho (U_A \otimes U_B)^\dagger \mathcal{B}_{\text{CGLMP}}(U_A \otimes U_B)]$（采用谱 Barzilai–Borwein 黎曼梯度上升 + 局部指数坐标 BFGS 精化，精度 $<10^{-8}$）。
 
+   > [!NOTE]
+   > **对撞机自分析层析与无漏洞贝尔检验的边界说明：** 本文所计算的 $B_{\max}^{\text{sub}} > 2$、$I_3 > 2$ 与 $m_{12} > 1$（$\Delta\Theta_{\text{Bell}}$）刻画的是由末态自分析角分布重构出的量子自旋密度矩阵 $\rho_{AB}$ 对相应贝尔算符经典上界的违背（作为鉴别强子内部自旋结构的连续定量判据），**并不构成**量子基础意义下满足类空间隔与自由基选择的无漏洞（loophole-free）贝尔非定域性检验。
+
 3. **维度 III — 相位敏感量子相干见证与非稳定子魔性（Phase Witness & Stabilizer Rényi Entropy Magic $M_2$）：**
    - 包括通道 A 的横极化条件化及四体联合 $T_N$-odd 相位交叉矩、通道 B 的极角加权方位角见证 $W_{\cos\chi}$、以及基于广义泡利 / Weyl–Heisenberg 群 $\mathcal{G} = \mathcal{G}_{d_A} \otimes \mathcal{G}_{d_B}$（$d=2$ 取 $\{I, \sigma_x, \sigma_y, \sigma_z\}$；$d=3$ 取 $\{X^a Z^b : a,b\in\{0,1,2\},\, \omega=e^{2\pi i/3}\}$）的二阶稳定子 Rényi 熵（Magic $M_2$）：
      $$M_2(\rho) = -\ln\!\left(\frac{\sum_{P \in \mathcal{G}} |\mathrm{Tr}(\rho P)|^4}{d\,\mathrm{Tr}(\rho^2)}\right) = -\ln\!\left(\frac{\sum_{P \in \mathcal{G}} |\mathrm{Tr}(\rho P)|^4}{\sum_{P \in \mathcal{G}} |\mathrm{Tr}(\rho P)|^2}\right).$$
@@ -73,7 +76,7 @@ $$\rho_{AB}(\sqrt{s}, \Omega) = \frac{T(\sqrt{s}, \Omega)\,\rho_X(\sqrt{s}, \Ome
 
 ## 第二章 通道 A 解析推导：$P_{cs}(4338)^0 / P_{cs}(4459)^0 \to J/\psi\,\Lambda$（$3 \otimes 2$ 混合态）
 
-*(符号验证脚本：[`channel_a/verify_symbolic_A.py`](file:///home/antigravity/phys_2026_001/channel_a/verify_symbolic_A.py)；相对论三角圈引擎：[`channel_a/triangle_loop_A.py`](file:///home/antigravity/phys_2026_001/channel_a/triangle_loop_A.py))*
+*(符号验证脚本：[`channel_a/verify_symbolic_A.py`](../channel_a/verify_symbolic_A.py)；相对论三角圈引擎：[`channel_a/triangle_loop_A.py`](../channel_a/triangle_loop_A.py))*
 
 ### 2.1 Jacob–Wick 螺旋度振幅、宇称相位审计与 $L$-$S$ 正交变换
 
@@ -151,7 +154,7 @@ $$|\psi_+\rangle = a|+1,+\tfrac{1}{2}\rangle - b|0,-\tfrac{1}{2}\rangle, \qquad 
 
 ## 第三章 通道 B 解析推导：$f_0(1710)\to\omega\omega$ 与 $f_0(2100)\to\phi\phi$（$3 \otimes 3$ 双 Qutrit 态）
 
-*(数值与符号验证脚本：[`channel_b/run_channel_b.py`](file:///home/antigravity/phys_2026_001/channel_b/run_channel_b.py)；文献库：[`literature/data_B.json`](file:///home/antigravity/phys_2026_001/literature/data_B.json))*
+*(数值与符号验证脚本：[`channel_b/run_channel_b.py`](../channel_b/run_channel_b.py)；文献库：[`literature/data_B.json`](../literature/data_B.json))*
 
 ### 3.1 硬运动学防线与相对论助推因子 $\kappa_{\text{kin}}$
 
@@ -219,7 +222,7 @@ $$W(\theta_1, \theta_2, \chi;\, f_L, c_\delta) = \frac{9}{8\pi}\!\left[f_L \cos^
 
 ## 第四章 通道 C 解析推导：$e^+e^- \to \gamma^*/\psi(4660)/Y(1^{--}) \to \Lambda_c^+\bar{\Lambda}_c^-$（$2 \otimes 2$ 角度条件化混合态）
 
-*(数值与符号验证脚本：[`channel_c/run_channel_c.py`](file:///home/antigravity/phys_2026_001/channel_c/run_channel_c.py)；文献库：[`literature/data_C.json`](file:///home/antigravity/phys_2026_001/literature/data_C.json))*
+*(数值与符号验证脚本：[`channel_c/run_channel_c.py`](../channel_c/run_channel_c.py)；文献库：[`literature/data_C.json`](../literature/data_C.json))*
 
 ### 4.1 Sachs 形状因子、符号约定统一与秩-2 精确自旋密度矩阵
 
@@ -282,10 +285,10 @@ $$C_{xx} = \frac{\sin^2\Theta}{I_0(\Theta)}, \qquad C_{yy} = \frac{-\alpha_\psi\
 
 | 模块 | 文件路径 | 核心验证精度与结论 |
 | :--- | :--- | :--- |
-| 共享 QI 核心库 | [`common/qi_observables.py`](file:///home/antigravity/phys_2026_001/common/qi_observables.py) / [`test_qi_observables.py`](file:///home/antigravity/phys_2026_001/common/test_qi_observables.py) | 45/45 `pytest` 通过；代数精度 $\le 10^{-12}$，`SU(3)xSU(3)` CGLMP 与 `CP^2` CHSH 优化精度 $\le 10^{-8}$ |
-| 独立基础交叉审计 | [`verification/verify_foundations.py`](file:///home/antigravity/phys_2026_001/verification/verify_foundations.py) | 全部 3 通道闭式定理、矩阵元与 `qi_observables.py` 独立交叉核验通过 |
-| 通道 A 符号与数值 | [`channel_a/verify_symbolic_A.py`](file:///home/antigravity/phys_2026_001/channel_a/verify_symbolic_A.py) · [`triangle_loop_A.py`](file:///home/antigravity/phys_2026_001/channel_a/triangle_loop_A.py) · [`run_channel_a.py`](file:///home/antigravity/phys_2026_001/channel_a/run_channel_a.py) | 全部定理 $\le 1.3\times 10^{-15}$；Cutkosky 校验 $<1.7\times 10^{-9}$；4D Fisher 与无分箱 MC 吻合至 $0.04\%\text{--}1.3\%$ |
-| 通道 B 解析与数值 | [`channel_b/run_channel_b.py`](file:///home/antigravity/phys_2026_001/channel_b/run_channel_b.py) | 闭式 $M_2, I_3^{\text{fixed}}$ 误差 $\le 2.7\times 10^{-15}$；Dirac–Fierz 精确验证；硬运动学防线生效 |
-| 通道 C 解析与数值 | [`channel_c/run_channel_c.py`](file:///home/antigravity/phys_2026_001/channel_c/run_channel_c.py) | 6 项闭式公式及定理 C.1/C.2 误差 $\le 1.9\times 10^{-15}$；陈等 `2407.19445` $\chi^2$ 逐位复现 |
-| 文献原始数据溯源 | [`literature/sources_index.md`](file:///home/antigravity/phys_2026_001/literature/sources_index.md) · [`data_A.json`](file:///home/antigravity/phys_2026_001/literature/data_A.json) · [`data_B.json`](file:///home/antigravity/phys_2026_001/literature/data_B.json) · [`data_C.json`](file:///home/antigravity/phys_2026_001/literature/data_C.json) | 17 篇 arXiv LaTeX 源码逐字抽取 + INSPIRE DOI + PDG 2025/2026，零编造数据 |
-| 全流程一键复现 | [`run_all.py`](file:///home/antigravity/phys_2026_001/run_all.py) | 使用 `.venv/bin/python` 一键串行执行全部 6 项测试与管线并校验 6 份 JSON 及 13 张图件 |
+| 共享 QI 核心库 | [`common/qi_observables.py`](../common/qi_observables.py) / [`test_qi_observables.py`](../common/test_qi_observables.py) | 45/45 `pytest` 通过；代数精度 $\le 10^{-12}$，`SU(3)xSU(3)` CGLMP 与 `CP^2` CHSH 优化精度 $\le 10^{-8}$ |
+| 独立基础交叉审计 | [`verification/verify_foundations.py`](../verification/verify_foundations.py) | 全部 3 通道闭式定理、矩阵元与 `qi_observables.py` 独立交叉核验通过 |
+| 通道 A 符号与数值 | [`channel_a/verify_symbolic_A.py`](../channel_a/verify_symbolic_A.py) · [`triangle_loop_A.py`](../channel_a/triangle_loop_A.py) · [`run_channel_a.py`](../channel_a/run_channel_a.py) | 全部定理 $\le 1.3\times 10^{-15}$；Cutkosky 校验 $<1.7\times 10^{-9}$；4D Fisher 与无分箱 MC 吻合至 $0.04\%\text{--}1.3\%$ |
+| 通道 B 解析与数值 | [`channel_b/run_channel_b.py`](../channel_b/run_channel_b.py) | 闭式 $M_2, I_3^{\text{fixed}}$ 误差 $\le 2.7\times 10^{-15}$；Dirac–Fierz 精确验证；硬运动学防线生效 |
+| 通道 C 解析与数值 | [`channel_c/run_channel_c.py`](../channel_c/run_channel_c.py) | 6 项闭式公式及定理 C.1/C.2 误差 $\le 1.9\times 10^{-15}$；陈等 `2407.19445` $\chi^2$ 逐位复现 |
+| 文献原始数据溯源 | [`literature/sources_index.md`](../literature/sources_index.md) · [`data_A.json`](../literature/data_A.json) · [`data_B.json`](../literature/data_B.json) · [`data_C.json`](../literature/data_C.json) | 17 篇 arXiv LaTeX 源码逐字抽取 + INSPIRE DOI + PDG 2025/2026，零编造数据 |
+| 全流程一键复现 | [`run_all.py`](../run_all.py) | 使用 `.venv/bin/python` 一键串行执行全部 6 项测试与管线并校验 6 份 JSON 及 13 张图件 |

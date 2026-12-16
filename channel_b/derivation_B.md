@@ -2,14 +2,14 @@
 
 **Swarm / Task:** PHYS-2026-001 — Channel B (`chan-b`)  
 **Benchmark Decays:** Primary on-shell $f_0(1710) \to \omega\omega$ and $f_0(2100) \to \phi\phi$; near-threshold upper-tail $f_0(1710) \to \omega\phi$ and $f_0(1710) \to K^*\bar{K}^*$; cross-flavor lever arm $f_0(2100) \to \omega\omega$.  
-**Verified Inputs:** [`literature/data_B.json`](file:///home/antigravity/phys_2026_001/literature/data_B.json) (PDG 2025/2026, BESIII `1602.01523` & `1211.5668`, Geng–Oset `0812.1199`, Cheng–Chua–Liu `hep-ph/0607206`, Sarantsev et al. `2103.09680`, Chen et al. `2412.13455`).  
-**Shared QI Core:** [`common/qi_observables.py`](file:///home/antigravity/phys_2026_001/common/qi_observables.py).
+**Verified Inputs:** [`literature/data_B.json`](../literature/data_B.json) (PDG 2025/2026, BESIII `1602.01523` & `1211.5668`, Geng–Oset `0812.1199`, Cheng–Chua–Liu `hep-ph/0607206`, Sarantsev et al. `2103.09680`, Chen et al. `2412.13455`).  
+**Shared QI Core:** [`common/qi_observables.py`](../common/qi_observables.py).
 
 ---
 
 ## 1. Hard Kinematic Guardrail and Physical Decay Channels
 
-Using PDG 2025/2026 masses verbatim from [`literature/data_B.json`](file:///home/antigravity/phys_2026_001/literature/data_B.json):
+Using PDG 2025/2026 masses verbatim from [`literature/data_B.json`](../literature/data_B.json):
 - $m_\omega = 782.66 \pm 0.13\text{ MeV}$ ($\Gamma_\omega = 8.68 \pm 0.13\text{ MeV}$),
 - $m_\phi = 1019.460 \pm 0.016\text{ MeV}$ ($\Gamma_\phi = 4.249 \pm 0.013\text{ MeV}$),
 - $m_{K^{*0}} = 895.55 \pm 0.20\text{ MeV}$ ($\Gamma = 47.3 \pm 0.5\text{ MeV}$), $m_{K^{*\pm}} = 891.67 \pm 0.26\text{ MeV}$ ($\Gamma = 51.4 \pm 0.8\text{ MeV}$),
@@ -18,7 +18,7 @@ Using PDG 2025/2026 masses verbatim from [`literature/data_B.json`](file:///home
 
 **Hard Kinematic Constraint:**  
 $$2 m_\phi = 2038.92\text{ MeV} > M_{f_0(1710)} = 1733^{+8}_{-7}\text{ MeV} \quad (\text{deficit } \Delta M = -305.92\text{ MeV} \approx -2.0\,\Gamma_{f_0(1710)}).$$
-On-shell $f_0(1710) \to \phi\phi$ is kinematically **strictly forbidden** and is programmatically blocked by an explicit guardrail in [`run_channel_b.py`](file:///home/antigravity/phys_2026_001/channel_b/run_channel_b.py).
+On-shell $f_0(1710) \to \phi\phi$ is kinematically **strictly forbidden** and is programmatically blocked by an explicit guardrail in [`run_channel_b.py`](run_channel_b.py).
 
 For any kinematically open $0^{++}(M_X) \to V_1(p_1, m_1) V_2(p_2, m_2)$ decay ($M_X > m_1 + m_2$), the rest-frame kinematics are:
 $$E_1 = \frac{M_X^2 + m_1^2 - m_2^2}{2 M_X}, \qquad E_2 = \frac{M_X^2 + m_2^2 - m_1^2}{2 M_X}, \qquad p = \frac{\lambda^{1/2}(M_X^2, m_1^2, m_2^2)}{2 M_X},$$
@@ -128,7 +128,7 @@ $$B_{\rm corr} = \begin{pmatrix} 0 & \frac{2}{\sqrt{3}} & 2 \\ \frac{2}{\sqrt{3}
 
 ### Theorem 4 (Exact Closed-Form Two-Qutrit Weyl–Heisenberg Magic $M_2(f_L, \delta)$)
 
-For the bipartite Weyl–Heisenberg group $\mathcal{G}_3^{\otimes 2} = \{X^{r_1} Z^{s_1} \otimes X^{r_2} Z^{s_2}\}$ ($\omega = e^{2\pi i/3}$, $|\mathcal{G}_3^{\otimes 2}| = 81$) with the standard mixed-state normalized Leone–Oliviero–Hamma (PRL 128, 050402 (2022)) Stabilizer Rényi Entropy implemented in [`common/qi_observables.py`](file:///home/antigravity/phys_2026_001/common/qi_observables.py):
+For the bipartite Weyl–Heisenberg group $\mathcal{G}_3^{\otimes 2} = \{X^{r_1} Z^{s_1} \otimes X^{r_2} Z^{s_2}\}$ ($\omega = e^{2\pi i/3}$, $|\mathcal{G}_3^{\otimes 2}| = 81$) with the standard mixed-state normalized Leone–Oliviero–Hamma (PRL 128, 050402 (2022)) Stabilizer Rényi Entropy implemented in [`common/qi_observables.py`](../common/qi_observables.py):
 $$M_2(\rho) = -\ln\!\left(\frac{\sum_{P \in \mathcal{G}_3^{\otimes 2}} |\mathrm{Tr}(\rho P)|^4}{d\,\mathrm{Tr}(\rho^2)}\right) = -\ln\!\left(\frac{\sum_{P} |\mathrm{Tr}(\rho P)|^4}{\sum_{P} |\mathrm{Tr}(\rho P)|^2}\right) \ge 0 \qquad (d = 9).$$
 *(Normalization Transparency Note: Using $d\,\mathrm{Tr}(\rho^2)$ in the denominator guarantees $M_2(\rho) \ge 0$ and $M_2(I_d/d) = 0$ for mixed states; an alternative expression writing $d\,\mathrm{Tr}(\rho^2)^2$ differs by $-S_2(\rho) = +\ln\mathrm{Tr}(\rho^2) \le 0$, giving $-\ln d < 0$ on $I_d/d$, while for all pure states $\mathrm{Tr}(\rho^2) = 1$ both expressions are identically $-\ln(\Sigma_4/9)$.)*
 For $|\psi(f_L, \delta)\rangle = \sum_{k=0}^2 c_k |k,k\rangle$, $\langle \psi | X^{r_1} Z^{s_1} \otimes X^{r_2} Z^{s_2} | \psi \rangle$ vanishes unless $r_1 = r_2 \equiv r$, and depends only on $s \equiv s_1 + s_2 \pmod 3$ (multiplicity 3 each):

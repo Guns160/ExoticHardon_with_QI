@@ -2,7 +2,7 @@
 
 **Auditor:** `verifier` (Independent Physicist & Code Auditor)  
 **Date:** 2026-12-09  
-**Audit Scripts & Checklist:** [`audit_checklist.md`](file:///home/antigravity/phys_2026_001/verification/audit_checklist.md), [`verify_foundations.py`](file:///home/antigravity/phys_2026_001/verification/verify_foundations.py)  
+**Audit Scripts & Checklist:** [`audit_checklist.md`](audit_checklist.md), [`verify_foundations.py`](verify_foundations.py)  
 **Overall Audit Verdict:** **ALL FIVE SWARM COMPONENTS (`qi-core`, `lit-scout`, `chan-a`, `chan-b`, `chan-c`) PASSED FULL INDEPENDENT AUDIT.**
 
 ---
@@ -11,18 +11,18 @@
 
 | Component | Owner | Deliverables Audited | Scratch Re-Run / Test Result | Independent Verification Precision | Final Audit Status |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **Shared QI Core** | `qi-core` | [`common/qi_observables.py`](file:///home/antigravity/phys_2026_001/common/qi_observables.py), [`common/test_qi_observables.py`](file:///home/antigravity/phys_2026_001/common/test_qi_observables.py), `.venv` | `pytest`: **45 passed, 0 failed** (32.9s) | $\le 10^{-12}$ (all algebraic), $\le 10^{-8}$ (`SU(3)xSU(3)` CGLMP & `CP^2` CHSH) | **PASS** |
-| **Literature & Provenance** | `lit-scout` | [`literature/data_A.json`](file:///home/antigravity/phys_2026_001/literature/data_A.json), [`data_B.json`](file:///home/antigravity/phys_2026_001/literature/data_B.json), [`data_C.json`](file:///home/antigravity/phys_2026_001/literature/data_C.json), [`sources_index.md`](file:///home/antigravity/phys_2026_001/literature/sources_index.md) | 16 assigned + 1 companion arXiv TeX tarballs + INSPIRE DOIs + PDG 2025/2026 | Zero fabricated values; all arithmetic/sum rules & gap flags verified | **PASS** |
-| **Channel A ($3 \otimes 2$)** | `chan-a` | [`derivation_A.md`](file:///home/antigravity/phys_2026_001/channel_a/derivation_A.md), [`verify_symbolic_A.py`](file:///home/antigravity/phys_2026_001/channel_a/verify_symbolic_A.py), [`triangle_loop_A.py`](file:///home/antigravity/phys_2026_001/channel_a/triangle_loop_A.py), [`run_channel_a.py`](file:///home/antigravity/phys_2026_001/channel_a/run_channel_a.py), [`results_A.json`](file:///home/antigravity/phys_2026_001/channel_a/results_A.json), [`verdict_A.md`](file:///home/antigravity/phys_2026_001/channel_a/verdict_A.md), 4 figures | Exit code **0** (137.3s); Cutkosky err $\le 1.66\times 10^{-9}$; MC/Fisher agree to $0.04\%$–$1.3\%$ | All exact theorems verified to $\le 1.3\times 10^{-15}$; Verdict: `BLOCKED_BY_INPUT_GAP` | **PASS** |
-| **Channel B ($3 \otimes 3$)** | `chan-b` | [`derivation_B.md`](file:///home/antigravity/phys_2026_001/channel_b/derivation_B.md), [`run_channel_b.py`](file:///home/antigravity/phys_2026_001/channel_b/run_channel_b.py), [`results_B.json`](file:///home/antigravity/phys_2026_001/channel_b/results_B.json), [`verdict_B.md`](file:///home/antigravity/phys_2026_001/channel_b/verdict_B.md), 5 figures | Exit code **0** (re-run verified before & after #24 sync fix) | Closed-form $M_2, I_3^{\rm fixed}$ $\le 2.7\times 10^{-15}$; Dirac–Fierz exact; Verdict: `BLOCKED_BY_INPUT_GAP` | **PASS** |
-| **Channel C ($2 \otimes 2$)** | `chan-c` | [`derivation_C.md`](file:///home/antigravity/phys_2026_001/channel_c/derivation_C.md), [`run_channel_c.py`](file:///home/antigravity/phys_2026_001/channel_c/run_channel_c.py), [`results_C.json`](file:///home/antigravity/phys_2026_001/channel_c/results_C.json), [`verdict_C.md`](file:///home/antigravity/phys_2026_001/channel_c/verdict_C.md), 4 figures | Exit code **0**; bit-for-bit reproducibility | All 6 QI closed forms & Theorems C.1/C.2 $\le 1.9\times 10^{-15}$; $H_{C1a}$ $\chi^2$ exact; Verdict: `BLOCKED_BY_INPUT_GAP` | **PASS** |
+| **Shared QI Core** | `qi-core` | [`common/qi_observables.py`](../common/qi_observables.py), [`common/test_qi_observables.py`](../common/test_qi_observables.py), `.venv` | `pytest`: **45 passed, 0 failed** (32.9s) | $\le 10^{-12}$ (all algebraic), $\le 10^{-8}$ (`SU(3)xSU(3)` CGLMP & `CP^2` CHSH) | **PASS** |
+| **Literature & Provenance** | `lit-scout` | [`literature/data_A.json`](../literature/data_A.json), [`data_B.json`](../literature/data_B.json), [`data_C.json`](../literature/data_C.json), [`sources_index.md`](../literature/sources_index.md) | 16 assigned + 1 companion arXiv TeX tarballs + INSPIRE DOIs + PDG 2025/2026 | Zero fabricated values; all arithmetic/sum rules & gap flags verified | **PASS** |
+| **Channel A ($3 \otimes 2$)** | `chan-a` | [`derivation_A.md`](../channel_a/derivation_A.md), [`verify_symbolic_A.py`](../channel_a/verify_symbolic_A.py), [`triangle_loop_A.py`](../channel_a/triangle_loop_A.py), [`run_channel_a.py`](../channel_a/run_channel_a.py), [`results_A.json`](../channel_a/results_A.json), [`verdict_A.md`](../channel_a/verdict_A.md), 4 figures | Exit code **0** (137.3s); Cutkosky err $\le 1.66\times 10^{-9}$; MC/Fisher agree to $0.04\%$–$1.3\%$ | All exact theorems verified to $\le 1.3\times 10^{-15}$; Verdict: `BLOCKED_BY_INPUT_GAP` | **PASS** |
+| **Channel B ($3 \otimes 3$)** | `chan-b` | [`derivation_B.md`](../channel_b/derivation_B.md), [`run_channel_b.py`](../channel_b/run_channel_b.py), [`results_B.json`](../channel_b/results_B.json), [`verdict_B.md`](../channel_b/verdict_B.md), 5 figures | Exit code **0** (re-run verified before & after #24 sync fix) | Closed-form $M_2, I_3^{\rm fixed}$ $\le 2.7\times 10^{-15}$; Dirac–Fierz exact; Verdict: `BLOCKED_BY_INPUT_GAP` | **PASS** |
+| **Channel C ($2 \otimes 2$)** | `chan-c` | [`derivation_C.md`](../channel_c/derivation_C.md), [`run_channel_c.py`](../channel_c/run_channel_c.py), [`results_C.json`](../channel_c/results_C.json), [`verdict_C.md`](../channel_c/verdict_C.md), 4 figures | Exit code **0**; bit-for-bit reproducibility | All 6 QI closed forms & Theorems C.1/C.2 $\le 1.9\times 10^{-15}$; $H_{C1a}$ $\chi^2$ exact; Verdict: `BLOCKED_BY_INPUT_GAP` | **PASS** |
 
 ---
 
 ## 2. Detailed Component-by-Component Audit Record
 
 ### 2.1 Shared Quantum Information Core (`qi-core`)
-- **Environment & Tests:** `/home/antigravity/phys_2026_001/.venv/bin/python` (CPython 3.12.16) cleanly imports `numpy`, `scipy`, `sympy`, `matplotlib`, `mpmath`, `pytest`. Running `pytest -v common/test_qi_observables.py` passed all **45 / 45** unit tests.
+- **Environment & Tests:** `.venv/bin/python` (CPython 3.12.16) cleanly imports `numpy`, `scipy`, `sympy`, `matplotlib`, `mpmath`, `pytest`. Running `pytest -v common/test_qi_observables.py` passed all **45 / 45** unit tests.
 - **Independent Cross-Check (`verification/verify_foundations.py`):** Independently coded all QI primitives from scratch and verified exact agreement against `common/qi_observables.py` across random physical states of dimensions `(2, 2)`, `(3, 2)`, and `(3, 3)`:
   - `validate_rho`, `partial_transpose` (`sys=0` vs `sys=1`), `negativity`, `reduced_density_matrix`, `von_neumann_entropy` (natural log confirmed: $\ln 2$ and $\ln 3$), `purity`, `concurrence_2x2`, `horodecki_m12`.
   - `cglmp_bell_operator` matches independent Collins et al. (PRL 88, 040404, 2002) construction element-by-element ($\le 10^{-13}$); `cglmp_I3` reproduces $I_3(|\Phi_3^+\rangle) = 4(3+2\sqrt{3})/9 = 2.87293335$, Acín optimal $1+\sqrt{11/3} = 2.91485422$, AND runs continuous spectral Riemannian `SU(3) x SU(3)` ascent + BFGS polish (verified to strictly beat Schmidt permutations at $f_L=0 \to 2.2962$, $f_L=0.85 \to 2.2915$, $f_L=1 \to 1.4738$).
@@ -72,3 +72,19 @@
 ## 3. Cross-Channel Synthesis Sign-Off
 
 All mathematical derivations, independent symbolic/numerical cross-checks, code reproducibility runs, literature provenances, uncertainty scans, anti-hallucination guardrails, and Gap Audit Reports across Channels A, B, and C are **100% verified and ready for coordinator synthesis into the final PHYS-2026-001 deliverable.**
+
+---
+
+## 4. Independent Read-Only Audits (`claude-opus-5-5-high`) & Final Closure
+
+Following synthesis of `report/01_analytical_derivations.md`, `report/02_verdict_and_gap_audit.md`, and `run_all.py`, two independent read-only audit passes were conducted on **`claude-opus-5-5-high`**:
+
+1. **Pre-Release Read-Only Final Audit (`final-reviewer`, board `#33` → `#40`):**
+   - Independently verified all Channel A/B/C analytical theorems, closed forms, literature provenance, and frozen `results_{A,B,C}.json` via pure in-memory SymPy/NumPy checks.
+   - Identified 8 text/sync defects (`B1`–`B8`: Channel A $\mathcal{N}''(1/3)=-2$ and $M_2'(1/3)=6/13$, Channel B intermediate Taylor coefficients, stale `results_A`/`results_B` table entries after `run_all.py`, kinematic rounding, and unescaped `|` inside Markdown table math) plus 7 minor clarifications (`m1`–`m7`).
+   - All 8 blocking defects and 7 minor notes were fixed across `channel_{a,b,c}/` and `report/` (`#35`–`#38`) with frozen JSON numeric fields preserved, and re-audited to **`FINAL READ-ONLY AUDIT: APPROVED`** (`#40`).
+2. **Post-Push Full-Run Read-Only Audit (`opus-reviewer`, board `#43`):**
+   - Independently streamed arXiv `2508.11400` `Table II` in memory to confirm verbatim agreement with `literature/data_C.json`, reproduced all Channel C $\chi^2/\sigma$ values, and confirmed `README.md` consistency and clean git history (`ba6047b`).
+   - Identified 1 external-clone portability blocker (`B1`: hardcoded `ROOT` in `channel_c/run_channel_c.py`) plus minor/info improvements (`m1`: hardcoded path & silent skip in `verification/verify_foundations.py`; `m2`: `derivation_A.md` L141 OBE($-^4D$) $\mathcal{N}=0.051$ note; `m3`: confirmed `#40` L79 note was a false positive; `m4`: converting `file:///home/antigravity/...` links to GitHub-relative paths; `m5`: syncing `final_audit_report.md` and `audit_checklist.md`; `i1`–`i4`: `--check` isolated verification mode in `run_all.py`, pinned versions in `requirements.txt`, prior-conditioned exclusion wording, and collider self-analyzing Bell-test caveat).
+   - All `B1`, `m1`–`m5`, and `i1`–`i4` items were resolved and verified via isolated external-copy testing.
+

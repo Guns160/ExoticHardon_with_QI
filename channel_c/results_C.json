@@ -3,8 +3,8 @@
   "process": "e+e- -> gamma*/psi(4660)/Y(1--) -> Lambda_c+ Lambda_c-bar",
   "hilbert_space": "2 x 2 angle-conditioned rank-2 mixed state in S=1 triplet subspace",
   "provenance": {
-    "qi_library": "/home/antigravity/phys_2026_001/common/qi_observables.py",
-    "data_source": "/home/antigravity/phys_2026_001/literature/data_C.json",
+    "qi_library": "common/qi_observables.py",
+    "data_source": "literature/data_C.json",
     "magneton_conversion_used": {
       "mu_Lc_nuclear_magnetons": 0.24,
       "mu_Lc_natural_Lc_magnetons": 0.5848521537464615,
@@ -2646,9 +2646,9 @@
     ]
   },
   "figures": [
-    "/home/antigravity/phys_2026_001/channel_c/figures/fig1_besiii_formfactors_models.png",
-    "/home/antigravity/phys_2026_001/channel_c/figures/fig2_4d_qi_observables.png",
-    "/home/antigravity/phys_2026_001/channel_c/figures/fig3_angular_tomography_and_branches.png",
-    "/home/antigravity/phys_2026_001/channel_c/figures/fig4_gap_c_kappaR_audit.png"
+    "channel_c/figures/fig1_besiii_formfactors_models.png",
+    "channel_c/figures/fig2_4d_qi_observables.png",
+    "channel_c/figures/fig3_angular_tomography_and_branches.png",
+    "channel_c/figures/fig4_gap_c_kappaR_audit.png"
   ]
 }

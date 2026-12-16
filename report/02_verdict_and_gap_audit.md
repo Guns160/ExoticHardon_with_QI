@@ -1,8 +1,8 @@
 # PHYS-2026-001 三通道最终判定总表、《通道受阻审计报告》与联合筛选矩阵
 
 **项目代号：** PHYS-2026-001（*Final-State Quantum Information Observables as Structural Discriminants for Exotic Hadrons across Three Benchmark Decay Channels*）  
-**总审计依据：** 全部原始数据逐字取自 [`literature/data_A.json`](file:///home/antigravity/phys_2026_001/literature/data_A.json)、[`data_B.json`](file:///home/antigravity/phys_2026_001/literature/data_B.json)、[`data_C.json`](file:///home/antigravity/phys_2026_001/literature/data_C.json) 与 [`sources_index.md`](file:///home/antigravity/phys_2026_001/literature/sources_index.md)；全部数值严格与 [`channel_a/results_A.json`](file:///home/antigravity/phys_2026_001/channel_a/results_A.json)、[`channel_b/results_B.json`](file:///home/antigravity/phys_2026_001/channel_b/results_B.json)、[`channel_c/results_C.json`](file:///home/antigravity/phys_2026_001/channel_c/results_C.json) 及经独立复核通过的 [`verification/final_audit_report.md`](file:///home/antigravity/phys_2026_001/verification/final_audit_report.md) 零偏差同步。  
-**可复现入口：** 一键复现脚本 [`run_all.py`](file:///home/antigravity/phys_2026_001/run_all.py)（基于 `/home/antigravity/phys_2026_001/.venv/bin/python`）。
+**总审计依据：** 全部原始数据逐字取自 [`literature/data_A.json`](../literature/data_A.json)、[`data_B.json`](../literature/data_B.json)、[`data_C.json`](../literature/data_C.json) 与 [`sources_index.md`](../literature/sources_index.md)；全部数值严格与 [`channel_a/results_A.json`](../channel_a/results_A.json)、[`channel_b/results_B.json`](../channel_b/results_B.json)、[`channel_c/results_C.json`](../channel_c/results_C.json) 及经独立复核通过的 [`verification/final_audit_report.md`](../verification/final_audit_report.md) 零偏差同步。  
+**可复现入口：** 一键复现脚本 [`run_all.py`](../run_all.py)（优先使用仓库内 `.venv/bin/python`，未检测到时自动回退至当前 `sys.executable`，支持 `--check` 隔离校验模式）。
 
 ---
 
@@ -10,19 +10,19 @@
 
 严格执行 PHYS-2026-001 解决判据（要求在全参数扫描误差带下、将所有竞争假设校准至同一套实验质量/宽度/截面约束后实现完整四假设闭合区分与实验对质，否则如实宣告受阻并出具四段式《通道受阻审计报告》），**全部三个基准通道在完整闭合层面的最终正式状态均为 `STATUS: BLOCKED_BY_INPUT_GAP`**。
 
-然而，本课题并非“消极停摆”，而是精确切割出了**无条件已成立的决定性排除/分离结论**与**被输入缺口严格卡死的边界**——并首次定量揭示了单一量子信息维度失效的深层数学机制（如通道 A 的 $x=1/3$ 二次平坦盲区与 $H_{A2}/H_{A3}$ $S$-波简并、通道 B 维度 I 的 $\mathcal{O}((\kappa_{\text{kin}}-1)^3)$ 近阈三次镜像简并、以及通道 C 的 $\cos\Delta\Phi$ 符号全域不变性与 $\kappa_R \approx -0.984$ 尖锐 $^3D_1$ 极小值）：
+然而，本课题并非“消极停摆”，而是精确切割出了**在已定模型参数化/物理先验下成立的决定性排除与分离结论**和**被输入缺口严格卡死的边界**——并首次定量揭示了单一量子信息维度失效的深层数学机制（如通道 A 的 $x=1/3$ 二次平坦盲区与 $H_{A2}/H_{A3}$ $S$-波简并、通道 B 维度 I 的 $\mathcal{O}((\kappa_{\text{kin}}-1)^3)$ 近阈三次镜像简并、以及通道 C 的 $\cos\Delta\Phi$ 符号全域不变性与 $\kappa_R \approx -0.984$ 尖锐 $^3D_1$ 极小值；注：文中所有 CHSH/CGLMP/Horodecki 违背均指对撞机自分析重构自旋密度矩阵的贝尔算符判据，不等同于无漏洞贝尔检验）：
 
-| 通道 | 基准物理过程与希尔伯特空间 | 正式总判定状态 | 无条件已确立的正面分离 / 排除结论（已闭合部分） | 精确阻塞断点（Gap 分类与机制） | 待测通道 $3\sigma$ 最小有效事例数 $N_{\text{eff}}^{3\sigma}$ / 实测显著度 |
+| 通道 | 基准物理过程与希尔伯特空间 | 正式总判定状态 | 已确立的正面分离 / 特定先验下排除结论（已闭合部分） | 精确阻塞断点（Gap 分类与机制） | 待测通道 $3\sigma$ 最小有效事例数 $N_{\text{eff}}^{3\sigma}$ / 实测显著度 |
 | :--- | :--- | :---: | :--- | :--- | :--- |
 | **通道 A** | $P_{cs}(4338)^0 / P_{cs}(4459)^0 \to J/\psi\,\Lambda$ ($3\otimes 2$ 混合态) | **`STATUS: BLOCKED_BY_INPUT_GAP`** | ① **$H_{A4}$ 双极点（$3/2^-+1/2^-$）vs 孤立 $1/2^-$** 在维度 IV 干净分离（$\lvert d\mathcal{N}/d\sqrt{s}\rvert_{\max} = 103.95$ / $12.38\text{ GeV}^{-1}$，$\mathcal{N}\in[0,0.298]$ / $[0,0.062]$，$\mathrm{Tr}\rho^2_{\min}=0.1669\text{--}0.2481$）；<br>② **$H_{A1}$ 耦合道 OBE $P_{cs}(4472)$ (`2504.07693`) vs $H_{A2}/H_{A3}$** 在维度 IIIa 强相位干净分离（$\Delta\Phi=+153.0^\circ/-122.2^\circ$）；<br>③ $\Xi_b^- \to P_{cs}(3/2^-)K^-$ $\theta_X$ 取向剖面干净区分 $1/2^-$、$3/2^-$ 纯 ${}^4S$ 与 $3/2^-$ OBE 分子态；<br>④ 理论证明 $H_{A2}$ 与 $H_{A3}$ 在 $1/2^-$ 自旋–QI 空间严格简并。 | **实验 Gap-A1**：LHCb `2210.10346` 与 `2012.10380` 均未发表 $x$、$\Delta\Phi$、$\vec{P}$ 或四体角矩（均固定最低 $L$）；<br>**理论 Gap-A2**：$P_{cs}(4338)$ 三角圈截断 $\Lambda_0 \in [0.18, 1.50]\text{ GeV}$ 扫过 $H_{A2}/H_{A3}$，$H_{A2}\text{--}H_{A3}$ 领头阶简并。 | $P_{cs}(4472)$ OBE ($-{}^4D$)：**54**；<br>$P_{cs}(4338)$ 软双极 ($\Lambda_0=0.22$)：**471**；<br>$P_{cs}(4472)$ OBE ($+{}^4D$)：**628** ($P_T=0.5$，Run 3 可达) / **891** ($P=0$，需 Upgrade II)；<br>$H_{A4}$ 双极点：**~800**（2-bin 估算，Run 3 临界 / Upgrade II 决定性）。 |
 | **通道 B** | $f_0(1710)\to\omega\omega$ 与 $f_0(2100)\to\phi\phi$（硬禁在壳 $f_0(1710)\to\phi\phi$；$3\otimes 3$） | **`STATUS: BLOCKED_BY_INPUT_GAP`** | ① **极端二元检验 $H_{B1}$（纯胶球）vs $H_{B2}$（隐规范矢量分子态，含 $t$-道 $K^*$ 圈）**：在 $f_0(1710)\to\omega\omega$ 上于 $f_L$（$[0.117,0.246]$ vs $[0.464,0.513]$）与维度 II $I_3^{\text{fixed}}$（$[2.784,2.915]$ vs $[2.574,2.701]$）**零重叠干净分离**（$I_3^{\text{fixed}}$ 相对镜像简并的维度 I 将 $N_{\text{eff}}$ 压缩 $10^6\times$！）；<br>② 在 $f_0(2100)\to\phi\phi$ 上于 $f_L$（$[0.241,0.315]$ vs $[0.358,0.382]$）零重叠分离；<br>③ 维度 IV 跨味斜率 $\Delta f_L$ 给出精确**反号判据**（$H_{B1}<0$ vs $H_{B2}>0$）。 | **实验 Gap-B1**：BESIII `1602.01523`、`1211.5668` 及 $\omega\omega$ 均无已发表 $(f_L, \cos\delta)$ 数据；<br>**理论 Gap-B2**：$H_{B3}$（非相对论 ${}^3P_0$ vs Ward 协变夸克三角匹配 + 未定 $\phi_{Gq}$）与 $H_{B4}$（未定 $\theta_{\text{diq}}$ 与非因子化匹配）全覆盖 $H_{B1}$ 与 $H_{B2}$。 | $f_0(1710)\to\omega\omega$：$f_L$ 仅需 **20** 纯事例（$p=0.7$ 时 **53**），$I_3^{\text{fixed}}$ 需 **72**（$p=0.7$ 时 **1,698**），而 $\mathcal{N}$ 需 **$2.4\times 10^8$**；<br>$f_0(2100)\to\phi\phi$：$f_L$ 需 **317**（$p=0.7$ 时 **799**），远低于 BESIII $10^{10}\,J/\psi$ 预估产量（$\sim 2.27\times 10^4$）。 |
-| **通道 C** | $e^+e^- \to \gamma^*/\psi(4660)/Y \to \Lambda_c^+\bar{\Lambda}_c^-$（角度条件化 $2\otimes 2$ 混合态；直面 42 点 BESIII 实测） | **`STATUS: BLOCKED_BY_INPUT_GAP`** | ① **决定性排除 HQSS 强子粲偶素 $H_{C4}$（$\lvert\kappa_R\rvert\le 0.35$）：$14.11\sigma$**（$\chi^2=302.17/33$）；<br>② **决定性排除单共振紧致四夸克 $H_{C3,\text{1res}}$：$12.38\sigma$**（$\chi^2=250.06/33$）；<br>③ **决定性排除已发表 Chen VMD 基准 $H_{C1a}$ (`2407.19445`)：$11.86\sigma$（总） / $21.1\sigma$（2D QI）**；<br>④ **定理 C.2 破解单标记 $\cos\Delta\Phi$ 障碍**：5 项 QI 观测量全角域精确不依赖 $\mathrm{sgn}(\cos\Delta\Phi)$，已唯一重构全部 13 能点实测 4D QI 演化；<br>⑤ 发现尖锐 $^3D_1$ 极小值 $\kappa_R^{\text{fit}} = -0.984$（纯 $^3D_1$ 为 $-0.9873$）。 | **主阻塞（理论 Gap-C1）**：缺乏第一性原理 QCD 对紧致四夸克 $\kappa_R = F_2/F_1$ 及多共振干涉相位的预言，导致同数据校准后 $H_{C1b}$、$H_{C2}$、$H_{C3b}$ 的 $1\sigma$ QI 误差带重叠达 **95.0%–100.0%**；<br>**次阻塞（实验 Gap-C2）**：缺双标记 $C_{xz}$（$\mathrm{sgn}(\cos\Delta\Phi)$）且跨 $4.647\text{ GeV}$ $D_s^*\bar{D}_{s1}$ 阈值步长偏粗（$20\text{ MeV}$）。 | 直接基于 BESIII `2508.11400` + `2307.07316` 42 点实测数据完成排除：$H_{C4}$ **$14.1\sigma$**，$H_{C3,\text{1res}}$ **$12.4\sigma$**，$H_{C1a}$ **$11.9\sigma\text{--}21.1\sigma$**；残余三者 $H_{C1b}/H_{C2}/H_{C3b}$ 全局拟合优度均偏弱（$\chi^2/\text{dof} = 1.75\text{--}2.13$）且高度简并。 |
+| **通道 C** | $e^+e^- \to \gamma^*/\psi(4660)/Y \to \Lambda_c^+\bar{\Lambda}_c^-$（角度条件化 $2\otimes 2$ 混合态；直面 42 点 BESIII 实测） | **`STATUS: BLOCKED_BY_INPUT_GAP`** | ① **在 HQSS 先验（$\lvert\kappa_R\rvert\le 0.35$）下排除强子粲偶素 $H_{C4}$：$14.11\sigma$**（$\chi^2=302.17/33$）；<br>② **在单共振参数化下排除紧致四夸克 $H_{C3,\text{1res}}$：$12.38\sigma$**（$\chi^2=250.06/33$）；<br>③ **在该参数组下排除已发表 Chen VMD 基准 $H_{C1a}$ (`2407.19445`)：$11.86\sigma$（总） / $21.1\sigma$（2D QI）**；<br>④ **定理 C.2 破解单标记 $\cos\Delta\Phi$ 障碍**：5 项 QI 观测量全角域精确不依赖 $\mathrm{sgn}(\cos\Delta\Phi)$，已唯一重构全部 13 能点实测 4D QI 演化；<br>⑤ 发现尖锐 $^3D_1$ 极小值 $\kappa_R^{\text{fit}} = -0.984$（纯 $^3D_1$ 为 $-0.9873$）。 | **主阻塞（理论 Gap-C1）**：缺乏第一性原理 QCD 对紧致四夸克 $\kappa_R = F_2/F_1$ 及多共振干涉相位的预言，导致同数据校准后 $H_{C1b}$、$H_{C2}$、$H_{C3b}$ 的 $1\sigma$ QI 误差带重叠达 **95.0%–100.0%**；<br>**次阻塞（实验 Gap-C2）**：缺双标记 $C_{xz}$（$\mathrm{sgn}(\cos\Delta\Phi)$）且跨 $4.647\text{ GeV}$ $D_s^*\bar{D}_{s1}$ 阈值步长偏粗（$20\text{ MeV}$）。 | 直接基于 BESIII `2508.11400` + `2307.07316` 42 点实测数据完成排除：$H_{C4}$ **$14.1\sigma$**，$H_{C3,\text{1res}}$ **$12.4\sigma$**，$H_{C1a}$ **$11.9\sigma\text{--}21.1\sigma$**；残余三者 $H_{C1b}/H_{C2}/H_{C3b}$ 全局拟合优度均偏弱（$\chi^2/\text{dof} = 1.75\text{--}2.13$）且高度简并。 |
 
 ---
 
 ## 第二章 通道 A 完整数值表与《通道 A 受阻审计报告》
 
-*(对应图件：[`fig1_4d_qi_landscape_pcs4338.png`](file:///home/antigravity/phys_2026_001/channel_a/figures/fig1_4d_qi_landscape_pcs4338.png)、[`fig2_pcs4459_twopole_dispersion.png`](file:///home/antigravity/phys_2026_001/channel_a/figures/fig2_pcs4459_twopole_dispersion.png)、[`fig3_triangle_loop_cusp_and_cutoffs.png`](file:///home/antigravity/phys_2026_001/channel_a/figures/fig3_triangle_loop_cusp_and_cutoffs.png)、[`fig4_fisher_Neff_LHCb.png`](file:///home/antigravity/phys_2026_001/channel_a/figures/fig4_fisher_Neff_LHCb.png)；详细数据：[`channel_a/results_A.json`](file:///home/antigravity/phys_2026_001/channel_a/results_A.json))*
+*(对应图件：[`fig1_4d_qi_landscape_pcs4338.png`](../channel_a/figures/fig1_4d_qi_landscape_pcs4338.png)、[`fig2_pcs4459_twopole_dispersion.png`](../channel_a/figures/fig2_pcs4459_twopole_dispersion.png)、[`fig3_triangle_loop_cusp_and_cutoffs.png`](../channel_a/figures/fig3_triangle_loop_cusp_and_cutoffs.png)、[`fig4_fisher_Neff_LHCb.png`](../channel_a/figures/fig4_fisher_Neff_LHCb.png)；详细数据：[`channel_a/results_A.json`](../channel_a/results_A.json))*
 
 ### 2.1 受控初态极化扫描下的四维 QI 基准全表（$J^P = 1/2^-$）
 
@@ -83,7 +83,7 @@
 
 ## 第三章 通道 B 完整数值表与《通道 B 受阻审计报告》
 
-*(对应图件：[`fig1_qi_landscape_redundancy.png`](file:///home/antigravity/phys_2026_001/channel_b/figures/fig1_qi_landscape_redundancy.png) 至 [`fig5_fisher_neff_besiii.png`](file:///home/antigravity/phys_2026_001/channel_b/figures/fig5_fisher_neff_besiii.png)；详细数据：[`channel_b/results_B.json`](file:///home/antigravity/phys_2026_001/channel_b/results_B.json))*
+*(对应图件：[`fig1_qi_landscape_redundancy.png`](../channel_b/figures/fig1_qi_landscape_redundancy.png) 至 [`fig5_fisher_neff_besiii.png`](../channel_b/figures/fig5_fisher_neff_besiii.png)；详细数据：[`channel_b/results_B.json`](../channel_b/results_B.json))*
 
 ### 3.1 四类假设全参数扫描误差带对比表
 
@@ -150,7 +150,7 @@
 
 ## 第四章 通道 C 完整实测重构表、假设检验与《通道 C 受阻审计报告》
 
-*(对应图件：[`fig1_besiii_formfactors_models.png`](file:///home/antigravity/phys_2026_001/channel_c/figures/fig1_besiii_formfactors_models.png) 至 [`fig4_gap_c_kappaR_audit.png`](file:///home/antigravity/phys_2026_001/channel_c/figures/fig4_gap_c_kappaR_audit.png)；详细数据：[`channel_c/results_C.json`](file:///home/antigravity/phys_2026_001/channel_c/results_C.json))*
+*(对应图件：[`fig1_besiii_formfactors_models.png`](../channel_c/figures/fig1_besiii_formfactors_models.png) 至 [`fig4_gap_c_kappaR_audit.png`](../channel_c/figures/fig4_gap_c_kappaR_audit.png)；详细数据：[`channel_c/results_C.json`](../channel_c/results_C.json))*
 
 ### 4.1 BESIII `2508.11400` 全部 13 个能点的无歧义 4D 量子信息实测重构表（定理 C.2 保证）
 

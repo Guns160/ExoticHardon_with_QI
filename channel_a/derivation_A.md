@@ -24,7 +24,7 @@ $$H_{-\lambda_V, -\lambda_B} = \eta_P \, H_{\lambda_V, \lambda_B}, \qquad \eta_P
 > - For $J^P = 1/2^-$: $\eta_P = (-1)(-1)(+1)(-1)^{1/2 - 1 - 1/2} = (+1)(-1)^{-1} = -1$.
 > - For $J^P = 3/2^-$: $\eta_P = (-1)(-1)(+1)(-1)^{3/2 - 1 - 1/2} = (+1)(-1)^0 = +1$.
 >
-> Both signs are independently verified symbolically in [`verify_symbolic_A.py`](file:///home/antigravity/phys_2026_001/channel_a/verify_symbolic_A.py) by checking that the $L$-$S$ Clebsch–Gordan expansion satisfies $H_{-\lambda_V,-\lambda_B} = \eta_P H_{\lambda_V,\lambda_B}$ identically for every allowed partial wave $(L, S)$ (confirmed independently by `verifier` in board #13).
+> Both signs are independently verified symbolically in [`verify_symbolic_A.py`](verify_symbolic_A.py) by checking that the $L$-$S$ Clebsch–Gordan expansion satisfies $H_{-\lambda_V,-\lambda_B} = \eta_P H_{\lambda_V,\lambda_B}$ identically for every allowed partial wave $(L, S)$ (confirmed independently by `verifier` in board #13).
 
 ### 1.2 Exact $L$-$S \leftrightarrow$ Helicity Orthogonal Transformations
 
@@ -138,7 +138,7 @@ Therefore, unpolarized $J^P = 3/2^-$ is **PPT-separable ($\mathcal{N} = 0$) when
 ### Summary of 4-Dimensional Non-Redundancy
 | Dimension | Observables | Independent Physical Information Captured | Blindness / Orthogonality |
 | :--- | :--- | :--- | :--- |
-| **Dim I** | $\mathcal{N}(\rho)$ | Bipartite entanglement magnitude; separates $1/2^-$ ($\mathcal{N}\sim 0.24\text{--}0.33$) from unpolarized $3/2^-$ ($\mathcal{N}=0$) | Blind to $\Delta\Phi$; quadratically flat at $x=1/3$ |
+| **Dim I** | $\mathcal{N}(\rho)$ | Bipartite entanglement magnitude; separates typical $S/D$-wave $1/2^-$ ($\mathcal{N}\sim 0.24\text{--}0.33$; extreme longitudinal OBE($-^4D$) $1/2^-$ drops to $\mathcal{N}=0.051$ at $x=0.9465$) from unpolarized $3/2^-$ ($\mathcal{N}=0$) | Blind to $\Delta\Phi$; quadratically flat at $x=1/3$ |
 | **Dim II** | $B_{\max}^{\text{sub}}(\rho)$ | $2\times 2$ Bell-CHSH nonlocality threshold ($B>2$); requires $\lvert\vec{P}\rvert>0$ for $1/2^-$ | Blind to $\Delta\Phi$; non-monotonic vs $\mathcal{N}$ in mixed regime |
 | **Dim IIIa** | $\langle P_{21s}\cdot 1\rangle$, $\langle P_{21c} n_y\rangle$, $\langle P_{21c} n_z\rangle$ | **Unique access to strong phase $\sin\Delta\Phi$ and $\cos\Delta\Phi$** (unitarity / loop absorptive cuts!) | Orthogonal to ALL LU invariants AND $M_2$ for $1/2^-$ |
 | **Dim IIIb** | Magic $M_2(\rho)$ | Non-stabilizerness in $\mathcal{W}_3\otimes\mathcal{P}_2$; **linear slope** $M_2'(1/3) = 6/13 \approx +0.4615 > 0$ where $\mathcal{N}'(1/3)=0$ | Sensitive to $P_T$ vs $P_L$ orientation even at $x=1/3$ |
@@ -159,7 +159,7 @@ yields exactly $6 \times 4 - 1 = 23$ nontrivial measurable real moments $\langle
 
 ### 4.2 Exact Table of All 23 Measurable Even-Rank Moments ($J^P = 1/2^-$)
 
-Symbolically verified in [`verify_symbolic_A.py`](file:///home/antigravity/phys_2026_001/channel_a/verify_symbolic_A.py) (19 non-zero, 4 identically zero for pure $J=1/2^-$):
+Symbolically verified in [`verify_symbolic_A.py`](verify_symbolic_A.py) (19 non-zero, 4 identically zero for pure $J=1/2^-$):
 
 | $J/\psi$ basis | $\times\ 1$ (Single $J/\psi$) | $\times\ n_z$ | $\times\ n_x$ | $\times\ n_y$ |
 | :--- | :--- | :--- | :--- | :--- |
