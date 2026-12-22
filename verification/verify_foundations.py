@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """
-Independent symbolic and numerical verification of all foundational QI and
-hadron-decay derivations for PHYS-2026-001 (Channels A, B, and C), plus
-independent cross-checks of common/qi_observables.py once available.
-
-Owned exclusively by `verifier`.
+Independent symbolic and numerical checks of selected QI and decay
+identities for Channels A, B and C. Compare independent implementations
+with common/qi_observables.py on the specified benchmarks.
 """
 
 import os
@@ -262,7 +260,7 @@ def verify_channel_a_foundations():
     print(f"  [OK] Exact unpolarized 1/2- Negativity N(x) = {N_exact}")
     print(f"       Max at x=1/3: N_S = {N_S}; D-wave at x=2/3: N_D = {N_D} = {float(N_D):.6f}")
 
-    # 2.3 Exact rank of the 23 even-rank angular moments vs 5 parameters (x, phi, Px, Py, Pz)
+    # 2.3 Numerical rank of the 23 even-rank angular moments vs 5 parameters (x, phi, Px, Py, Pz)
     # J/psi (spin 1) has L=0 (1) + L=2 (5) = 6 even-rank Hermitian tensor operators T^L_M (blind to L=1!)
     # Lambda (spin 1/2) has L=0 (1) + L=1 (3) = 4 Hermitian operators (I, sigma_x, sigma_y, sigma_z)
     # Total observable bipartite operators = 6 * 4 = 24; minus trace (L_psi=0, L_Lam=0) = 23 independent real moments!
@@ -340,7 +338,7 @@ def verify_channel_a_foundations():
     m_PT_pos = moments_12minus(np.array([0.4, 0.7, 0.3, 0.2, 0.0]))
     m_PT_neg = moments_12minus(np.array([0.4, -0.7, 0.3, 0.2, 0.0]))
     assert np.linalg.norm(m_PT_pos[jpsi_only_idx] - m_PT_neg[jpsi_only_idx]) > 0.1, "Single-particle J/psi moments must detect sin(phi) when P_T != 0"
-    print(f"  [OK] 23 even-rank moments exact tomography verified:")
+    print(f"  [OK] 23 accessible moments: local rank and branch checks in the spin-1/2 model:")
     print(f"       - Rank {rank_pol}/5 for generic P != 0 (resolves both sin(phi) and cos(phi))")
     print(f"       - At P = 0: joint (Qxz x sy, Qyz x sx) extracts sin(phi), while cos(phi) vanishes (phi <-> pi - phi degenerate)")
     print(f"       - Single-particle J/psi moments (Qxz x I, Qyz x I) extract sin(phi) ONLY when P_T != 0")
@@ -511,9 +509,9 @@ def verify_channel_c_foundations():
                 Cxz1 = float(np.real(np.trace(rho1 @ np.kron(sx, sz))))
                 Cxz2 = float(np.real(np.trace(rho2 @ np.kron(sx, sz))))
                 assert abs(Cxz1 + Cxz2) < 1e-12
-    print("  [OK] Exact sgn(cos dPhi) theorem verified at ALL angles Theta:")
+    print("  [OK] sgn(cos dPhi) symmetry verified on the sampled angle grid:")
     print("       rho(pi - dPhi) = (sz x sz) rho(dPhi)^* (sz x sz)")
-    print("       => N, C, m12, DeltaTheta_Bell, M2 are 100% INVARIANT under dPhi <-> pi - dPhi!")
+    print("       => N, C, m12, DeltaTheta_Bell, M2 are invariant on this grid under dPhi <-> pi - dPhi!")
     print("       => Only C_xz (and continuous form-factor phase branch across sqrt(s)) flips sign.")
 
 
@@ -596,7 +594,7 @@ def cross_check_qi_core():
         psi[8] = np.sqrt((1.0 - fL) / 2.0) * np.exp(-1j * 0.7)
         r = qi.cglmp_I3(np.outer(psi, psi.conj()))
         assert r["I3_max"] >= exp_min, f"fL={fL}: got {r['I3_max']} < {exp_min}"
-    print("  [OK] CGLMP operator, max-entangled, Acin optimal, and full SU(3)xSU(3) maximization verified")
+    print("  [OK] CGLMP operator, max-entangled, Acin optimal, and selected LU-search benchmarks verified")
 
     # 3. 3x2 Subspace CHSH verification on Channel A unpolarized 1/2- states
     for xv in [1.0 / 3.0, 2.0 / 3.0]:
@@ -611,6 +609,19 @@ def cross_check_qi_core():
         rv /= np.trace(rv)
         assert abs(2.0 * np.sqrt(ref_horodecki_m12(rv)) - res["B_max"]) < 1e-9
         print(f"  [OK] chsh_subspace_3x2 (x={xv:.4f}): B_max={res['B_max']:.6f}, B_pairs_max={res['B_pairs_max']:.6f}, best_pair={res['best_pair']}")
+
+    # At x=1/3 the (+1,0) pair switches which two squared singular values
+    # enter the Horodecki criterion at Pz=1/sqrt(2). Check both branches.
+    for p in (0., 0.5, 1/np.sqrt(2), 0.8, 1.):
+        # Project psi_+ and psi_- onto the adjacent helicities before normalizing.
+        vp = np.array([np.sqrt(2.), 0., 0., -1.])
+        vm = np.array([0., 0., 1., 0.])
+        pair = (1+p) * np.outer(vp, vp) + (1-p) * np.outer(vm, vm)
+        pair /= np.trace(pair)
+        expected = (4*(1+p)/(2+p) if p <= 1/np.sqrt(2)
+                    else 2*np.sqrt(2*(1+p)**2 + (1+2*p)**2)/(2+p))
+        assert abs(qi.chsh_max_2x2(pair) - expected) < 1e-12
+    print("  [OK] Both longitudinal S-wave adjacent-pair CHSH branches")
 
     # 4. Weyl-Heisenberg unitarity, orthogonality, additivity, and qutrit Clifford invariance
     for d in [2, 3]:

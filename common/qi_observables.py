@@ -18,7 +18,7 @@ Conventions
 - 2nd-order Stabilizer Rényi Entropy (Magic ``M_2``) uses the normalized Weyl-Heisenberg
   / generalized Pauli formula valid for both pure and mixed states:
       ``M_2(rho) = -ln( sum_{P in G} |Tr(rho P)|^4 / (d * Tr(rho^2)) )``
-  which satisfies ``M_2 >= 0`` for all valid density matrices, ``M_2 = 0`` for stabilizer
+  which satisfies ``M_2 >= 0`` for all valid density matrices, ``M_2 = 0`` for pure stabilizer
   states and the maximally mixed state ``I / d``, Clifford invariance, and additivity
   under tensor products.
 """
@@ -43,7 +43,7 @@ PAULI_GROUP_2 = (SIGMA_I, SIGMA_X, SIGMA_Y, SIGMA_Z)
 # Exact analytical constants for CGLMP I_3 (Collins et al. PRL 88, 040404 (2002);
 # Acin, Durt, Gisin, Latorre PRA 65, 052325 (2002))
 CGLMP_CLASSICAL_BOUND = 2.0
-CGLMP_MAX_ENTANGLED_VALUE = 4.0 * (3.0 + 2.0 * np.sqrt(3.0)) / 9.0  # ~ 2.87293335
+CGLMP_MAX_ENTANGLED_VALUE = 4.0 * (3.0 + 2.0 * np.sqrt(3.0)) / 9.0  # ~ 2.87293405
 CGLMP_QUANTUM_MAX_VALUE = 1.0 + np.sqrt(11.0 / 3.0)  # ~ 2.91485422
 CHSH_CLASSICAL_BOUND = 2.0
 CHSH_TSIRELSON_BOUND = 2.0 * np.sqrt(2.0)
@@ -301,27 +301,20 @@ def purity(rho: np.ndarray, atol: float = 1e-9) -> float:
 def concurrence_2x2(rho: np.ndarray, atol: float = 1e-9) -> float:
     """Compute Wootters concurrence ``C(rho)`` for a 2 x 2 density matrix.
 
-    Uses the numerically stable Hermitian square-root formulation:
-        ``M = sqrt(rho) (sigma_y (x) sigma_y) rho^* (sigma_y (x) sigma_y) sqrt(rho)``
-    whose eigenvalues ``mu_1 >= mu_2 >= mu_3 >= mu_4 >= 0`` satisfy
-    ``lambda_k = sqrt(mu_k)`` and ``C(rho) = max(0, lambda_1 - lambda_2 - lambda_3 - lambda_4)``.
+    With rho = X X^dag and Y = sigma_y (x) sigma_y, the spin-flip
+    overlaps A = X^T Y X have singular values lambda_k: A^dag A is
+    X^dag Y rho^* Y X. Computing them directly avoids taking square roots
+    of spurious near-zero eigenvalues of the squared problem at low rank.
     """
     arr = _as_complex_matrix(rho)
     if arr.shape != (4, 4):
         raise ValueError(f"concurrence_2x2 requires a 4x4 matrix, got shape {arr.shape}.")
     validate_rho(arr, atol=atol)
 
-    rho_h = 0.5 * (arr + arr.conj().T)
-    evals, evecs = np.linalg.eigh(rho_h)
-    evals = np.maximum(evals, 0.0)
-    sqrt_rho = (evecs * np.sqrt(evals)) @ evecs.conj().T
-
-    sy_sy = np.kron(SIGMA_Y, SIGMA_Y)
-    rho_tilde = sy_sy @ rho_h.conj() @ sy_sy
-    m_mat = sqrt_rho @ rho_tilde @ sqrt_rho
-    m_mat = 0.5 * (m_mat + m_mat.conj().T)
-    m_evals = np.linalg.eigvalsh(m_mat)
-    lams = np.sqrt(np.maximum(m_evals[::-1], 0.0))
+    evals, evecs = np.linalg.eigh(0.5 * (arr + arr.conj().T))
+    x = evecs * np.sqrt(np.maximum(evals, 0.0))
+    overlaps = x.T @ np.kron(SIGMA_Y, SIGMA_Y) @ x
+    lams = np.linalg.svd(overlaps, compute_uv=False)
     return float(max(0.0, lams[0] - lams[1] - lams[2] - lams[3]))
 
 
@@ -414,7 +407,7 @@ def chsh_subspace_3x2(
     min_prob: float = 1e-9,
     atol: float = 1e-9,
 ) -> Dict[str, Any]:
-    """Compute optimal 2 x 2 subspace CHSH value for a 3 x 2 (qutrit x qubit) state.
+    """Search for a high postselected 2 x 2 subspace CHSH value for a 3 x 2 (qutrit x qubit) state.
 
     Because ``m_12(rho_V)`` is invariant under local ``U(2)`` basis changes on the
     projected qubit ``V -> V U``, the maximization over all isometries ``V: C^2 -> C^3``
@@ -424,7 +417,7 @@ def chsh_subspace_3x2(
     Computes BOTH:
       1. Exact projections onto the three physical coordinate/helicity pairs
          ``(0, 1)``, ``(0, 2)``, ``(1, 2)`` (corresponding to ``n = e_2, e_1, e_0``).
-      2. Full global optimization over ``CP^2 = SU(3)/U(2)`` using deterministic
+      2. Numerical search over ``CP^2 = SU(3)/U(2)`` using deterministic
          high-symmetry seeds + Haar-random multi-start Powell/Nelder-Mead refinement.
 
     Parameters
@@ -445,10 +438,10 @@ def chsh_subspace_3x2(
     -------
     dict
         Keys:
-        - ``B_max``: global optimum ``max_V 2 sqrt(m_12(rho_V))`` over ``SU(3)/U(2)``
+        - ``B_max``: best value found; a lower bound, not a global certificate
         - ``m12_max``: corresponding ``m_12``
-        - ``prob_opt``: projection probability of the optimal subspace
-        - ``V_opt``: optimal 3x2 isometry ``V``
+        - ``prob_opt``: projection probability of the selected subspace
+        - ``V_opt``: selected 3x2 isometry ``V``
         - ``n_opt``: unit normal vector ``n`` orthogonal to ``range(V_opt)``
         - ``B_pairs``: dict mapping ``(i, j)`` in ``{(0, 1), (0, 2), (1, 2)}`` to
           ``{"B": float, "m12": float, "prob": float}``
@@ -619,7 +612,7 @@ def cglmp_bell_operator() -> np.ndarray:
     In the canonical basis ``{|0>, |1>, |2>}^{x 2}`` (helicity ``{|+1>, |0>, |-1>}^{x 2}``):
       - Classical LHV bound: ``I_3 <= 2``
       - Maximally entangled state ``(|00> + |11> + |22>) / sqrt(3)``:
-        ``I_3 = 4(3 + 2 sqrt(3)) / 9 ~= 2.87293335``
+        ``I_3 = 4(3 + 2 sqrt(3)) / 9 ~= 2.87293405``
       - Maximal quantum state ``(|00> + gamma |11> + |22>) / sqrt(2 + gamma^2)`` with
         ``gamma = (sqrt(11) - sqrt(3)) / 2``:
         ``I_3 = 1 + sqrt(11/3) ~= 2.91485422``
@@ -895,8 +888,8 @@ def cglmp_I3(
 
     Evaluates BOTH:
       1. Canonical-basis expectation ``I3_canonical = Tr(rho B_CGLMP)``.
-      2. Local-unitary optimized maximum
-         ``I3_max = max_{U_A, U_B in SU(3)} Tr(rho (U_A (x) U_B)^dag B_CGLMP (U_A (x) U_B))``
+      2. Best attained lower bound on the local-unitary maximum
+         ``I3_max <= max_{U_A, U_B in SU(3)} Tr(rho (U_A (x) U_B)^dag B_CGLMP (U_A (x) U_B))``
          (when ``optimize=True``), seeded with:
            - canonical identity and basis permutations,
            - exact Schmidt alignment of dominant eigenstates of ``rho``,
@@ -904,7 +897,7 @@ def cglmp_I3(
              Barzilai-Borwein Riemannian ascent on ``SU(3) x SU(3)`` followed by BFGS polish.
 
     Note: Even for Schmidt-diagonal pure states ``|psi> = c_0|00> + c_+|++> + c_-|-->``,
-    continuous ``SU(3) x SU(3)`` optimization is always executed because ``B_CGLMP`` has
+    continuous ``SU(3) x SU(3)`` search, when enabled, is useful because ``B_CGLMP`` has
     non-zero couplings outside ``span{|00>, |11>, |22>}`` that can strictly beat the
     Schmidt-permutation bound (e.g. rank-2 Bell states reach ``I_3 ~= 2.2962 > 2.0``).
 
@@ -1075,8 +1068,10 @@ def stabilizer_renyi_entropy_M2(
     ----------
     - Reduces to ``-ln( (1/d) sum_P |<psi|P|psi>|^4 )`` for pure states (``Tr(rho^2) = 1``).
     - ``M_2(rho) >= 0`` for every valid density matrix (since ``|Tr(rho P)| <= 1``).
-    - ``M_2 = 0`` for all stabilizer states AND the maximally mixed state ``I_d / d``.
-    - Invariant under all local and global Clifford unitaries (and basis permutations).
+    - ``M_2 = 0`` for pure stabilizer states and the maximally mixed state ``I_d / d``.
+    - Invariant under the Clifford normalizer of the chosen operator basis,
+      including single-qutrit permutations; not under arbitrary basis changes.
+      For mixed states this is a diagnostic, not a faithful magic monotone.
     - Strictly additive under tensor products: ``M_2(rho_A (x) rho_B) = M_2(rho_A) + M_2(rho_B)``.
 
     Parameters

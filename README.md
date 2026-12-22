@@ -1,39 +1,46 @@
-# PHYS-2026-001: Final-State Quantum Information Observables as Structural Discriminants for Exotic Hadrons across Three Benchmark Decay Channels
+# PHYS-2026-001：奇特强子末态量子信息的三通道检验
 
-Complete analytical derivations, verbatim literature extraction, reproducible numerical scans, figures, and independent verification audits for **PHYS-2026-001**.
+**核心结论：现有分析没有成功排除任何一个候选态的内部结构解释。** 三条通道的结构判定均为 `BLOCKED_BY_INPUT_GAP`。这不意味着所有模型都符合数据：实验可以约束特定振幅或参数组，但同一候选结构可以对应多种振幅。
 
-> **Scope Note on Collider Bell/CGLMP Observables:** All CHSH ($B_{\max}^{\text{sub}} > 2$), Horodecki ($m_{12} > 1$, $\Delta\Theta_{\text{Bell}}$), and CGLMP ($I_3 > 2$) violations reported in this repository certify spin-density-matrix Bell-operator violations reconstructed from self-analyzing decay angular distributions as continuous structural discriminants; they are **not** loophole-free Bell tests of local realism.
+以 $\psi(4660)$ 为例，[通道 C 的重拟合](channel_c/verdict_C.md) 显示，Chen 已发表的固定 VMD 参数组主要在相位上与数据不符。允许重拟合后，相位项对 $\chi^2$ 的贡献从 187.19 降至 9.21。单共振加平滑背景和受限实顶点模型也有明显失配，但不能据此排除紧致四夸克或强子粲偶素。原版的排除显著度及撤回理由见[修订报告](report/02_verdict_and_gap_audit.md#why-no-exclusion)。
 
-## Three-Channel Verdict Summary
+| 通道 | 能从现有输入得到什么 | 仍然缺什么 |
+|---|---|---|
+| [A：五夸克衰变](channel_a/verdict_A.md) | 在单个 $1/2^-$ 模型内反演 23 个可测矩；非极化时仍能测相位正弦。 | 该分析器区分不了所设非极化纯 S 波双峰的混合权重。需要螺旋度、产生角或其他自旋信息。 |
+| [B：标量到双矢量](channel_b/verdict_B.md) | 比较场强算符、接触项及三维约化交换核。局域幺正搜索给出可达值。 | 相对振幅先验能改变模型带的重叠，缺少目标分波的联合螺旋度拟合。 |
+| [C：粲重子对](channel_c/verdict_C.md) | 由 16 个截面和 13 对极化分量检验指定模型。相位余弦分支不影响研究的 QI 标量。 | 29 分量标定不识别分子模型的末态相位；缺少联合协方差和独立的共振顶点约束。 |
 
-| Channel | Process & Hilbert Space | Formal Status | Key Established Separations / Model-Prior Exclusions | Primary Blocking Gap |
-| :--- | :--- | :--- | :--- | :--- |
-| **Channel A** | $P_{cs}(4338)^0 / P_{cs}(4459)^0 \to J/\psi\,\Lambda$ ($3\otimes 2$) | `STATUS: BLOCKED_BY_INPUT_GAP` | Exact $\mathcal{N}(x)$ & $M_2$ $\Delta\Phi$-invariance theorems; 23-moment 4-body tomography ($\sin\Delta\Phi$ survives at $\vec{P}=0$); two-pole $H_{A4}$ dispersion ($\lvert d\mathcal{N}/d\sqrt{s}\rvert_{\max}=103.95\text{ GeV}^{-1}$ LHCb / $12.38\text{ GeV}^{-1}$ OBE); OBE $P_{cs}(4472)$ phase separation ($N_{\text{eff}}^{3\sigma}=628$ at $P_T=0.5$, $891$ at $P=0$) | Gap-A1 (no published LHCb helicity ratio $x$ or polarization $\vec{P}$); Gap-A2 ($P_{cs}(4338)$ loop cutoff overlap for $\Lambda_0 \ge 0.50\text{ GeV}$ & $H_{A2}/H_{A3}$ $S$-wave degeneracy) |
-| **Channel B** | $f_0(1710)\to\omega\omega$ ($\omega\phi/K^*\bar{K}^*$ tail) & $f_0(2100)\to\phi\phi$ ($3\otimes 3$) | `STATUS: BLOCKED_BY_INPUT_GAP` | Exact 1D collapse & phase-blindness of $(\mathcal{N}, S, \mathcal{C}_3, I_3^{\max})$; exact closed-form $M_2(f_L,\delta)$ with $\cos(3\delta)$ phase sensitivity; cubic near-threshold mirror degeneracy; binary $H_{B1}$ (glueball) vs $H_{B2}$ (Geng–Oset molecule) cleanly separated ($N_{\text{eff}}^{3\sigma}=20$–$53$ at $f_0(1710)\to\omega\omega$, $317$–$799$ at $f_0(2100)\to\phi\phi$) | Gap-B1 (no published BESIII $(f_L, \cos\delta)$ data); Gap-B2 (NR ${}^3P_0$ / tetraquark relativistic matching uncertainty causes $H_{B3}, H_{B4}$ to overlap both $H_{B1}$ and $H_{B2}$) |
-| **Channel C** | $e^+e^- \to \psi(4660)/Y(1^{--}) \to \Lambda_c^+\bar{\Lambda}_c^-$ ($2\otimes 2$) | `STATUS: BLOCKED_BY_INPUT_GAP` | Exact Theorems C.1 & C.2 ($\cos\Delta\Phi$-sign invariance across all $\Theta\in[0,\pi]$ for all 5 QI observables); direct BESIII `2508.11400` + `2307.07316` 42-point exclusions under stated priors/parameterizations: published Chen VMD $H_{C1a}$ ($11.9\sigma$–$21.1\sigma$), single-resonance tetraquark $H_{C3,\text{1res}}$ ($12.4\sigma$), and HQSS hadro-charmonium $H_{C4}$ ($\lvert\kappa_R\rvert\le 0.35$, $14.1\sigma$) | Theory Gap-C (no first-principles QCD constraint on $\kappa_R=F_2/F_1$ & multi-state phases, yielding 95%–100% $1\sigma$ QI overlap among globally refitted $H_{C1b}, H_{C2}, H_{C3b}$); Secondary Exp Gap-C (no double-tag $C_{xz}$ & coarse $4.647\text{ GeV}$ threshold grid) |
+CHSH 与 CGLMP 是模型或重构态上的贝尔算符期望，不是无漏洞贝尔实验。原始观测与其量子信息（QI）变换不能作为两组独立数据叠加。混合态的 $M_2$ 是指定算符基下的诊断量。
 
-## Repository Structure
+## 复现
 
-- **[`report/01_analytical_derivations.md`](report/01_analytical_derivations.md)** — Unified analytical derivations, exact theorems, non-redundancy proofs, and angular tomography maps across all three channels.
-- **[`report/02_verdict_and_gap_audit.md`](report/02_verdict_and_gap_audit.md)** — Master Verdict & Gap Audit Matrix, verbatim scan/exclusion/$N_{\text{eff}}$ tables, full 4-part Gap Audit Reports (`通道受阻审计报告`), and the Joint Selection-Rule × QI Screening Matrix.
-- **[`common/`](common/)** — Shared quantum information observables library (`qi_observables.py`) and 45 unit tests (`test_qi_observables.py`).
-- **[`literature/`](literature/)** — Verbatim extracted data from all 16 cited arXiv LaTeX sources (+ companion `2312.16753` and PDG 2025/2026) with provenance audit (`data_A.json`, `data_B.json`, `data_C.json`, `sources_index.md`).
-- **[`channel_a/`](channel_a/)**, **[`channel_b/`](channel_b/)**, **[`channel_c/`](channel_c/)** — Per-channel derivations, reproducible Python scripts, frozen result JSONs, verdicts, and 13 publication figures (`figures/*.png`).
-- **[`verification/`](verification/)** — Independent symbolic/numerical cross-check suite (`verify_foundations.py`), audit checklist, and final audit report (`final_audit_report.md`).
-- **[`run_all.py`](run_all.py)** — End-to-end master reproducibility runner (supports `--check` isolated verification mode).
-
-## Quick Start (Reproducibility)
+在本目录使用 CPython 3.12，按 [requirements.txt](requirements.txt) 安装固定版本。复现不需要联网下载实验数据或使用 Wolfram。
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-
-# Verify reproducibility in an isolated temp copy without modifying tracked files:
-python run_all.py --check
-
-# Or run in-place to regenerate all JSON outputs and figures:
-python run_all.py
+python3.12 -m venv .venv
 ```
 
-`run_all.py` executes all 6 verification and computation stages (`qi_core_pytest`, `verify_foundations`, `channel_a_symbolic`, `channel_a_run`, `channel_b_run`, `channel_c_run`) and validates all generated JSON outputs and PNG figures.
+```bash
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+```bash
+.venv/bin/python -I run_all.py --check
+```
+
+`--check` 在临时副本中排除所选阶段的旧输出，运行测试、基础交叉检验、A 符号检验、A/B/C 三个计算阶段和 C 统计校准。随后解析三份输入，比较四份新生成的结果 JSON，并验证、解码 13 张新图。浮点默认容差为 `rtol=1e-4, atol=1e-6`，整数与布尔值按类型及取值核对。此处不承诺跨系统逐字节相同或 PNG 像素级匹配。去掉 `--check` 会在本地重新生成并覆盖相应输出。
+
+只跑测试可用：
+
+```bash
+.venv/bin/python -I run_all.py --check --only qi_core_pytest
+```
+
+## 阅读顺序
+
+- [中文解析推导](report/01_analytical_derivations.md) · [修订结果与证据边界](report/02_verdict_and_gap_audit.md)
+- [输入来源与版本](literature/sources_index.md) · [检查清单](verification/audit_checklist.md) · [复现记录](verification/final_audit_report.md) · [完整校验日志](verification/run_all-check.log)
+- [A 结果](channel_a/results_A.json) · [B 结果](channel_b/results_B.json) · [C 结果](channel_c/results_C.json) · [C 条件统计校准](verification/calibration_C.json)
+- [共享库](common/qi_observables.py) · [统一入口](run_all.py) · [基础交叉检验](verification/verify_foundations.py) · [校准脚本](verification/calibrate_channel_c.py)
+
+**与上游结果格式的差别：** `I3_max` 为兼容保留，表示找到的可达值。B 的 `polar_only_fL_N_eff` 单独计算双极角信息；在非正则节点，联合估计与其传播量为 `null`。C 的 `cal29` 只报告参与标定的 29 项，固定参数基准不扣除拟合参数。原始数据表和历史键名未改，修订说明优先于旧注释。

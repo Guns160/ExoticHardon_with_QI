@@ -1,0 +1,99 @@
+{
+  "seed": 20261223,
+  "n_toys_per_null": 999,
+  "n_independent_pilot_per_null": 8192,
+  "min_reportable_p_mc": 0.001,
+  "noise": "42 diagonal Gaussian components; stat and syst in quadrature; no joint covariance supplied",
+  "refit": "Local bounded VMD bootstrap: 16 starts (seed 102) for pilot fit, then two common plug-in starts; no failed toys dropped",
+  "qi": "C and m12 at pi/4; clip only for QI; null-pilot covariance per energy fixed across toys. Not additive with raw chi2.",
+  "interpretation": "Conditional goodness of fit only. MC interval covers simulation error, not model or experimental systematics.",
+  "fixed_published_VMD": {
+    "n_completed": 999,
+    "toys_with_QI_clipping": 827,
+    "raw_chi2": {
+      "observed": 235.58193037499484,
+      "exceedances_ge": 0,
+      "p_mc_plus_one": 0.001,
+      "mc_tail_interval_95": [
+        0.0,
+        0.003685762865739383
+      ],
+      "null_quantiles_50_90_95": [
+        41.79128369248247,
+        53.771979659402874,
+        57.52671675166723
+      ],
+      "conditional_reference_p_df42": 9.121708196205334e-29
+    },
+    "derived_QI_null_metric": {
+      "observed": 153.3017367589241,
+      "exceedances_ge": 0,
+      "p_mc_plus_one": 0.001,
+      "mc_tail_interval_95": [
+        0.0,
+        0.003685762865739383
+      ],
+      "null_quantiles_50_90_95": [
+        25.0788526884577,
+        39.50635023006376,
+        46.61700891420243
+      ]
+    }
+  },
+  "common_refit_starts": [
+    [
+      0.14938795561378998,
+      0.5316534543312853,
+      1.2447885873038558,
+      -0.7090626384023915,
+      -0.0993315240995148,
+      -0.189867913704435,
+      0.6978752615681311,
+      0.09660088384633546,
+      0.1785940550440613
+    ],
+    [
+      0.14938795561378998,
+      0.37215741803189967,
+      1.2447885873038558,
+      -0.7090626384023915,
+      -0.0993315240995148,
+      -0.189867913704435,
+      0.6978752615681311,
+      0.09660088384633546,
+      0.1785940550440613
+    ]
+  ],
+  "bounded_refit_VMD": {
+    "n_completed": 999,
+    "toys_with_QI_clipping": 328,
+    "raw_chi2": {
+      "observed": 59.90449806062054,
+      "exceedances_ge": 3,
+      "p_mc_plus_one": 0.004,
+      "mc_tail_interval_95": [
+        0.0006197200804830323,
+        0.008750748743942209
+      ],
+      "null_quantiles_50_90_95": [
+        32.028254764047844,
+        43.55614644994568,
+        46.676472916707226
+      ]
+    },
+    "derived_QI_null_metric": {
+      "observed": 45.80487595008316,
+      "exceedances_ge": 35,
+      "p_mc_plus_one": 0.036,
+      "mc_tail_interval_95": [
+        0.024522170428537996,
+        0.04839043625436131
+      ],
+      "null_quantiles_50_90_95": [
+        21.006536315516076,
+        34.65946762645509,
+        41.62353633438822
+      ]
+    }
+  }
+}

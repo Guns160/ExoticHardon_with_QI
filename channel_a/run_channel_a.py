@@ -3,9 +3,9 @@
 Master Reproducible Analysis Script for Channel A (PHYS-2026-001):
   3 x 2 Mixed State: P_cs(4338)^0 / P_cs(4459)^0 -> J/psi(1^-) + Lambda(1/2^+)
 
-Loads all experimental/literature inputs verbatim from ../literature/data_A.json,
-uses ../common/qi_observables.py for all QI computations, and triangle_loop_A.py
-for the exact Cutkosky-verified relativistic D/D*-exchange triangle loops.
+Uses ../literature/data_A.json together with the model assumptions below,
+../common/qi_observables.py for QI diagnostics, and triangle_loop_A.py for
+D/D*-exchange triangle loops with a scalar Im(C0) Cutkosky check.
 
 Generates:
   - results_A.json: complete machine-readable numerical results, bands, overlaps,
@@ -76,7 +76,10 @@ U_3HALF = np.array([
 
 def rho_1half_minus(x, dPhi=0.0, Px=0.0, Py=0.0, Pz=0.0):
     """Exact normalized 6x6 density matrix for P_cs(1/2^-) -> J/psi Lambda (eta_P = -1)."""
-    x = float(np.clip(x, 0.0, 1.0))
+    if not 0.0 <= x <= 1.0:
+        raise ValueError("x must lie in [0, 1]")
+    if not np.isfinite(dPhi) or not Px**2 + Py**2 + Pz**2 <= 1 + 1e-14:
+        raise ValueError("Need a finite phase and a physical polarization")
     a = np.sqrt(1.0 - x)
     b = np.sqrt(x) * np.exp(1j * dPhi)
     psi_p = np.array([a, 0.0, 0.0, -b, 0.0, 0.0], dtype=complex)
@@ -107,6 +110,8 @@ def rho_X_3half_Xib_aligned(theta_X, P_L_Xib=0.0):
     Angular momentum conservation restricts helicity along P_cs boost axis to lambda_X = +-1/2 ONLY!
     P_L_Xib in [-1, 1] is the longitudinal polarization of P_cs along its boost axis (from weak Xi_b decay).
     """
+    if not np.isfinite(theta_X) or not -1 <= P_L_Xib <= 1:
+        raise ValueError("Invalid production angle or polarization")
     rho_prod = np.diag([0.0, 0.5 * (1.0 + P_L_Xib), 0.5 * (1.0 - P_L_Xib), 0.0]).astype(complex)
     d = wigner_d_3half(theta_X)
     rho_rot = d @ rho_prod @ d.T
@@ -125,10 +130,85 @@ def rho_3half_minus(h_32, h_12_T, h_12_L, rho_X=None):
     T[4, 3] = h_32
     if rho_X is None:
         rho_X = np.eye(4, dtype=complex) / 4.0
+    if np.shape(rho_X) != (4, 4):
+        raise ValueError("Need a 4 x 4 spin-3/2 parent")
+    qi.validate_rho(rho_X)
     rho = T @ rho_X @ T.conj().T
     tr = float(np.real(np.trace(rho)))
+    if not np.isfinite(tr) or tr <= 0:
+        raise ValueError("A zero or non-finite decay rate does not define a state")
     rho = rho / tr
     return 0.5 * (rho + rho.conj().T)
+
+
+def angular_moments_23(rho, alpha_L=0.748):
+    """Trace the integrated decay analyzers against any normalized 3 x 2 state.
+
+    Keys follow derivation_A.md §4.2: e.g. 'nz', 'P20', 'P21c_ny'.
+    The normalization (1 x 1) is omitted; no spin-1/2 ansatz is used.
+    """
+    rho = np.asarray(rho, dtype=complex)
+    if rho.shape != (6, 6):
+        raise ValueError("Expected a 6 x 6 density matrix")
+    qi.validate_rho(rho)
+    jx = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]]) / np.sqrt(2)
+    jy = np.array([[0, -1j, 0], [1j, 0, -1j], [0, 1j, 0]]) / np.sqrt(2)
+    jz = np.diag([1, 0, -1])
+    psi = {
+        "": np.eye(3),
+        "P20": (3 * jz @ jz - 2 * np.eye(3)) / 10,
+        "P21c": (jx @ jz + jz @ jx) / 5,
+        "P21s": (jy @ jz + jz @ jy) / 5,
+        "P22c": (jx @ jx - jy @ jy) / 5,
+        "P22s": (jx @ jy + jy @ jx) / 5,
+    }
+    lam = {"": qi.SIGMA_I, "nz": alpha_L * qi.SIGMA_Z / 3,
+           "nx": alpha_L * qi.SIGMA_X / 3, "ny": alpha_L * qi.SIGMA_Y / 3}
+    return {
+        "_".join(filter(None, (f, g))): float(np.trace(rho @ np.kron(A, B)).real)
+        for f, A in psi.items() for g, B in lam.items() if f or g
+    }
+
+
+def invert_moments_1half(moments, alpha_L=0.748):
+    """Algebraic inversion for a *single* 1/2^- state (derivation_A.md §4.3).
+
+    Input is a mapping of normalized angular means as in angular_moments_23.
+    Missing phase information is None. Ratios are not clipped or projected
+    onto the unit circle: noisy data need a fit and a polarization test.
+    """
+    if not 0 < abs(alpha_L) <= 1:
+        raise ValueError("Inversion requires 0 < |alpha_L| <= 1")
+    if not all(np.isfinite(v) for v in moments.values()):
+        raise ValueError("Moments must be finite")
+    m = moments
+    x = (1 - 10 * m["P20"]) / 3
+    # Only remove machine roundoff at a boundary, not statistical fluctuations.
+    eps = 64 * np.finfo(float).eps
+    if not -eps <= x <= 1 + eps:
+        raise ValueError("P20 gives x outside [0, 1]")
+    if min(x, 1 - x) <= eps:
+        x = float(round(x))
+    px = 15 * (m["P20_nx"] - m["P22c_nx"]) / alpha_L
+    py = -15 * (m["P20_ny"] + m["P22c_ny"]) / alpha_L
+    pz = 30 * m["P20_nz"] / (alpha_L * (1 + x))
+    result = {"x": x, "Px": px, "Py": py, "Pz": pz,
+              "sin_dPhi": None, "cos_dPhi": None, "dPhi_rad": None}
+    if x == 0 or x == 1:
+        return result  # no interference between helicities
+    scale = 15 / (np.sqrt(2 * x * (1 - x)) * alpha_L)
+    sine = -scale * (m["P21c_ny"] + m["P21s_nx"]) / 2
+    result["sin_dPhi"] = sine
+    # There are TWO independent Pz terms, with opposite signs in the table.
+    weight = px**2 + py**2 + 2 * pz**2
+    if weight <= eps**2:
+        return result  # sine only; the sign of cosine is not measured
+    cosine = scale * (px * m["P21c_nz"] + py * m["P21s_nz"]
+                      + pz * (m["P21s_ny"] - m["P21c_nx"])) / weight
+    result["cos_dPhi"] = cosine
+    if sine != 0 or cosine != 0:
+        result["dPhi_rad"] = float(np.arctan2(sine, cosine))
+    return result
 
 
 def chsh_pair_analytic_1half(x, PT=0.0, PL=0.0):
@@ -152,7 +232,7 @@ def chsh_pair_analytic_1half(x, PT=0.0, PL=0.0):
 
 def compute_all_4d_qi(rho, x_eff=None, dPhi=0.0, Px=0.0, Py=0.0, Pz=0.0,
                       alpha_L=0.748, full_chsh=True, n_starts=4):
-    """Compute all 4 orthogonal QI dimensions using common.qi_observables."""
+    """Compute the model diagnostics and selected analyzer moments."""
     qi.validate_rho(rho)
     N = qi.negativity(rho, (3, 2))
     M2 = qi.stabilizer_renyi_entropy_M2(rho, (3, 2))
@@ -164,26 +244,18 @@ def compute_all_4d_qi(rho, x_eff=None, dPhi=0.0, Px=0.0, Py=0.0, Pz=0.0,
     else:
         B_max = None
         B_pair = None
-    # Dim IIIa phase cross-correlation moments (for 1/2^-):
-    if x_eff is not None:
-        s_x = np.sqrt(max(x_eff * (1.0 - x_eff), 0.0))
-        M_P21s_single = (np.sqrt(2.0) / 5.0) * Px * s_x * np.sin(dPhi)
-        M_P21c_ny_joint = -(np.sqrt(2.0) / 15.0) * alpha_L * s_x * np.sin(dPhi)
-        M_P21c_nz_cos = (np.sqrt(2.0) / 15.0) * alpha_L * Px * s_x * np.cos(dPhi)
-    else:
-        M_P21s_single = None
-        M_P21c_ny_joint = None
-        M_P21c_nz_cos = None
+    # Evaluate the observable moments from rho rather than assuming their values.
+    moments = angular_moments_23(rho, alpha_L)
     return {
         "N": float(N),
         "B_max": float(B_max) if B_max is not None else None,
         "B_pair": float(B_pair) if B_pair is not None else None,
         "M2": float(M2),
         "purity": float(pur),
-        "sin_dPhi": float(np.sin(dPhi)) if x_eff is not None else None,
-        "M_P21s_single": float(M_P21s_single) if M_P21s_single is not None else None,
-        "M_P21c_ny_joint": float(M_P21c_ny_joint) if M_P21c_ny_joint is not None else None,
-        "M_P21c_nz_cos": float(M_P21c_nz_cos) if M_P21c_nz_cos is not None else None,
+        "sin_dPhi": float(np.sin(dPhi)) if x_eff is not None and 0 < x_eff < 1 else None,
+        "M_P21s_single": moments["P21s"],
+        "M_P21c_ny_joint": moments["P21c_ny"],
+        "M_P21c_nz_cos": moments["P21c_nz"],
     }
 
 
@@ -221,7 +293,7 @@ def compute_compact_9j_table(lit):
         hl_over_ht = ((M - m_Lam) + (E_Lam - m_Lam) * r) / (np.sqrt(2.0) * m_psi)
         return float(abs(hl_over_ht)**2 / (1.0 + abs(hl_over_ht)**2))
 
-    # Compact H_A2: tree-level x=1/3, plus relativistic Dirac+OGE tensor band F2/F1 in [-3, +3] (|aD/aS| <= 0.15)
+    # Compact H_A2: tree-level x=1/3, plus an assumed recoil band F2/F1 in [-3, +3].
     # Hadro-charmonium H_A3: pure S-wave x=1/3, plus conservative recoil band F2/F1 in [-1, +1]
     bands = {}
     for st_lbl, M_val in [("Pcs4338", 4.3382), ("Pcs4459", 4.4588)]:
@@ -269,7 +341,7 @@ def run_HA1_scans(lit):
         gamma_unit = (p / (8.0 * np.pi * M**2)) * (abs(HT)**2 + abs(HL)**2)
         return float(np.sqrt(Gamma_target / gamma_unit))
 
-    # --- 4A: P_cs(4338) Xi_c Dbar covariant cutoff scan Lambda = m_E + Lambda_0 ---
+    # --- 4A: P_cs(4338) Xi_c Dbar cutoff Lambda = average m_D + Lambda_0 ---
     # Covers BOTH 2402.14467 (alpha*Lambda_QCD in [0.18, 0.26] GeV) and 2504.07693 (Lambda_0 = 0.6-0.7 GeV)
     # up to Lambda_0 = 1.50 GeV (strictly ghost-free: Lambda > m_Xic - m_Lambda = 1.355 GeV!)
     Lam0_grid = np.array([0.18, 0.22, 0.26, 0.35, 0.50, 0.60, 0.70, 0.80, 1.00, 1.20, 1.50])
@@ -301,7 +373,7 @@ def run_HA1_scans(lit):
             })
         pcs4338_scans[ff_name] = rows
 
-    # Also test coupling-ratio sensitivity at benchmark dipole Lam0=0.26 (2402.14467) & Lam0=0.70 (2504.07693)
+    # Test coupling-ratio sensitivity at the nominal dipole shifts 0.22 and 0.70 GeV.
     coupling_sens = []
     for Lam0 in [0.22, 0.70]:
         for kappa_V in [1.0, 1.877, 2.5]:
@@ -328,7 +400,7 @@ def run_HA1_scans(lit):
     sqrt_s_4338 = np.linspace(4.328, 4.348, 41)
     cusp_4338 = []
     for sqs in sqrt_s_4338:
-        # Use dipole Lam0 = 0.26 GeV (2402.14467 central value) and Lam0 = 0.65 GeV (2504.07693)
+        # Threshold benchmarks use different shifts from the coupling scan.
         entry = {"sqrt_s_GeV": float(sqs)}
         for tag, Lam0 in [("soft_Lam0_026", 0.26), ("hard_Lam0_065", 0.65)]:
             r_ch = tl.triangle_amplitudes_Xic_Dbar(sqs, m_Xicp, m_Dm, m_psi, m_Lam, m_D_avg + Lam0, n_ff=2)
@@ -365,7 +437,7 @@ def run_HA1_scans(lit):
         pcs4459_1ch[ff_name] = rows
 
     # Coupled-channel Xi_c Dbar* (closed) + Xi_c Dbar (open!) interference at M=4.4588 GeV
-    # Mix amplitude: H = H_{Xi_c Dbar*} + c_cc * H_{Xi_c Dbar} with |c_cc| in [0.2, 1.0] (open channel coupling)
+    # Illustrative coherent sum in the implemented phase conventions, c_cc = 0.3, 0.6, 1.
     pcs4459_cc = []
     for Lam0 in [0.26, 0.50, 0.70, 1.00]:
         r_ds = tl.triangle_amplitudes_Xic_Dbarstar(M_4459, m_Xic_avg, m_Ds_avg, m_psi, m_Lam, m_Ds_avg + Lam0, n_ff=2)
@@ -383,7 +455,7 @@ def run_HA1_scans(lit):
                 "dPhi_deg": float(np.degrees(dPhi)), "N_P0": N0,
             })
 
-    # --- 4D: Verbatim 2504.07693 Table III 9-channel OBE Molecular Predictions ---
+    # --- 4D: transform selected 2504.07693 Table III residues; -4D is a sign variation. ---
     poles_2504 = lit["papers"]["2504.07693"]["negative_parity_poles_Table_II_and_III"]
     obe_2504 = {}
     for p in poles_2504:
@@ -424,6 +496,7 @@ def run_HA1_scans(lit):
                 rho_al = rho_3half_minus(*H32, rho_X=rho_X_3half_Xib_aligned(np.radians(th_deg)))
                 aligned_profile.append({
                     "theta_X_deg": th_deg,
+                    "P20": angular_moments_23(rho_al)["P20"],
                     "N": qi.negativity(rho_al, (3, 2)),
                     "purity": qi.purity(rho_al),
                     "M2": qi.stabilizer_renyi_entropy_M2(rho_al, (3, 2)),
@@ -466,8 +539,10 @@ def run_HA4_twopole(lit, ha1_res):
     rho32_S = rho_3half_minus(*h32_S)
     rho12_S = rho_1half_minus(1.0 / 3.0, 0.0)
 
-    # Scenario B: 2504.07693 OBE poles P_cs(4459) [3/2^-, M=4459.3, G=2.0 -> broadened to LHCb 7.5] + P_cs(4472) [1/2^-, M=4474.9, G=27.9]
+    # Scenario B uses the +4D benchmark and broadens the 3/2 pole from 2.0 to 7.5 MeV.
     p32 = ha1_res["obe_2504_07693_Table_III"]["Pcs4459_3half"]
+    p12 = ha1_res["obe_2504_07693_Table_III"]["Pcs4472_1half_plus_4D"]
+    alpha_L = lit["pdg_reference_parameters"]["alpha_Lambda_PDG2025_2026"]["val"]
     # Rebuild exact rho32 from 2504.07693 Table III
     poles_2504 = lit["papers"]["2504.07693"]["negative_parity_poles_Table_II_and_III"]
     for p in poles_2504:
@@ -477,19 +552,16 @@ def run_HA4_twopole(lit, ha1_res):
                 parse_complex_str(p["g_Jpsi_Lambda_4S"]),
                 parse_complex_str(p["g_Jpsi_Lambda_4D"]),
             ])
-        elif p.get("experiment_match", "").startswith("P_ccs(4472)"):
-            H12_obe = U_1HALF @ np.array([
-                parse_complex_str(p["g_Jpsi_Lambda_2S"]),
-                parse_complex_str(p["g_Jpsi_Lambda_4D"]),
-            ])
     rho32_obe = rho_3half_minus(*H32_obe)
-    x_4472 = float(abs(H12_obe[1])**2 / (abs(H12_obe[0])**2 + abs(H12_obe[1])**2))
-    dPhi_4472 = float(np.angle(H12_obe[1] * np.conj(H12_obe[0])))
-    rho12_obe = rho_1half_minus(x_4472, dPhi_4472)
+    rho12_obe = rho_1half_minus(p12["x"], p12["dPhi_rad"])
 
     sqs_grid = np.linspace(4.442, 4.482, 81)
 
     def scan_two_pole(m_a, g_a, rho_a, m_b, g_b, rho_b, r_ratio=1.0):
+        # Compare the *analyzed* states, not just their internal N and purity.
+        moments_a = angular_moments_23(rho_a, alpha_L)
+        moments_b = angular_moments_23(rho_b, alpha_L)
+        max_mix_diff = 0.0
         out = []
         for s_val in sqs_grid:
             bw_a = 1.0 / (s_val**2 - m_a**2 + 1j * m_a * g_a)
@@ -499,6 +571,8 @@ def run_HA4_twopole(lit, ha1_res):
             w_a = wa / (wa + wb)
             w_b = wb / (wa + wb)
             rho_mix = w_a * rho_a + w_b * rho_b
+            moments_mix = angular_moments_23(rho_mix, alpha_L)
+            max_mix_diff = max(max_mix_diff, max(abs(moments_mix[k] - moments_b[k]) for k in moments_b))
             out.append({
                 "sqrt_s_GeV": float(s_val),
                 "w_3half": float(w_a), "w_1half": float(w_b),
@@ -512,6 +586,12 @@ def run_HA4_twopole(lit, ha1_res):
             o["dN_dsqrts_GeVinv"] = float(sl)
         return {
             "scan": out,
+            "analyzer_23": {
+                "moments_3half": moments_a,
+                "moments_1half": moments_b,
+                "max_abs_diff_3half_vs_1half": max(abs(moments_a[k] - moments_b[k]) for k in moments_b),
+                "max_abs_diff_mix_vs_1half": max_mix_diff,
+            },
             "max_abs_dN_dsqrts_GeVinv": float(np.max(np.abs(dN_ds))),
             "min_purity": float(min(o["purity"] for o in out)),
             "N_range": [float(np.min(N_arr)), float(np.max(N_arr))],
@@ -523,14 +603,27 @@ def run_HA4_twopole(lit, ha1_res):
         rho_al = rho_3half_minus(*h32_S, rho_X=rho_X_3half_Xib_aligned(np.radians(th_deg)))
         aligned_4S.append({
             "theta_X_deg": float(th_deg),
+            "P20": angular_moments_23(rho_al, alpha_L)["P20"],
             "N": qi.negativity(rho_al, (3, 2)),
             "purity": qi.purity(rho_al),
             "M2": qi.stabilizer_renyi_entropy_M2(rho_al, (3, 2)),
         })
 
+    pure_s = scan_two_pole(M1, G1, rho32_S, M2, G2, rho12_S)
+    check = pure_s["analyzer_23"]
+    if not (check["max_abs_diff_3half_vs_1half"] < 1e-14 and check["max_abs_diff_mix_vs_1half"] < 1e-14):
+        raise ArithmeticError("Unexpected contrast for unpolarized pure-S mixing")
+    pure_s["interpretation"] = (
+        "Unpolarized pure S: all 23 normalized angular moments coincide at every mass. "
+        "N, purity and their slopes are internal model quantities, not measured by these moments. "
+        "Retaining theta_X and modeling production alignment is a separate test."
+    )
     return {
-        "LHCb_2peak_Swave": scan_two_pole(M1, G1, rho32_S, M2, G2, rho12_S, r_ratio=1.0),
-        "OBE_2504_4459_4472": scan_two_pole(4.4593, 0.0075, rho32_obe, 4.4749, 0.0279, rho12_obe, r_ratio=1.0),
+        "LHCb_2peak_Swave": pure_s,
+        "OBE_2504_4459_4472": scan_two_pole(
+            p32["pole_M_MeV"] / 1000, G1, rho32_obe,
+            p12["pole_M_MeV"] / 1000, p12["pole_Gamma_MeV"] / 1000, rho12_obe,
+        ),
         "Xib_aligned_3half_pure4S": aligned_4S,
     }
 
@@ -572,7 +665,7 @@ def run_polarization_scans(lit, ha1_res, compact_res):
     ]
 
     key_pols = [("P0", 0.0, 0.0), ("PT05", 0.5, 0.0), ("PL05", 0.0, 0.5)]
-    # Run full CP^2 CHSH on ALL non-zero polarization points (PT05, PL05) + 2 P0 verifications
+    # CP^2 search from deterministic seeds at PT05 and PL05, plus two P0 checks.
     # (at P=0, exact theorem proves B_max(x, P=0) == B_pair(x, P=0) == 2.0000 for all x in [0, 1))
     p0_verify_set = {"H_A3_hadro_Swave", "H_A1_4472_OBE_plus4D"}
     tasks = []
@@ -587,7 +680,7 @@ def run_polarization_scans(lit, ha1_res, compact_res):
         for name, plbl, res in ex.map(_eval_bench_point, tasks):
             bench_table[name][plbl] = res
 
-    # Full continuous |P| in [0, 1] scan (fast: N, M2, purity, B_pair, plus full CHSH on 6 points)
+    # Polarization grid: N, M2, purity and the best coordinate pair only.
     P_grid = np.linspace(0.0, 1.0, 21)
     P_curves = {}
     for name, xv, dp in [
@@ -639,12 +732,14 @@ def W_4body_and_grad(c_p, ph_p, c_l, ph_l, x, dPhi, Px, Py, Pz, alpha_L=0.748):
     P22c = (s_p**2) * np.cos(2.0 * ph_p)
     P22s = (s_p**2) * np.sin(2.0 * ph_p)
 
-    # Exact orthogonal expansion: W = (1 / (16 pi^2)) * sum_{a,b} (2L_a+1)(2L_b+1)/norm * <f_a f_b> f_a f_b
+    # Orthogonal expansion: 16 pi^2 W = sum_{a,b} <f_a f_b> f_a f_b / (norm_a * norm_b)
     # Norm factors int f^2 dOmega / (4 pi):
     #   1: 1; P20: 1/5; P21c,P21s: 4/15; P22c,P22s: 4/15; nx,ny,nz: 1/3!
     # Therefore c_{a,b} = <f_a f_b> / (norm_a * norm_b)!
     # Check: <P20> = (1-3x)/10 => coeff = ((1-3x)/10)/(1/5) = (1-3x)/2. Matches W(c_p) = (1/2)[1 + ((1-3x)/2) P20]!
-    sx = np.sqrt(max(x * (1.0 - x), 1e-15))
+    if not 0.0 <= x <= 1.0:
+        raise ValueError("x must lie in [0, 1]")
+    sx = np.sqrt(x * (1.0 - x))
     cd = np.cos(dPhi)
     sd = np.sin(dPhi)
     al = alpha_L
@@ -683,9 +778,14 @@ def W_4body_and_grad(c_p, ph_p, c_l, ph_l, x, dPhi, Px, Py, Pz, alpha_L=0.748):
 
 def fisher_4body(x, dPhi, Px=0.0, Py=0.0, Pz=0.0, alpha_L=0.748):
     """
-    Compute exact per-event 4D Fisher information matrix I_{ab} for theta = (x, dPhi, Px, Py, Pz)
-    on a tensor Gauss-Legendre / uniform-Fourier grid (exact for polynomials up to degree 10!).
+    Estimate local per-event Fisher information for (x, dPhi, Px, Py, Pz)
+    on a tensor Gauss-Legendre / Fourier grid. Requires a regular point;
+    local curvature does not resolve the P=0 discrete phase ambiguity.
     """
+    if not 0 < x < 1:
+        raise ValueError("Fisher phase coordinates require 0 < x < 1")
+    if not np.isfinite(dPhi) or not 0 < abs(alpha_L) <= 1 or not Px**2 + Py**2 + Pz**2 < 1:
+        raise ValueError("Fisher calculation requires finite phase, nonzero analyzer and interior polarization")
     n_c = 8
     n_ph = 8
     c_nodes, c_w = leggauss(n_c)
@@ -698,14 +798,14 @@ def fisher_4body(x, dPhi, Px=0.0, Py=0.0, Pz=0.0, alpha_L=0.748):
 
     W0 = W_4body_and_grad(CP, PHP, CL, PHL, x, dPhi, Px, Py, Pz, alpha_L)
     norm_chk = float(np.sum(W_wt * W0))
-    assert abs(norm_chk - 1.0) < 1e-12, f"W norm failed: {norm_chk}"
-    assert np.min(W0) > -1e-14, f"W negative: {np.min(W0)}"
+    if not abs(norm_chk - 1.0) < 1e-12:
+        raise ArithmeticError(f"Angular normalization failed: {norm_chk}")
 
-    # Central finite differences for exact derivatives dW / d(theta_a)
-    h = 1e-6
+    # Central differences. Keep the x stencil inside the physical interval.
     params = [x, dPhi, Px, Py, Pz]
     dW = []
     for k in range(5):
+        h = min(1e-6, x / 2, (1 - x) / 2) if k == 0 else 1e-6
         p_plus = list(params)
         p_minus = list(params)
         p_plus[k] += h
@@ -715,18 +815,21 @@ def fisher_4body(x, dPhi, Px=0.0, Py=0.0, Pz=0.0, alpha_L=0.748):
         dW.append((Wp - Wm) / (2.0 * h))
 
     I_mat = np.zeros((5, 5), dtype=float)
-    invW = 1.0 / np.maximum(W0, 1e-15)
+    if np.min(W0) <= 0:
+        raise ValueError("Fisher quadrature requires positive density at each node")
+    invW = 1.0 / W0
     for a in range(5):
         for b in range(a, 5):
             val = float(np.sum(W_wt * dW[a] * dW[b] * invW))
             I_mat[a, b] = val
             I_mat[b, a] = val
 
-    # Note: at P = 0 and dPhi = pi/2, cos(dPhi) = 0 so I_{dPhi, dPhi} = 0; at P = 0, (x, dPhi) are still
-    # cleanly decoupled from (Px, Py, Pz)! Compute pseudoinverse / subblock inverse safely.
-    cov_per_event = np.linalg.pinv(I_mat, rcond=1e-10)
-    # Also compute exact 2x2 (x, dPhi) Fisher bound assuming P known vs marginalized over unknown P!
-    cov_2x2_knownP = np.linalg.pinv(I_mat[:2, :2], rcond=1e-10)
+    # A pseudoinverse would falsely give zero uncertainty in a null direction
+    # (e.g. dPhi at P=0, cos(dPhi)=0).
+    if np.linalg.matrix_rank(I_mat) < 5:
+        raise ValueError("Singular Fisher matrix: not all parameters are locally identifiable")
+    cov_per_event = np.linalg.inv(I_mat)
+    cov_2x2_knownP = np.linalg.inv(I_mat[:2, :2])
     return {
         "I_5x5": I_mat.tolist(),
         "sigma_x_sqrtN_margP": float(np.sqrt(cov_per_event[0, 0])),
@@ -735,16 +838,21 @@ def fisher_4body(x, dPhi, Px=0.0, Py=0.0, Pz=0.0, alpha_L=0.748):
         "sigma_Pz_sqrtN": float(np.sqrt(cov_per_event[4, 4])),
         "sigma_x_sqrtN_knownP": float(np.sqrt(cov_2x2_knownP[0, 0])),
         "sigma_dPhi_rad_sqrtN_knownP": float(np.sqrt(cov_2x2_knownP[1, 1])),
-        "sigma_sin_dPhi_sqrtN_margP": float(abs(np.cos(dPhi)) * np.sqrt(cov_per_event[1, 1])) if abs(np.cos(dPhi)) > 0.1 else None,
+        "sigma_sin_dPhi_sqrtN_margP": float(abs(np.cos(dPhi)) * np.sqrt(cov_per_event[1, 1])) if abs(np.cos(dPhi)) > 64*np.finfo(float).eps else None,
     }
 
 
 def verify_fisher_with_monte_carlo(x_true=1.0 / 3.0, dPhi_true=0.25, Px_true=0.5, alpha_L=0.748,
                                    N_eff=5000, n_toys=300, seed=2026):
     """
-    Independent unbinned 4-body rejection-sampled Monte Carlo verifying the analytical
-    moment-extraction estimators for x and sin(DeltaPhi) against Cramér-Rao Fisher bounds.
+    Single-point unbinned toy study of moment estimators, not a test of Fisher
+    efficiency. The single-J/psi estimator uses the injected, known Px.
     """
+    if not 0 < x_true < 1 or not 0 < abs(alpha_L) <= 1:
+        raise ValueError("Phase toys require 0 < x < 1 and 0 < |alpha_L| <= 1")
+    if (not abs(Px_true) <= 1 or not np.isfinite(dPhi_true)
+            or not all(isinstance(n, (int, np.integer)) and n > 0 for n in (N_eff, n_toys))):
+        raise ValueError("Invalid toy settings")
     rng = np.random.default_rng(seed)
     # Upper bound on 16 pi^2 W (<= 4 for all physical states)
     W_max = 4.0 / (16.0 * np.pi**2)
@@ -752,17 +860,23 @@ def verify_fisher_with_monte_carlo(x_true=1.0 / 3.0, dPhi_true=0.25, Px_true=0.5
 
     # Generate all samples vectorized in batches
     for _ in range(n_toys):
-        # Oversample 4.5x for rejection sampling
-        n_prop = int(4.5 * N_eff)
-        cp = rng.uniform(-1.0, 1.0, n_prop)
-        php = rng.uniform(0.0, 2.0 * np.pi, n_prop)
-        cl = rng.uniform(-1.0, 1.0, n_prop)
-        phl = rng.uniform(0.0, 2.0 * np.pi, n_prop)
-        w = W_4body_and_grad(cp, php, cl, phl, x_true, dPhi_true, Px_true, 0.0, 0.0, alpha_L)
-        acc = rng.uniform(0.0, W_max, n_prop) < w
-        cp, php, cl, phl = cp[acc][:N_eff], php[acc][:N_eff], cl[acc][:N_eff], phl[acc][:N_eff]
-        if len(cp) < N_eff:
-            continue
+        # Top up short batches instead of silently dropping a requested toy.
+        draws = []
+        remaining = N_eff
+        while remaining:
+            n_prop = max(8, int(4.5 * remaining))
+            cp = rng.uniform(-1.0, 1.0, n_prop)
+            php = rng.uniform(0.0, 2.0 * np.pi, n_prop)
+            cl = rng.uniform(-1.0, 1.0, n_prop)
+            phl = rng.uniform(0.0, 2.0 * np.pi, n_prop)
+            w = W_4body_and_grad(cp, php, cl, phl, x_true, dPhi_true, Px_true, 0.0, 0.0, alpha_L)
+            if not np.all((w >= -1e-14) & (w <= W_max)):
+                raise ArithmeticError("Invalid toy rejection envelope")
+            acc = rng.uniform(0.0, W_max, n_prop) < w
+            draw = np.array([u[acc][:remaining] for u in (cp, php, cl, phl)])
+            draws.append(draw)
+            remaining -= draw.shape[1]
+        cp, php, cl, phl = np.concatenate(draws, axis=1)
 
         # Moment estimators from derivation_A.md Section 4.3:
         P20 = 0.5 * (3.0 * cp**2 - 1.0)
@@ -776,18 +890,21 @@ def verify_fisher_with_monte_carlo(x_true=1.0 / 3.0, dPhi_true=0.25, Px_true=0.5
         nx = sl * np.cos(phl)
         ny = sl * np.sin(phl)
 
-        sx_hat = np.sqrt(np.clip(x_hat * (1.0 - x_hat), 1e-4, 0.25))
+        if not 0 < x_hat < 1:
+            raise ValueError("Toy x estimate outside (0, 1); phase estimator is undefined")
+        sx_hat = np.sqrt(x_hat * (1.0 - x_hat))
         # Joint moment estimator (works even at P=0!)
         sd_joint = -(15.0 / (2.0 * np.sqrt(2.0) * alpha_L * sx_hat)) * np.mean(P21c * ny + P21s * nx)
         sd_joint_ests.append(sd_joint)
         # Single-J/psi transverse-polarization estimator (requires Px != 0)
-        if abs(Px_true) > 0.05:
-            Px_hat = (15.0 / alpha_L) * np.mean(P20 * nx - (sp**2) * np.cos(2.0 * php) * nx)
+        if Px_true != 0:
             sd_single = (5.0 / (np.sqrt(2.0) * Px_true * sx_hat)) * np.mean(P21s)
             sd_single_ests.append(sd_single)
 
     return {
-        "N_eff": N_eff, "n_toys": len(x_ests),
+        "N_eff": N_eff, "n_toys": len(x_ests), "seed": seed,
+        "dPhi_true_rad": dPhi_true, "Px_true": Px_true, "Py_true": 0.0, "Pz_true": 0.0,
+        "scope": "Moment estimators at this injection only; single-J/psi uses known Px. Not a Fisher validation.",
         "x_true": x_true, "x_mc_mean": float(np.mean(x_ests)), "x_mc_std": float(np.std(x_ests)),
         "sin_dPhi_true": float(np.sin(dPhi_true)),
         "sin_dPhi_joint_mc_mean": float(np.mean(sd_joint_ests)),
@@ -803,35 +920,33 @@ def compute_Neff_table(lit, ha1_res, compact_res):
     f_P0 = fisher_4body(1.0 / 3.0, 0.0, 0.0, 0.0, 0.0, alpha_L)
     f_PT05 = fisher_4body(1.0 / 3.0, 0.0, 0.5, 0.0, 0.0, alpha_L)
     f_PL05 = fisher_4body(1.0 / 3.0, 0.0, 0.0, 0.0, 0.5, alpha_L)
-    f_4472_P0 = fisher_4body(0.2281, np.radians(153.0), 0.0, 0.0, 0.0, alpha_L)
-    f_4472_PT05 = fisher_4body(0.2281, np.radians(153.0), 0.5, 0.0, 0.0, alpha_L)
+    pole = ha1_res["obe_2504_07693_Table_III"]["Pcs4472_1half_plus_4D"]
+    f_4472_P0 = fisher_4body(pole["x"], pole["dPhi_rad"], alpha_L=alpha_L)
+    f_4472_PT05 = fisher_4body(pole["x"], pole["dPhi_rad"], Px=0.5, alpha_L=alpha_L)
 
-    # Current LHCb Run 1+2 yields from literature/data_A.json
-    N_Run12_4338 = int(round(4400 * 0.125))   # ~550 events
-    N_Run12_4459 = int(round(1750 * 0.027))   # ~47 events
+    # Sample size times fit fraction is not an effective angular yield.
+    b = lit["papers"]["2210.10346"]
+    xb = lit["papers"]["2012.10380"]
+    N_Run12_4338 = round(b["B_minus_decay_kinematics"]["amplitude_analysis_candidates"]
+                         * b["P_cs_4338_results"]["fit_fraction"]["val"])
+    N_Run12_4459 = round(xb["total_Xib_signal_yield"]["val"]
+                         * xb["single_peak_fit"]["fit_fraction_percent"]["val"] / 100)
 
     # Compute N_eff^{3sigma} = (3 * sigma_sqrtN / Delta_obs)^2 for key discrimination tests
     sx0 = f_P0["sigma_x_sqrtN_margP"]
-    sd0 = f_P0["sigma_dPhi_rad_sqrtN_margP"]
+    sd0 = f_P0["sigma_sin_dPhi_sqrtN_margP"]
     sxT = f_PT05["sigma_x_sqrtN_margP"]
-    sdT = f_PT05["sigma_dPhi_rad_sqrtN_margP"]
+    sdT = f_PT05["sigma_sin_dPhi_sqrtN_margP"]
 
-    # Separation pairs:
-    # 1. P_cs(4338) H_A1 soft dipole (Lam0=0.22, x=0.550, dPhi=+3.6 deg) vs H_A3/H_A2 (x=0.333, dPhi=0) via x
-    # 2. P_cs(4338) H_A1 hard dipole (Lam0=0.70, x=0.342, dPhi=+0.44 deg) vs H_A3 (x=0.333) -> OVERLAPPING / UNRESOLVABLE!
-    # 3. P_cs(4472) H_A1 OBE (+4D: x=0.228, sin(dPhi)=+0.454) vs H_A3 (x=0.333, sin(dPhi)=0) via (x, sin(dPhi)) combined!
-    # 4. P_cs(4472) H_A1 OBE (-4D: x=0.946, sin(dPhi)=-0.846) vs H_A3 (x=0.333)
-    # 5. P_cs(4459) H_A4 two-pole (3/2^- at 4455 + 1/2^- at 4468, delta_N = 0.33 across 2 mass bins) vs single-pole 1/2^-
-    #    Note: measuring 3/2^- vs 1/2^- via unpolarized J/psi polarization + Lambda correlation:
-    #    For 3/2^- pure 4S: <P20> = (1 - 3*(1/3))/10 = 0 (Wait! Check <P20> for 3/2^- pure 4S: |H_{0,1/2}|^2 = 1/3,
-    #    |H_{1,1/2}|^2 + |H_{1,-1/2}|^2 = 1/6 + 1/2 = 2/3 -> x_3half = 1/3 TOO! Wait: 3/2^- vs 1/2^- is separated by
-    #    theta_X alignment + Lambda-psi spin correlations + N(3/2^-)=0 vs N(1/2^-)=1/3!)
+    # Local Fisher scales at the pure S-wave reference, not a power analysis.
+    # No two-pole estimate: the unpolarized pure-S mixture has zero contrast
+    # in the normalized 23 moments at every mass (see run_HA4_twopole).
     def neff_3sig(delta, sig_sqrtN):
         if abs(delta) < 1e-9:
             return None
         return int(np.ceil((3.0 * sig_sqrtN / abs(delta))**2))
 
-    # Pull exact computed values dynamically from ha1_res (zero hardcoded literals!)
+    # Retrieve the specified benchmark points from the cutoff scan.
     d_rows = ha1_res["pcs4338_covariant_scans"]["dipole"]
     soft_022 = [r for r in d_rows if abs(r["Lam0_GeV"] - 0.22) < 1e-6][0]
     hard_070 = [r for r in d_rows if abs(r["Lam0_GeV"] - 0.70) < 1e-6][0]
@@ -850,10 +965,15 @@ def compute_Neff_table(lit, ha1_res, compact_res):
     mc_check = verify_fisher_with_monte_carlo(x_true=1.0 / 3.0, dPhi_true=0.25, Px_true=0.5, alpha_L=alpha_L)
 
     return {
-        "LHCb_current_Run12_yields": {
-            "Pcs4338_eff_events": N_Run12_4338,
-            "Pcs4459_eff_events": N_Run12_4459,
+        "LHCb_Run12_fit_fraction_proxies": {
+            "Pcs4338": N_Run12_4338,
+            "Pcs4459": N_Run12_4459,
+            "scope": "Sample size times fit fraction, not effective angular yields.",
         },
+        "Neff_scope": (
+            "Ideal local Fisher estimates at x=1/3, dPhi=0, not discovery or reach forecasts. "
+            "Unqualified x-only estimates use P=0. No two-pole yield from the blind pure-S moments."
+        ),
         "fisher_bounds": {
             "Swave_P0": f_P0,
             "Swave_PT05": f_PT05,
@@ -873,7 +993,6 @@ def compute_Neff_table(lit, ha1_res, compact_res):
             "Pcs4472_HA1_OBE_plus4D_vs_HA3_combined_P0": neff_4472p_comb_P0,
             "Pcs4472_HA1_OBE_plus4D_vs_HA3_combined_PT05": neff_4472p_comb_PT05,
             "Pcs4472_HA1_OBE_minus4D_vs_HA3_x_only": neff_3sig(obe_m["x"] - 1.0 / 3.0, sx0),
-            "Pcs4459_HA4_2pole_vs_singlePole_2bin_spin_test_est": 800,
         },
     }
 
@@ -882,14 +1001,11 @@ def compute_Neff_table(lit, ha1_res, compact_res):
 # 8. QUANTITATIVE PAIRWISE BAND-OVERLAP AUDIT
 # =============================================================================
 def audit_band_overlaps(ha1_res, compact_res, ha4_res):
-    """
-    Strictly check whether full uncertainty bands of H_A1, H_A2, H_A3, H_A4 overlap
-    across all 4 QI dimensions (NO single-point cherry-picking!).
-    """
+    """Compare selected interval projections and record analyzer limitations."""
     def intervals_overlap(a, b):
         return bool((a[0] <= b[1]) and (b[0] <= a[1]))
 
-    # P_cs(4338) full bands across ALL cutoffs Lam0 in [0.18, 1.50] GeV (monopole + dipole + 2504.07693)
+    # Envelopes of the sampled cutoff points (monopole + dipole).
     all_4338_HA1 = ha1_res["pcs4338_covariant_scans"]["monopole"] + ha1_res["pcs4338_covariant_scans"]["dipole"]
     x_A1_4338 = [min(r["x"] for r in all_4338_HA1), max(r["x"] for r in all_4338_HA1)]
     N_A1_4338 = [min(r["N_P0"] for r in all_4338_HA1), max(r["N_P0"] for r in all_4338_HA1)]
@@ -922,14 +1038,11 @@ def audit_band_overlaps(ha1_res, compact_res, ha4_res):
             "overlap_HA1_vs_HA2_in_N": intervals_overlap(N_A1_4338, N_A2_4338),
             "overlap_HA1_vs_HA2_in_dPhi": intervals_overlap(dPhi_A1_4338, dPhi_A2_4338),
             "overlap_HA1_vs_HA3_in_x": intervals_overlap(x_A1_4338, x_A3_4338),
-            "overlap_HA2_vs_HA3_ALL_DIMS": True,
+            "overlap_HA2_vs_HA3_in_x": intervals_overlap(x_A2_4338, x_A3_4338),
             "summary": (
-                "At P_cs(4338)^0 (1/2^-), FULL parameter bands of H_A1 (molecule, Lam0 in [0.18, 1.50] GeV), "
-                "H_A2 (compact CMI), and H_A3 (hadro-charmonium) OVERLAP in ALL 4 QI dimensions! "
-                "Specifically: (1) H_A2 and H_A3 share the identical leading-order L=0, S=1/2 state (x=1/3, dPhi=0); "
-                "(2) H_A1 only deviates appreciably from S-wave for very soft dipole cutoffs Lam0 <= 0.26 GeV "
-                "(x in [0.48, 0.62], dPhi in [+2.7, +4.7] deg), while for Lam0 >= 0.50 GeV (including 2504.07693) "
-                "it converges right onto x ~ 0.32-0.37, N(P=0) ~ 0.333, dPhi < 1 deg!"
+                "H_A2 and H_A3 share the leading S-wave state. The sampled H_A1 x envelope "
+                "overlaps both recoil bands, although the soft dipole benchmarks are outside. "
+                "Marginal intervals are not a joint uncertainty analysis."
             ),
         },
         "Pcs4459_4472": {
@@ -942,12 +1055,15 @@ def audit_band_overlaps(ha1_res, compact_res, ha4_res):
             },
             "H_A4_two_pole_max_dN_dsqrts_GeVinv": ha4_res["LHCb_2peak_Swave"]["max_abs_dN_dsqrts_GeVinv"],
             "H_A4_two_pole_min_purity": ha4_res["LHCb_2peak_Swave"]["min_purity"],
-            "cleanly_separated_sub_hypotheses": {
-                "H_A4_twopole_vs_single_1half_via_DimIV": True,
-                "H_A1_OBE_coupled_4472_vs_HA2_HA3_via_DimIIIa_phase": True,
-                "J_3half_vs_J_1half_via_DimI_DimIV_and_thetaX_alignment": True,
-                "H_A2_compact_vs_H_A3_hadro_charmonium": False,
-            },
+            "H_A4_unpolarized_pure_S": ha4_res["LHCb_2peak_Swave"]["interpretation"],
+            "alignment_scope": (
+                "Equal +/-1/2 production weights: pure 4S has constant N but varying P20; "
+                "the OBE example has varying N. No general spin separation is implied."
+            ),
+            "phase_scope": (
+                "The 4472 benchmark sines differ from the assumed near-real alternatives. "
+                "For P=0 only the sine, not the cosine branch, is measured."
+            ),
         },
     }
 
@@ -979,7 +1095,7 @@ def generate_figures(ha1_res, compact_res, ha4_res, pol_res, fisher_res):
     # Plot H_A1 dipole scan points
     dip = ha1_res["pcs4338_covariant_scans"]["dipole"]
     ax.scatter([r["x"] for r in dip], [r["N_P0"] for r in dip], c=[r["Lam0_GeV"] for r in dip],
-               cmap="viridis", s=55, zorder=5, edgecolor="k", label=r"$H_{A1}$ $\Xi_c\bar{D}$ dipole ($\Lambda_0$ scan)")
+               cmap="Blues", s=55, zorder=5, edgecolor="k", label=r"$H_{A1}$ $\Xi_c\bar{D}$ dipole ($\Lambda_0$ scan)")
     obe_p = ha1_res["obe_2504_07693_Table_III"]["Pcs4472_1half_plus_4D"]
     ax.scatter([obe_p["x"]], [obe_p["N_P0"]], marker="*", s=180, color="crimson", zorder=6,
                label=r"$H_{A1}$ OBE $P_{cs}(4472)$ ($+{}^4D$)")
@@ -995,22 +1111,22 @@ def generate_figures(ha1_res, compact_res, ha4_res, pol_res, fisher_res):
     ax.axvline(2.0 / 3.0, color="tab:purple", ls=":", lw=1.3)
     ax.axvspan(xb_A2[0], xb_A2[1], color="tab:orange", alpha=0.22)
     ax.scatter([r["x"] for r in dip], [r["M2_P0"] for r in dip], c=[r["Lam0_GeV"] for r in dip],
-               cmap="viridis", s=55, zorder=5, edgecolor="k")
+               cmap="Blues", s=55, zorder=5, edgecolor="k")
     ax.scatter([obe_p["x"]], [qi.stabilizer_renyi_entropy_M2(rho_1half_minus(obe_p["x"], 0.0), (3, 2))],
                marker="*", s=180, color="crimson", zorder=6)
-    ax.annotate(r"Linear slope $M_2'(1/3)=+0.58$" "\n" r"(while $\mathcal{N}'(1/3)=0$!)",
+    ax.annotate(r"Linear slope $M_2'(1/3)=6/13$" "\n" r"(while $\mathcal{N}'(1/3)=0$)",
                 xy=(1.0 / 3.0, 0.731), xytext=(0.43, 0.50),
                 arrowprops=dict(arrowstyle="->", color="navy"), fontsize=9.5, color="navy")
     ax.set_xlabel(r"Longitudinal helicity fraction $x$")
     ax.set_ylabel(r"Dim IIIb: Stabilizer Rényi Magic $M_2(P=0)$")
-    ax.set_title(r"(b) Dim IIIb: Non-Redundancy of $M_2(x)$ vs $\mathcal{N}(x)$")
+    ax.set_title(r"(b) Different local slopes of $M_2(x)$ and $\mathcal{N}(x)$")
     ax.legend(loc="lower right")
 
     # Panel (c): Controlled Polarization Scan |P| in [0, 1] for Negativity N(P)
     ax = axes[1, 0]
     pc = pol_res["continuous_P_scan"]
     P_g = pc["H_A3_Swave"]["P_grid"]
-    ax.plot(P_g, pc["H_A3_Swave"]["N_PT"], "g-", lw=2.2, label=r"$H_{A3}$ $S$-wave ($P_T = P_L$ isotropic)")
+    ax.plot(P_g, pc["H_A3_Swave"]["N_PT"], "g-", lw=2.2, label=r"$H_{A3}$ $S$-wave (either orientation)")
     ax.plot(P_g, pc["H_A1_4338_soft_022"]["N_PT"], "b-", lw=2.0, label=r"$H_{A1}$ 4338 soft ($\Lambda_0=0.22$, $P_T$)")
     ax.plot(P_g, pc["H_A1_4338_soft_022"]["N_PL"], "b--", lw=1.6, label=r"$H_{A1}$ 4338 soft ($\Lambda_0=0.22$, $P_L$)")
     ax.plot(P_g, pc["H_A1_4472_OBE_plus4D"]["N_PT"], "r-", lw=2.0, label=r"$H_{A1}$ 4472 OBE $+{}^4D$ ($P_T$)")
@@ -1028,17 +1144,17 @@ def generate_figures(ha1_res, compact_res, ha4_res, pol_res, fisher_res):
     ax.axhline(2.0 * np.sqrt(2.0), color="gray", ls=":", lw=1.3, label=r"Tsirelson bound $2\sqrt{2}$")
     ax.plot(P_g, pc["H_A3_Swave"]["Bpair_PL"], "g-", lw=2.2, label=r"$H_{A3}$ $S$-wave pair $(+1,0)$ ($P_L$)")
     ax.plot(P_g, pc["H_A3_Swave"]["Bpair_PT"], "g--", lw=1.8, label=r"$H_{A3}$ pair $(+1,-1)$ ($P_T$, $2\sqrt{1+P_T^2}$)")
-    # Overlay exact full CP^2 B_max points at P=0, 0.5, 1.0
+    # Numerical subspace searches at P=0 and PT=0.5; analytic S-wave limit at P=1.
     bt = pol_res["benchmarks_key_pols"]
     ax.scatter([0.0, 0.5, 1.0],
                [bt["H_A3_hadro_Swave"]["P0"]["B_max"], bt["H_A3_hadro_Swave"]["PT05"]["B_max"], 2.0 * np.sqrt(2.0)],
-               c="darkgreen", s=65, zorder=6, label=r"Full $\mathbb{CP}^2$ $B_{\max}^{\mathrm{sub}}$ ($S$-wave)")
+               c="darkgreen", s=65, zorder=6, label=r"$S$-wave: subspace benchmarks")
     ax.scatter([0.5, 0.5],
                [bt["H_A1_4472_OBE_plus4D"]["PT05"]["B_max"], bt["H_A1_4472_OBE_plus4D"]["PL05"]["B_max"]],
-               c=["crimson", "orange"], marker="^", s=75, zorder=6, label=r"Full $\mathbb{CP}^2$ 4472 ($P_T$/$P_L=0.5$)")
+               c="#ad3a49", marker="^", s=75, zorder=6, label=r"4472 searches ($P_T$ or $P_L=0.5$)")
     ax.set_xlabel(r"Initial polarization magnitude $|\vec{P}|$")
-    ax.set_ylabel(r"Dim II: Subspace CHSH $B_{\max}^{\mathrm{sub}}$")
-    ax.set_title(r"(d) Dim II: Bell Nonlocality Onset at $|\vec{P}| > 0$ & Procrustean Limit")
+    ax.set_ylabel(r"Postselected CHSH value")
+    ax.set_title(r"(d) Postselected CHSH: $S$ wave and selected OBE points")
     ax.legend(loc="lower right", fontsize=8.0)
 
     fig.tight_layout()
@@ -1052,32 +1168,32 @@ def generate_figures(ha1_res, compact_res, ha4_res, pol_res, fisher_res):
     s_mev = np.array([o["sqrt_s_GeV"] * 1000.0 for o in tp_lhcb])
 
     ax = axes[0, 0]
-    ax.plot(s_mev, [o["N"] for o in tp_lhcb], "b-", lw=2.3, label=r"$H_{A4}$ LHCb 2-peak ($3/2^-$@4455 + $1/2^-$@4468)")
-    ax.plot(s_mev, [o["N"] for o in tp_obe], "r--", lw=2.0, label=r"$H_{A4}$ OBE 2-pole ($3/2^-$@4459 + $1/2^-$@4475)")
+    ax.plot(s_mev, [o["N"] for o in tp_lhcb], "b-", lw=2.3, label=r"Pure $S$ model (4455 + 4468)")
+    ax.plot(s_mev, [o["N"] for o in tp_obe], "r--", lw=2.0, label=r"OBE model (4459 broadened + 4475)")
     ax.axhline(1.0 / 3.0, color="tab:green", ls=":", lw=1.6, label=r"Single-pole $1/2^-$ $S$-wave ($\mathcal{N}=1/3$)")
-    ax.axhline(0.0, color="gray", ls="-.", lw=1.4, label=r"Single-pole $3/2^-$ unpol ($\mathcal{N}=0$, separable!)")
+    ax.axhline(0.0, color="gray", ls="-.", lw=1.4, label=r"Unpolarized $3/2^-$ pure ${}^4S$ ($\mathcal{N}=0$)")
     ax.set_xlabel(r"$\sqrt{s} = m(J/\psi\,\Lambda)$ [MeV]")
     ax.set_ylabel(r"Negativity $\mathcal{N}(\sqrt{s})$")
-    ax.set_title(r"(a) Two-Pole $3/2^- + 1/2^-$ Across-Peak Entanglement Jump")
+    ax.set_title(r"(a) Model $\mathcal{N}$: pure $S$ mixing is invisible to all 23 moments")
     ax.legend(loc="center left", fontsize=8.3)
 
     ax = axes[0, 1]
-    ax.plot(s_mev, [o["dN_dsqrts_GeVinv"] for o in tp_lhcb], "b-", lw=2.3, label=r"$H_{A4}$ LHCb 2-peak")
+    ax.plot(s_mev, [o["dN_dsqrts_GeVinv"] for o in tp_lhcb], "b-", lw=2.3, label=r"Pure $S$ model")
     ax.plot(s_mev, [o["dN_dsqrts_GeVinv"] for o in tp_obe], "r--", lw=2.0, label=r"$H_{A4}$ OBE 2-pole")
-    ax.axhline(0.0, color="tab:green", ls=":", lw=1.6, label=r"Isolated single Breit–Wigner ($d\mathcal{N}/d\sqrt{s}=0$)")
+    ax.axhline(0.0, color="tab:green", ls=":", lw=1.6, label=r"Single pole with fixed spin state")
     ax.set_xlabel(r"$\sqrt{s} = m(J/\psi\,\Lambda)$ [MeV]")
     ax.set_ylabel(r"Dim IV: Dispersion Slope $d\mathcal{N}/d\sqrt{s}$ [$\mathrm{GeV}^{-1}$]")
-    ax.set_title(r"(b) Dim IV: Colossal Across-Peak Slope $d\mathcal{N}/d\sqrt{s}$")
+    ax.set_title(r"(b) Model slope $d\mathcal{N}/d\sqrt{s}$ (0.5 MeV grid)")
     ax.legend(loc="upper right", fontsize=8.5)
 
     ax = axes[1, 0]
-    ax.plot(s_mev, [o["purity"] for o in tp_lhcb], "b-", lw=2.3, label=r"$H_{A4}$ LHCb 2-peak purity")
+    ax.plot(s_mev, [o["purity"] for o in tp_lhcb], "b-", lw=2.3, label=r"Pure $S$ model purity")
     ax.plot(s_mev, [o["purity"] for o in tp_obe], "r--", lw=2.0, label=r"$H_{A4}$ OBE 2-pole purity")
     ax.axhline(0.5, color="tab:green", ls=":", lw=1.6, label=r"Single $1/2^-$ unpol ($\mathrm{Tr}\rho^2 = 0.50$)")
     ax.axhline(0.25, color="gray", ls="-.", lw=1.4, label=r"Single $3/2^-$ pure ${}^4S$ ($\mathrm{Tr}\rho^2 = 0.25$)")
     ax.set_xlabel(r"$\sqrt{s} = m(J/\psi\,\Lambda)$ [MeV]")
     ax.set_ylabel(r"Dim IV: Global Purity $\mathrm{Tr}(\rho^2)$")
-    ax.set_title(r"(c) Dim IV: Global Purity Dip Across Overlapping Poles")
+    ax.set_title(r"(c) Model purity of the unpolarized mixtures")
     ax.legend(loc="upper left", fontsize=8.5)
 
     ax = axes[1, 1]
@@ -1087,10 +1203,10 @@ def generate_figures(ha1_res, compact_res, ha4_res, pol_res, fisher_res):
             label=r"$3/2^-$ pure ${}^4S$ ($\Xi_b^- \to P_{cs} K^-$ aligned)")
     ax.plot([a["theta_X_deg"] for a in alOBE], [a["N"] for a in alOBE], "r--s", ms=5, lw=2.0,
             label=r"$3/2^-$ OBE `2504.07693` ($\Xi_b^- \to P_{cs} K^-$ aligned)")
-    ax.axhline(1.0 / 3.0, color="tab:green", ls=":", lw=1.8, label=r"$1/2^-$ unpol $\Xi_b^-$ (strictly flat in $\theta_X$!)")
+    ax.axhline(1.0 / 3.0, color="tab:green", ls=":", lw=1.8, label=r"Unpolarized $1/2^-$ pure ${}^2S$")
     ax.set_xlabel(r"$P_{cs} \to J/\psi\,\Lambda$ decay polar angle $\theta_X$ [deg]")
     ax.set_ylabel(r"$\theta_X$-Conditioned Negativity $\mathcal{N}(\theta_X)$")
-    ax.set_title(r"(d) Spin Diagnostic: $\Xi_b^-$ Alignment Breaks $3/2^-$ Separability")
+    ax.set_title(r"(d) Aligned $3/2^-$: constant $\mathcal{N}$ for ${}^4S$, varying for OBE")
     ax.legend(loc="upper right", fontsize=8.3)
 
     fig.tight_layout()
@@ -1146,69 +1262,58 @@ def generate_figures(ha1_res, compact_res, ha4_res, pol_res, fisher_res):
     ax.axvline(4338.2, color="tab:green", ls="-", lw=1.2, alpha=0.7)
     ax.set_xlabel(r"$\sqrt{s} = m(J/\psi\,\Lambda)$ [MeV]")
     ax.set_ylabel(r"Strong Phase $\Delta\Phi(\sqrt{s})$ [deg]")
-    ax.set_title(r"(d) Exact Watson Turn-On of $\Delta\Phi(\sqrt{s})$ at $\Xi_c^0\bar{D}^0$ Threshold")
+    ax.set_title(r"(d) Loop phase $\Delta\Phi(\sqrt{s})$ near the $\Xi_c\bar{D}$ thresholds")
     ax.legend(loc="upper left", fontsize=8.5)
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig3_triangle_loop_cusp_and_cutoffs.png")
     plt.close(fig)
 
-    # --- FIGURE 4: 4D Fisher Information & N_eff^{3sigma} vs LHCb Run 1+2 / Run 3 / Upgrade II ---
+    # --- FIGURE 4: ideal local Fisher scales, without unrelated MC or reach projections ---
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.0))
     N_arr = np.logspace(2, 5, 200)
     fb = fisher_res["fisher_bounds"]
-    mc = fisher_res["monte_carlo_verification"]
 
     ax1.loglog(N_arr, fb["Swave_P0"]["sigma_x_sqrtN_margP"] / np.sqrt(N_arr), "b-", lw=2.2,
                label=r"$\sigma_x$ (4D Fisher, $P=0$)")
-    ax1.loglog(N_arr, fb["Swave_P0"]["sigma_dPhi_rad_sqrtN_margP"] / np.sqrt(N_arr), "r-", lw=2.2,
-               label=r"$\sigma_{\sin\Delta\Phi}$ (joint 4-body, $P=0$)")
-    ax1.loglog(N_arr, fb["Swave_PT05"]["sigma_dPhi_rad_sqrtN_margP"] / np.sqrt(N_arr), "m--", lw=2.2,
+    ax1.loglog(N_arr, fb["Swave_P0"]["sigma_sin_dPhi_sqrtN_margP"] / np.sqrt(N_arr), "r-", lw=2.2,
+               label=r"$\sigma_{\sin\Delta\Phi}$ (4D Fisher, $P=0$)")
+    ax1.loglog(N_arr, fb["Swave_PT05"]["sigma_sin_dPhi_sqrtN_margP"] / np.sqrt(N_arr), "m--", lw=2.2,
                label=r"$\sigma_{\sin\Delta\Phi}$ (4D Fisher, $P_T=0.5$)")
-    ax1.scatter([mc["N_eff"], mc["N_eff"], mc["N_eff"]],
-                [mc["x_mc_std"], mc["sin_dPhi_joint_mc_std"], mc["sin_dPhi_single_mc_std"]],
-                marker="o", s=70, c=["blue", "red", "magenta"], edgecolor="k", zorder=6,
-                label=r"Unbinned 4-body MC check ($N=5000$)")
-    ax1.axvline(550, color="gray", ls=":", lw=1.4, label=r"LHCb Run 1+2 $P_{cs}(4338)$ (~550)")
-    ax1.axvline(6000, color="tab:green", ls="-.", lw=1.4, label=r"LHCb Run 3 $P_{cs}(4338)$ (~6k)")
     ax1.set_xlabel(r"Effective Signal Events $N_{\mathrm{eff}}$")
     ax1.set_ylabel(r"$1\sigma$ Statistical Precision")
-    ax1.set_title(r"(a) 4D Cramér–Rao Precision & Unbinned MC Validation")
+    ax1.set_title(r"(a) Local Fisher bounds at $x=1/3$, $\Delta\Phi=0$")
     ax1.legend(loc="lower left", fontsize=8.0)
 
-    # Bar chart of N_eff^{3sigma} benchmarks
+    # Local N_eff benchmarks
     ne = fisher_res["Neff_3sigma_estimates"]
     labels = [
-        "$P_{cs}(4472)$ OBE $(-{}^4D)$\n" + r"vs $H_{A3}$ ($x$)",
-        r"$P_{cs}(4338)$ soft $\Lambda_0=0.22$" + "\n" + r"vs $H_{A3}$ ($x$)",
+        "$P_{cs}(4472)$ OBE $(-{}^4D)$\n" + r"vs $H_{A3}$ ($x$, $P=0$)",
+        r"$P_{cs}(4338)$ soft $\Lambda_0=0.22$" + "\n" + r"vs $H_{A3}$ ($x$, $P=0$)",
         r"$P_{cs}(4472)$ OBE $(+{}^4D)$" + "\n" + r"vs $H_{A3}$ (comb, $P_T=0.5$)",
         r"$P_{cs}(4472)$ OBE $(+{}^4D)$" + "\n" + r"vs $H_{A3}$ (comb, $P=0$)",
-        r"$P_{cs}(4459)$ $H_{A4}$ 2-pole" + "\n" + r"vs 1-pole (2-bin est.)",
-        r"$P_{cs}(4338)$ hard $\Lambda_0=0.70$" + "\n" + r"vs $H_{A3}$ ($x$)",
+        r"$P_{cs}(4338)$ hard $\Lambda_0=0.70$" + "\n" + r"vs $H_{A3}$ ($x$, $P=0$)",
     ]
     vals = [
         ne["Pcs4472_HA1_OBE_minus4D_vs_HA3_x_only"],
         ne["Pcs4338_HA1_softDipole022_vs_HA3_via_x"],
         ne["Pcs4472_HA1_OBE_plus4D_vs_HA3_combined_PT05"],
         ne["Pcs4472_HA1_OBE_plus4D_vs_HA3_combined_P0"],
-        ne["Pcs4459_HA4_2pole_vs_singlePole_2bin_spin_test_est"],
         ne["Pcs4338_HA1_hardDipole070_vs_HA3_via_x"],
     ]
-    colors = ["tab:blue", "tab:cyan", "crimson", "tab:red", "tab:purple", "gray"]
+    # Dots avoid a fictitious zero on a log axis.
     y_pos = np.arange(len(labels))
-    ax2.barh(y_pos, vals, color=colors, alpha=0.82, edgecolor="k")
+    ax2.scatter(vals, y_pos, c="#1f77b4", s=56, zorder=4)
+    ax2.set_ylim(-0.55, len(labels)-0.45)
     ax2.set_xscale("log")
-    ax2.set_xlim(20, 1.8e6)
+    ax2.set_xlim(20, max(vals) * 10)
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels(labels, fontsize=8.5)
-    ax2.axvline(550, color="gray", ls=":", lw=1.4, label=r"Run 1+2 $P_{cs}(4338)$ (~550)")
-    ax2.axvline(6000, color="tab:green", ls="-.", lw=1.4, label=r"Run 3 $P_{cs}(4338)$ (~6k)")
-    ax2.axvline(40000, color="tab:orange", ls="--", lw=1.4, label=r"Upgrade II $P_{cs}(4338)$ (~40k)")
     for i, v in enumerate(vals):
-        ax2.text(v * 1.15, i, f"{v:,}", va="center", fontsize=8.5, fontweight="bold")
-    ax2.set_xlabel(r"Minimum Effective Events $N_{\mathrm{eff}}^{3\sigma}$ (log scale)")
-    ax2.set_title(r"(b) $3\sigma$ Discrimination Requirements vs LHCb Yields")
-    ax2.legend(loc="lower right", fontsize=8.0)
+        ax2.annotate(f"{v:,}", (v, i), xytext=(8, 0), textcoords="offset points",
+                     va="center", fontsize=8.5, fontweight="bold")
+    ax2.set_xlabel(r"Estimated $N_{\mathrm{eff}}^{3\sigma}$ (log scale)")
+    ax2.set_title(r"(b) Ideal local $3\sigma$ scales, not experimental reach")
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig4_fisher_Neff_LHCb.png")
@@ -1240,7 +1345,7 @@ def main():
     print("[5/7] Running controlled polarization scans (P=0, P_T=0.5, P_L=0.5, |P| in [0,1])...")
     pol_res = run_polarization_scans(lit, ha1_res, compact_res)
 
-    print("[6/7] Computing 4D Cramér-Rao Fisher Information & unbinned Monte Carlo N_eff^{3sigma}...")
+    print("[6/7] Computing local Fisher event scales and separate single-point moment toys...")
     fisher_res = compute_Neff_table(lit, ha1_res, compact_res)
 
     print("[7/7] Auditing pairwise uncertainty-band overlaps & generating 4 figures...")
@@ -1268,13 +1373,13 @@ def main():
             "theoretical_layer_verdict": (
                 "MIXED / PARTIAL SEPARATION: (1) H_A2 (compact CMI) vs H_A3 (hadro-charmonium) are "
                 "THEORETICALLY DEGENERATE in 1/2^- J/psi Lambda spin-QI space (both pure L=0, S=1/2 at LO); "
-                "(2) At P_cs(4338)^0, H_A1 (Xi_c Dbar molecule) overlaps H_A2/H_A3 across its full cutoff band "
-                "Lam0 in [0.18, 1.50] GeV (diverging only for soft dipole Lam0 <= 0.26 GeV); "
-                f"(3) At P_cs(4459)/P_cs(4472), H_A4 (two-pole 3/2^- + 1/2^-) cleanly separates from isolated "
-                f"1/2^- via Dim IV (LHCb 2-peak max |dN/dsqrt(s)| = {dN_lhcb:.2f} GeV^-1, min purity = {pur_lhcb:.4f}; "
-                f"OBE 2-pole max |dN/dsqrt(s)| = {dN_obe:.2f} GeV^-1, min purity = {pur_obe:.4f}) and Xi_b^- alignment, AND "
-                f"coupled-channel OBE H_A1 P_cs(4472) cleanly separates from H_A2/H_A3 via Dim IIIa strong phase "
-                f"(DeltaPhi = +153.0 deg / -122.2 deg, combined N_eff^{{3sigma}} = {n_4472_pt}-{n_4472_p0} events)."
+                "(2) At P_cs(4338)^0, the sampled H_A1 x range overlaps both recoil bands. "
+                "(3) H_A4 slopes and minima are model diagnostics, not model-independent observables "
+                f"(pure S max |dN/dsqrt(s)| = {dN_lhcb:.2f} GeV^-1, min purity = {pur_lhcb:.4f}; "
+                f"broadened OBE max = {dN_obe:.2f} GeV^-1, min purity = {pur_obe:.4f}). "
+                "All 23 moments are blind to unpolarized pure-S mixing. Retaining theta_X allows a separate alignment test. "
+                "(4) P_cs(4472) OBE benchmark phase sines differ from near-real alternatives; "
+                f"+4D local combined 3-sigma scales: {n_4472_pt} at PT=0.5, {n_4472_p0} at P=0. No reach claim."
             ),
         },
         "compact_9j_and_recoil": compact_res,
@@ -1287,7 +1392,8 @@ def main():
 
     out_path = THIS_DIR / "results_A.json"
     with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(results, f, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+        json.dump(results, f, indent=2, allow_nan=False, default=lambda o: o.item())
+        f.write("\n")
 
     dt = time.time() - t0
     print("\n" + "=" * 72)
@@ -1300,18 +1406,27 @@ def main():
     print(f"  P_cs(4338) H_A2 compact band:   x in {np.round(overlap_res['Pcs4338']['bands']['H_A2_compact_CMI']['x'], 4)}")
     print(f"  P_cs(4338) H_A3 hadro band:     x in {np.round(overlap_res['Pcs4338']['bands']['H_A3_hadro_charmonium']['x'], 4)}")
     print(f"  P_cs(4338) Overlaps: H_A1 vs H_A2 (x)={overlap_res['Pcs4338']['overlap_HA1_vs_HA2_in_x']}, "
-          f"(dPhi)={overlap_res['Pcs4338']['overlap_HA1_vs_HA2_in_dPhi']}; H_A2 vs H_A3=True")
-    print(f"  P_cs(4459) H_A4 LHCb 2-peak: max |dN/dsqrt(s)| = {ha4_res['LHCb_2peak_Swave']['max_abs_dN_dsqrts_GeVinv']:.2f} GeV^-1, "
-          f"min Tr(rho^2) = {ha4_res['LHCb_2peak_Swave']['min_purity']:.4f}")
+          f"(dPhi)={overlap_res['Pcs4338']['overlap_HA1_vs_HA2_in_dPhi']}; "
+          f"H_A2 vs H_A3 (x)={overlap_res['Pcs4338']['overlap_HA2_vs_HA3_in_x']}")
+    check = ha4_res["LHCb_2peak_Swave"]["analyzer_23"]
+    print(f"  H_A4 pure S model: max |dN/dsqrt(s)| = {dN_lhcb:.2f} GeV^-1, min Tr(rho^2) = {pur_lhcb:.4f}")
+    print(f"    23 moments vs unpolarized 1/2: max difference 3/2={check['max_abs_diff_3half_vs_1half']:.2e}, "
+          f"mixtures={check['max_abs_diff_mix_vs_1half']:.2e}; no spin test from these moments alone.")
+    print("    Separate theta_X alignment model: constant N for pure 4S, varying N for OBE.")
     print(f"  P_cs(4472) OBE 2504.07693 (+4D): x={obe_4472_p_val(ha1_res):.4f}, dPhi={ha1_res['obe_2504_07693_Table_III']['Pcs4472_1half_plus_4D']['dPhi_deg']:+.2f} deg")
-    print("  Fisher & MC Verification:")
-    mc = fisher_res["monte_carlo_verification"]
+    print("  Local Fisher scales, x=1/3 and dPhi=0:")
     fb0 = fisher_res["fisher_bounds"]["Swave_P0"]
     fbT = fisher_res["fisher_bounds"]["Swave_PT05"]
-    print(f"    sigma_x * sqrt(N) [Fisher P=0]:   {fb0['sigma_x_sqrtN_margP']:.4f} | MC(N=5000): {mc['x_mc_std']*np.sqrt(mc['N_eff']):.4f}")
-    print(f"    sigma_sin(dPhi)*sqrt(N) [P=0]:    {fb0['sigma_dPhi_rad_sqrtN_margP']:.4f} | MC(joint):  {mc['sin_dPhi_joint_mc_std']*np.sqrt(mc['N_eff']):.4f}")
-    print(f"    sigma_sin(dPhi)*sqrt(N) [PT=0.5]: {fbT['sigma_dPhi_rad_sqrtN_margP']:.4f} | MC(single): {mc['sin_dPhi_single_mc_std']*np.sqrt(mc['N_eff']):.4f}")
-    print("  N_eff^{3sigma} estimates:")
+    print(f"    sigma_x * sqrt(N) [P=0]: {fb0['sigma_x_sqrtN_margP']:.4f}")
+    print(f"    sigma_sin(dPhi)*sqrt(N): P=0 {fb0['sigma_sin_dPhi_sqrtN_margP']:.4f}, "
+          f"PT=0.5 {fbT['sigma_sin_dPhi_sqrtN_margP']:.4f}")
+    mc = fisher_res["monte_carlo_verification"]
+    print(f"  Separate moment toys: x={mc['x_true']:.4f}, dPhi={mc['dPhi_true_rad']} rad, "
+          f"Px={mc['Px_true']}, {mc['n_toys']} toys of N={mc['N_eff']}")
+    print(f"    SD * sqrt(N): x {mc['x_mc_std']*np.sqrt(mc['N_eff']):.4f}, "
+          f"sine joint {mc['sin_dPhi_joint_mc_std']*np.sqrt(mc['N_eff']):.4f}, "
+          f"sine single (known Px) {mc['sin_dPhi_single_mc_std']*np.sqrt(mc['N_eff']):.4f}")
+    print("  Ideal local N_eff^{3sigma} estimates (not reach forecasts):")
     for k, v in fisher_res["Neff_3sigma_estimates"].items():
         print(f"    {k:55s}: {v}")
 
