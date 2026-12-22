@@ -1,23 +1,20 @@
 # Channel A Final Verdict & Gap-A Audit Report: $P_{cs}(4338)^0 / P_{cs}(4459)^0 \to J/\psi\,\Lambda$ ($3 \otimes 2$ Mixed State)
 
 **CHANNEL STATUS**: `STATUS: BLOCKED_BY_INPUT_GAP`  
-**DATA PROVENANCE**: All experimental parameters, coupling constants, and partial-wave poles are loaded verbatim from [`literature/data_A.json`](../literature/data_A.json). All QI observables are computed via [`common/qi_observables.py`](../common/qi_observables.py) and reproduced by [`run_channel_a.py`](run_channel_a.py) $\to$ [`results_A.json`](results_A.json) (zero warnings, Cutkosky checks $<1.7\times 10^{-9}$, unbinned MC checks within $1.3\%$).
+**DATA PROVENANCE**: [`run_channel_a.py`](run_channel_a.py) uses [`literature/data_A.json`](../literature/data_A.json), explicit model assumptions, analytic formulas and [`common/qi_observables.py`](../common/qi_observables.py) to produce [`results_A.json`](results_A.json). The scalar $\operatorname{Im}C_0$ Cutkosky checks at one charged-channel benchmark have relative errors below $1.7\times10^{-9}$; they do not validate the full spin amplitudes. The Monte Carlo is a single-point study of moment estimators (Part 3).
 
 ---
 
 ## Executive Summary
 
-Applying the strict PHYS-2026-001 Resolution Criterion separates Channel A into two distinct layers:
+**Experimental test: blocked.** The two discovery analyses (`2210.10346`, `2012.10380`) do not supply the fitted complex helicity ratio, production polarization and joint moments needed here. Fixing the lowest partial wave is a model restriction, not a measurement of $x$. The spin of the $4459$ structure remains unresolved in these inputs.
 
-1. **Experimental Testing Layer — `BLOCKED_BY_INPUT_GAP` (Gap-A1)**: Neither LHCb discovery paper (`2210.10346` for $P_{cs}(4338)^0$, `2012.10380` for $P_{cs}(4459)^0$) publishes the complex helicity ratio $H_{0,+1/2}/H_{+1,+1/2}$, the $D$-wave/$S$-wave amplitude ratio $a_{{}^4D}/a_{{}^2S}$, the weak-production polarization vector $\vec{P}$, or the 4-body joint angular moments of $W(\Omega_\psi, \Omega_\Lambda)$. Both nominal LHCb amplitude fits fix the decay to the lowest allowed $L$-wave ($L=0$, which forces $x = 1/3$ by Clebsch–Gordan fiat). Consequently, direct experimental confrontation in Channel A is strictly blocked.
-2. **Pure Theoretical Prediction Layer — Mixed / Partial Structural Discriminability (Gap-A2 + Structural Degeneracy)**:
-   - **Strict Negative / Degenerate Pairs (even in pure theory)**:
-     - **$H_{A2}$ (Compact CMI pentaquark, `1904.09891`) vs $H_{A3}$ (Hadro-charmonium)**: **Completely degenerate** across all 4 QI dimensions in $J^P = 1/2^-$ ($J/\psi\,\Lambda$ final state). Both project onto the identical leading-order $L=0, S=1/2$ state ($x=1/3, \Delta\Phi=0, \mathcal{N}(P=0)=1/3$) because the CMI color-singlet overlap $c_{\Lambda J/\psi}$ cancels out identically in helicity ratios; their relativistic recoil bands overlap 100% ($x_{A2} \in [0.312, 0.389]$ vs $x_{A3} \in [0.333, 0.364]$ at $P_{cs}(4338)$).
-     - **$P_{cs}(4338)^0$ ($1/2^-$) Full Band Audit ($H_{A1}$ vs $H_{A2}/H_{A3}$)**: Across the full ghost-free covariant cutoff scan $\Lambda = m_D + \Lambda_0$ ($\Lambda_0 \in [0.18, 1.50]\text{ GeV}$, monopole & dipole), $H_{A1}$ ($\Xi_c\bar{D}$ triangle loop) spans $x \in [0.3159, 0.6169]$, $\mathcal{N}(P=0) \in [0.2673, 0.3333]$, $\Delta\Phi \in [0.00^\circ, +4.74^\circ]$, **overlapping $H_{A2}$ and $H_{A3}$ in ALL 4 QI dimensions** once $\Lambda_0 \ge 0.50\text{ GeV}$ (including `2504.07693`'s $\Lambda_0 = 0.6\text{--}0.7\text{ GeV}$, which gives $x = 0.342, \mathcal{N} = 0.3333, \Delta\Phi = +0.44^\circ$). Moreover, because $\mathcal{N}(x)$ has a **flat quadratic maximum** at $x=1/3$ ($\mathcal{N}'(1/3)=0$, $\mathcal{N}''(1/3)=-2$), Dim I is quadratically blind to small $D$-wave shifts (while $x$ and Dim IIIb Magic $M_2'(1/3) = 6/13 \approx +0.4615$ remain linearly sensitive!). Only in the soft-dipole window of `2402.14467` ($\Lambda_0 \in [0.18, 0.26]\text{ GeV}$) does $H_{A1}$ shift cleanly away ($x \in [0.483, 0.617]$, $N_{\text{eff}}^{3\sigma} = 471$ events via $x$).
-   - **Cleanly Separable Structural Pairs at $P_{cs}(4459)^0 / P_{cs}(4472)^0$ (Feasible in LHCb Run 3 / Upgrade II)**:
-     - **$H_{A4}$ (Two-pole $3/2^- + 1/2^-$ overlap) vs any isolated $1/2^-$ resonance**: Unpolarized $3/2^-$ is **PPT-separable ($\mathcal{N}=0$)** whenever $|H_{+1,-1/2}| \ge |H_{+1,+1/2}|$ (Theorem 5), so scanning $\sqrt{s}$ across $4450\text{--}4475\text{ MeV}$ drives an across-peak entanglement jump ($\mathcal{N} \in [0, 0.2981]$ with $|d\mathcal{N}/d\sqrt{s}|_{\max} = 103.95\text{ GeV}^{-1}$ for LHCb 2-peak, and $\mathcal{N} \in [0, 0.0624]$ with $|d\mathcal{N}/d\sqrt{s}|_{\max} = 12.38\text{ GeV}^{-1}$ for OBE 2-pole) and a global purity dip ($\mathrm{Tr}\rho^2_{\min} = 0.1669\text{--}0.2481$ vs $0.5000$ for isolated $1/2^-$).
-     - **$H_{A1}$ Coupled-Channel OBE $P_{cs}(4472)$ ($1/2^-$, `2504.07693` Table III) vs $H_{A2}/H_{A3}$**: Large coupled-channel ${}^4D_{1/2}$ tensor mixing generates $\Delta\Phi = +153.0^\circ$ ($+{}^4D$: $x=0.2281$) or $-122.2^\circ$ ($-{}^4D$: $x=0.9465$), cleanly separated from tree-level $\Delta\Phi \in \{0, \pi\}$ in Dim IIIa (joint 4-body $\langle P_{21c} n_y\rangle = \mp 0.0134$ even at $P=0$; single-$J/\psi$ $\langle P_{21s}\rangle = \pm 0.0269$ at $P_T=0.5$) with combined $N_{\text{eff}}^{3\sigma} = 628$ at $P_T=0.5$ (reachable in LHCb Run 3's $500\text{--}800$ projected events) and $891$ at $P=0$ (exceeding Run 3 yield; decisive in Upgrade II)!
-     - **$\Xi_b^- \to P_{cs}(3/2^-) K^-$ $\theta_X$-Alignment Diagnostic**: Angular momentum conservation ($\lambda_{P_{cs}} = \pm 1/2$ only) separates $1/2^-$ ($\mathcal{N}(\theta_X) = 1/3$ flat), $3/2^-$ compact/hadro-charmonium pure ${}^4S$ ($\mathcal{N}(\theta_X) = 0.2440$ flat), and $3/2^-$ OBE molecule `2504.07693` ($\mathcal{N}(\theta_X)$ plunging from $0.3221$ at $\theta_X = 0^\circ$ to $0.0329$ at $\theta_X = 30^\circ$)!
+**What the angular analyzers can distinguish:**
+
+- For an isolated $1/2^-$ state with $0<x<1$, the joint moments determine $\sin\Delta\Phi$ even at $P=0$. The cosine requires polarization; its inversion weight is $P_x^2+P_y^2+2P_z^2$. At $x=0,1$ the relative phase is undefined. A generic $6\times6$ state cannot be reconstructed from these moments.
+- For the **unpolarized pure-$S$ two-peak model**, both spins and every incoherent mixture give the same 23 normalized moments. The changing negativity and purity are hidden model quantities, not spin measurements. Keeping the production angle allows a separate test of alignment, described in Part 2.
+- At $4338$, $H_{A2}$ and $H_{A3}$ share a leading $S$ wave. The sampled $H_{A1}$ helicity range overlaps their assumed recoil envelopes, though the soft-dipole benchmarks lie outside. Near $x=1/3$, $\mathcal N'(1/3)=0$ but $M_2'(1/3)=6/13$ at $P=0$.
+- At $4472$, transforming the OBE residue (`2504.07693`, Table III) and its sign-flipped $D$-wave variant predicts $\langle P_{21c}n_y\rangle=\mp0.0134$ even at $P=0$, and $\langle P_{21s}\rangle=\pm0.0269$ at $P_x=0.5$. These are benchmark contrasts against near-real amplitudes, not experimental reach estimates.
 
 ---
 
@@ -27,17 +24,19 @@ Applying the strict PHYS-2026-001 Resolution Criterion separates Channel A into 
 
 | Gap ID | Category | Missing Quantity | Exact Provenance in `literature/data_A.json` | Impact on Verdict |
 | :--- | :--- | :--- | :--- | :--- |
-| **Gap-A1a** | Experimental | Measured $J/\psi\,\Lambda$ helicity ratio $x$ / $D$-wave fraction $a_{{}^4D}/a_{{}^2S}$ for $P_{cs}(4338)^0$ | `2210.10346` (`body.tex`, `appendix.tex` Table S1): Nominal fit fixes ONLY $L=0, S=1/2$ (forcing $x=1/3$); $L=2, S=3/2$ varied only internally for systematics and never published (`GENUINELY_UNPUBLISHED_GAP`). | Blocks direct experimental test of $H_{A1}$ (soft cutoff) vs $H_{A2}/H_{A3}$. |
-| **Gap-A1b** | Experimental | Measured 4-body angular moments, $\rho_{AB}$, $J^P$, and $1/2^-$ vs $3/2^-$ resolution for $P_{cs}(4459)^0$ | `2012.10380` (`main.tex`): Default fit treats $\Lambda$ as stable ($\Lambda\to p\pi^-$ angles used only as systematic check), fixes lowest $L$, $J^P$ undetermined ($\sim 47$ effective signal events in Run 1+2; `GENUINELY_UNPUBLISHED_GAP`). | Blocks direct test of $H_{A4}$ two-pole jump, $3/2^-$ alignment, and `2504.07693` $P_{cs}(4472)$ strong phase. |
-| **Gap-A1c** | Experimental | Weak-production parent polarization $\vec{P} = (P_x, P_y, P_z)$ of $P_{cs}$ in $B^- \to P_{cs}\bar{p}$ and $\Xi_b^- \to P_{cs} K^-$ | Neither `2210.10346` nor `2012.10380` publishes $\vec{P}$. | Unknown $\lvert\vec{P}\rvert$ shifts $\mathcal{N}, B_{\max}^{\text{sub}}, M_2, \mathrm{Tr}\rho^2$ (must be simultaneously extracted via the 19-moment tomographic inversion map in `derivation_A.md` §4.3!). |
+| **Gap-A1a** | Experimental | Measured $J/\psi\,\Lambda$ helicity ratio $x$ / $D$-wave fraction $a_{{}^4D}/a_{{}^2S}$ for $P_{cs}(4338)^0$ | `2210.10346` (`body.tex`, `appendix.tex` Table S1): Nominal fit fixes ONLY $L=0, S=1/2$ (forcing $x=1/3$); $L=2, S=3/2$ varied only internally for systematics and not reported there (`NOT_IN_CITED_ANALYSES`). | Blocks direct experimental test of $H_{A1}$ (soft cutoff) vs $H_{A2}/H_{A3}$. |
+| **Gap-A1b** | Experimental | Measured 4-body angular moments, $\rho_{AB}$, $J^P$, and $1/2^-$ vs $3/2^-$ resolution for $P_{cs}(4459)^0$ | `2012.10380` (`main.tex`): Default fit treats $\Lambda$ as stable ($\Lambda\to p\pi^-$ angles used only as systematic check), fixes lowest $L$, $J^P$ undetermined ($\sim47$ from sample size times fit fraction, not $N_{\rm eff}$; `NOT_IN_CITED_ANALYSES`). | Blocks conditional alignment and phase tests. Mass binning alone cannot remove the pure-$S$ analyzer blind spot. |
+| **Gap-A1c** | Experimental | Weak-production parent polarization $\vec{P} = (P_x, P_y, P_z)$ of $P_{cs}$ in $B^- \to P_{cs}\bar{p}$ and $\Xi_b^- \to P_{cs} K^-$ | Neither `2210.10346` nor `2012.10380` publishes $\vec{P}$. | Unknown $\lvert\vec{P}\rvert$ shifts $\mathcal{N}, B_{\max}^{\text{sub}}, M_2, \mathrm{Tr}\rho^2$ (can be jointly constrained in the single-state model of `derivation_A.md` §4.3). |
 | **Gap-A2a** | Theoretical | First-principles hadronic form-factor cutoff $\Lambda_0$ & $D/D^*$ coupling ratios for $H_{A1}$ | `2101.10614` and `2402.14467` publish only spin-averaged widths / production BRs; `2402.14467` uses $\Lambda_0 \in [0.18, 0.26]\text{ GeV}$ while `2504.07693` uses $\Lambda_0 = 0.60\text{--}0.70\text{ GeV}$. | Causes $H_{A1}$ at $P_{cs}(4338)$ to sweep from $x = 0.617$ ($\Lambda_0=0.18$) down to $x = 0.320$ ($\Lambda_0=1.50$), overlapping $H_{A2}/H_{A3}$. |
-| **Gap-A2b** | Theoretical | First-principles relativistic $D$-wave / OGE tensor mixing for compact pentaquark $H_{A2}$ vs hadro-charmonium $H_{A3}$ | `1904.09891` computes nonrelativistic $S$-wave CMI color-spin overlaps only; no covariant quark-level $F_2/F_1$ prediction exists. | Leaves $H_{A2}$ and $H_{A3}$ structurally indistinguishable in $1/2^- \to J/\psi\,\Lambda$ spin observables alone. |
+| **Gap-A2b** | Theoretical | First-principles relativistic $D$-wave / OGE tensor mixing for compact pentaquark $H_{A2}$ vs hadro-charmonium $H_{A3}$ | `1904.09891` computes nonrelativistic $S$-wave CMI color-spin overlaps only; it does not supply a covariant quark-level $F_2/F_1$ prediction. | Leaves $H_{A2}$ and $H_{A3}$ structurally indistinguishable in $1/2^- \to J/\psi\,\Lambda$ spin observables alone. |
 
 ---
 
-### Part 2: Pure Theoretical Prediction Layer — Complete 4D QI Comparison & Band-Overlap Audit
+### Part 2: Model benchmarks and overlap of sampled ranges
 
-#### 2.1 Controlled Polarization Scan Across All 4 Orthogonal QI Dimensions (`results_A.json`)
+#### 2.1 Controlled polarization scan (`results_A.json`)
+
+Here $P_T=0.5$ means $P_x=0.5$ with $P_y=P_z=0$; $P_L=0.5$ means $P_z=0.5$ alone. The columns are related model diagnostics, not independent measurements. $B_{\max}^{\rm sub}$ is conditional on a populated qutrit projection. The polarized optimizations are numerical lower bounds. For $P=0$ and $x<1$ the value is 2, including the separable $x=0$ endpoint. At $x=1$ the state is a product and $B=2|\vec P|$. There is no universal violation for nonzero polarization (see [`derivation_A.md`](derivation_A.md) §3).
 
 | Hypothesis Benchmark ($J^P = 1/2^-$) | $(x,\ \Delta\Phi)$ | Pol. | Dim I: $\mathcal{N}$ | Dim II: $B_{\max}^{\text{sub}}$ ($B_{\text{pair}}$) | Dim IIIa: $\langle P_{21s}\rangle$ / $\langle P_{21c} n_y\rangle$ | Dim IIIb: $M_2$ | Dim IV: $\mathrm{Tr}\rho^2$ |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -63,48 +62,47 @@ Applying the strict PHYS-2026-001 Resolution Criterion separates Channel A into 
 | | | $P_T=0.5$ | $0.2704$ | $2.3895$ ($2.2361$) | $0.0000$ / $0.0000$ | $0.9377$ | $0.6250$ |
 | | | $P_L=0.5$ | $0.3063$ | $2.3760$ ($2.1818$) | $0.0000$ / $0.0000$ | $0.8818$ | $0.6250$ |
 
-#### 2.2 Pairwise Full-Band Overlap Matrix (Strict Non-Cherry-Picking Audit)
+#### 2.2 Marginal envelopes and model-dependent contrasts
 
 - **$P_{cs}(4338)^0$ ($1/2^-$)**:
-  - $H_{A1}$ full $\Lambda_0 \in [0.18, 1.50]\text{ GeV}$ band (monopole + dipole; calibrated $g_{\text{mol}} \in [0.16, 2.11]$ monopole, $[0.40, 26.1]$ dipole): $x \in [0.3159, 0.6169]$, $\mathcal{N}(P=0) \in [0.2673, 0.3333]$, $M_2(P=0) \in [0.7226, 0.8052]$, $\Delta\Phi \in [0.00^\circ, +4.74^\circ]$; threshold cusp $|d\mathcal{N}/d\sqrt{s}|_{\max} = 2.39\text{ GeV}^{-1}$ ($\Lambda_0=0.26$) / $0.035\text{ GeV}^{-1}$ ($\Lambda_0=0.65$). Coupling sensitivity ($\kappa_V \in [1.0, 2.5]$, $g_{\psi D^*D} \pm 30\%$) widens $x$ by $\pm 0.05$ without changing the overlap verdict.
+  - $H_{A1}$ sampled covariant cutoffs $\Lambda_0\in[0.18,1.50]\text{ GeV}$ (monopole + dipole; calibrated $g_{\rm mol}\in[0.16,2.11]$ monopole, $[0.40,26.1]$ dipole): $x\in[0.3159,0.6169]$, $\mathcal N(P=0)\in[0.2673,0.3333]$, $M_2(P=0)\in[0.7226,0.8052]$, $\Delta\Phi\in[-0.003^\circ,+4.743^\circ]$. The $0.5\text{ MeV}$ threshold grid gives maximum absolute slopes of $2.39$ and $0.035\text{ GeV}^{-1}$ at $\Lambda_0=0.26$ and $0.65\text{ GeV}$. Separately, varying $\kappa_V$ and $g_{\psi D^*D}$ on the coupling grid gives $x\in[0.4902,0.5952]$ at $0.22\text{ GeV}$ and $[0.3030,0.4148]$ at $0.70\text{ GeV}$.
   - $H_{A2}$ compact CMI band: $x \in [0.3118, 0.3893]$, $\mathcal{N}(P=0) \in [0.3304, 0.3333]$, $|\Delta\Phi| \le 3^\circ$.
   - $H_{A3}$ hadro-charmonium band: $x \in [0.3333, 0.3641]$, $\mathcal{N}(P=0) \in [0.3324, 0.3333]$, $|\Delta\Phi| \le 2^\circ$.
-  - **Overlap Verdict for $P_{cs}(4338)^0$**: **`OVERLAPPING` across all 3 hypotheses** ($H_{A1} \cap H_{A2} \neq \emptyset$, $H_{A1} \cap H_{A3} \neq \emptyset$, $H_{A2} \cap H_{A3} \neq \emptyset$ in all 4 QI dimensions).
+  - **Overlap**: the three $x$ envelopes intersect; e.g. the nominal $0.70\text{ GeV}$ dipole point has $x=0.3421$, $\Delta\Phi=0.44^\circ$. The $H_{A2},H_{A3}$ phase allowances are assumptions. Marginal intervals are not a joint uncertainty analysis.
 - **$P_{cs}(4459)^0 / P_{cs}(4472)^0$**:
-  - $H_{A4}$ (Two-pole $3/2^- + 1/2^-$ overlap) vs any isolated $1/2^-$ pole: **`CLEANLY SEPARATED`** in Dim IV ($\mathcal{N} \in [0, 0.2981]$ with $|d\mathcal{N}/d\sqrt{s}|_{\max} = 103.95\text{ GeV}^{-1}$ for LHCb 2-peak; $\mathcal{N} \in [0, 0.0624]$ with $|d\mathcal{N}/d\sqrt{s}|_{\max} = 12.38\text{ GeV}^{-1}$ for OBE 2-pole, vs $0$ for isolated Breit–Wigner; $\mathrm{Tr}\rho^2_{\min} = 0.1669\text{--}0.2481$ vs $0.5000$!) and Dim I ($\mathcal{N}(3/2^-, \text{unpol}) = 0$ vs $0.24\text{--}0.33$).
-  - $H_{A1}$ coupled-channel OBE $P_{cs}(4472)$ (`2504.07693`) vs $H_{A2}/H_{A3}$: **`CLEANLY SEPARATED`** in Dim IIIa strong phase ($\Delta\Phi = +153.0^\circ$ / $-122.2^\circ$, $|\sin\Delta\Phi| \in [0.454, 0.846]$ vs $|\sin\Delta\Phi| \le 0.052$ for $H_{A2}/H_{A3}$) AND robust against unknown polarization $\vec{P}$ because $\vec{P}$ is simultaneously measured from the 19 angular moments!
-  - Single-channel $\Xi_c\bar{D}^*$ ($1/2^-$ below threshold) vs $H_{A2}/H_{A3}$: **`OVERLAPPING`** ($x \in [0.3325, 0.3601]$, $\Delta\Phi = 0^\circ$ by Watson's theorem; opening the coupled $\Xi_c\bar{D}$ cut lifts $\Delta\Phi$ to $+0.7^\circ\text{--}+6.9^\circ$).
-  - $\Xi_b^- \to P_{cs}(3/2^-) K^-$ aligned profile: **`CLEANLY SEPARATES`** $1/2^-$ ($\mathcal{N}=0.3333$ flat), $3/2^-$ pure ${}^4S$ ($\mathcal{N}=0.2440$ flat), and $3/2^-$ OBE `2504.07693` ($\mathcal{N}: 0.3221 \to 0.0329$ across $\theta_X \in [0^\circ, 30^\circ]$).
+  - **Unpolarized $H_{A4}$**: for pure $S$ and $1/2^-$ weight $w$, $\mathcal N=\max(0,w-2/3)$ and purity $=w^2/2+(1-w)^2/4$. Yet $W=1/(16\pi^2)$ for both spins and every mixture. `analyzer_23` compares the two component states and all 81 mixtures against the unpolarized $1/2^-$ reference: the maximum absolute differences are $1.39\times10^{-17}$ and $2.78\times10^{-17}$, respectively (numerical roundoff). In mass bins the 23 normalized moments still vanish. See [`derivation_A.md`](derivation_A.md) §5.4.
+  - The internal pure-$S$ scan using LHCb two-peak masses and widths has $\mathcal N\in[0,0.2981]$, maximum absolute grid slope $103.95\text{ GeV}^{-1}$ and minimum purity $0.1669$. For the OBE mixture (first width broadened from $2.0$ to $7.5\text{ MeV}$), these are $[0,0.0624]$, $12.38\text{ GeV}^{-1}$ and $0.2481$. In contrast, the maximum absolute component-moment difference in the OBE example is $0.06588$. A nonzero contrast between fixed inputs does not make the model slopes direct analyzer observables.
+  - OBE $4472$ and its sign variant give $\Delta\Phi=+153.0^\circ,-122.2^\circ$ and sines $+0.454,-0.846$, contrasting with $|\sin\Delta\Phi|\lesssim0.052$ for the assumed near-real alternatives. At $P=0$ the sine does not identify the phase branch.
+  - The single-channel $\Xi_c\bar D^*$ model below threshold gives $x\in[0.3323,0.3604]$ and a nearly real ratio. The illustrative open-channel admixture gives $\Delta\Phi\simeq+0.7^\circ$ to $+6.9^\circ$.
+  - **Retaining $\theta_X$**: for equal production weights at helicities $\pm1/2$, aligned $3/2^-$ pure ${}^4S$ gives $\mathcal N=0.2440$ independent of angle, but $\langle P_{20}\rangle$ changes from $-0.10$ to $+0.05$ between $0^\circ$ and $90^\circ$. For $1/2^-$ pure ${}^2S$ the moment is zero. The aligned OBE model has $\mathcal N=0.3221,0.0329,0.0520$ at $0^\circ,30^\circ,90^\circ$. These are conditional predictions, not universal spin tags.
 
 ---
 
-### Part 3: Quantified Statistical Precision & Minimum Effective Yield $N_{\text{eff}}^{3\sigma}$ (4D Fisher + Unbinned MC)
+### Part 3: Local Fisher scales and a separate toy study
 
-Using $\alpha_\Lambda = 0.748 \pm 0.008$ (PDG 2025/2026), exact 4D Gauss–Legendre Fisher information (validated by 300 unbinned 4-body rejection-sampled Monte Carlo toys at $N_{\text{eff}} = 5000$):
-- **$\sigma_x \sqrt{N_{\text{eff}}}$** (marginalized over $\vec{P}$ at $P=0$): **$1.4907$** (exact 1D analytic $1/\sqrt{0.45} = 1.4907$; MC: $1.5113$).
-- **$\sigma_{\sin\Delta\Phi}\sqrt{N_{\text{eff}}}$** at $P = 0$ (via joint 4-body $T_N$-odd correlation $\langle P_{21c} n_y + P_{21s} n_x\rangle$): **$6.3415$** (MC: $6.3439$ — $0.04\%$ match!).
-- **$\sigma_{\sin\Delta\Phi}\sqrt{N_{\text{eff}}}$** at $P_T = 0.5$ (combining single-$J/\psi$ $\langle P_{21s}\rangle$ + 4-body joint moment): **$4.8881$** (reducing required $N_{\text{eff}}$ for phase measurements by **$1.68\times$**!).
+The four-angle numerical Fisher calculation fixes $\alpha_\Lambda=0.748$. At $x=1/3,\Delta\Phi=0$ with polarization marginalized, the $\sigma\sqrt N$ bounds are $1.4907$ for $x$ and $6.3415$ for $\sin\Delta\Phi$ at $P=0$, and $1.3907$ and $4.8881$ respectively at $P_x=0.5$. The $P=0$ value for $x$ matches the analytic polar-only result $1/\sqrt{0.45}$.
 
-| Discrimination Target | Primary Discriminating Dim | $N_{\text{eff}}^{3\sigma}$ ($P=0$) | $N_{\text{eff}}^{3\sigma}$ ($P_T=0.5$) | LHCb Feasibility (Run 1+2 / Run 3 / Upg. II) |
-| :--- | :--- | :---: | :---: | :--- |
-| **$P_{cs}(4472)$ OBE ($-{}^4D$) vs $H_{A3}$** | Dim I ($x, \mathcal{N}$) + Dim IIIa | **54** | **54** | Already testable in Run 1+2 if $J/\psi\Lambda$ angles published; easy in Run 3 (~500–800 evts) |
-| **$P_{cs}(4338)$ Soft Dipole ($\Lambda_0=0.22$) vs $H_{A3}$** | $x$ ($\langle P_{20}\rangle$) / Magic $M_2$ | **471** | **471** | Borderline Run 1+2 (~550 evts); **decisive ($>10\sigma$) in Run 3 (~6,000 evts)** |
-| **$P_{cs}(4472)$ OBE ($+{}^4D$) vs $H_{A3}$** | Combined $x$ + Dim IIIa ($\sin\Delta\Phi$) | **891** | **628** | **Run 3 (~500–800 evts) reachable only at $P_T=0.5$ ($P=0$ exceeds Run 3); decisive in Upgrade II (~4,000 evts)** |
-| **$P_{cs}(4459)$ $H_{A4}$ 2-pole vs 1-pole** | Dim IV ($d\mathcal{N}/d\sqrt{s}, \mathrm{Tr}\rho^2$) + $\theta_X$ | **800** (2-bin est.) | **800** (2-bin est.) | **Borderline in LHCb Run 3 (~500–800 evts); decisive in Upgrade II** |
-| **$P_{cs}(4338)$ Soft Dipole ($\Lambda_0=0.22$) vs $H_{A3}$** | Dim IIIa strong phase $\sin\Delta\Phi$ alone | 95,914 | 56,988 | Beyond Run 3; Upgrade II borderline (phase too small, $+3.5^\circ$) |
-| **$P_{cs}(4338)$ Hard Dipole ($\Lambda_0=0.70$) vs $H_{A3}$** | $x$ ($\Delta x = 0.0088$) | 260,237 | 260,237 | **Unresolvable** (inside $H_{A2}/H_{A3}$ theoretical recoil band!) |
+These ideal $N_{\rm eff}^{3\sigma}$ scales extrapolate that local covariance to the indicated contrast against pure $H_{A3}$, not its full recoil band. They are not power or discovery forecasts. A dash means that no separate estimate is reported. The unpolarized pure-$S$ two-pole contrast is zero in the 23 normalized moments, so no finite event threshold follows from them.
 
-*(Current LHCb Run 1+2 effective signal yields from `literature/data_A.json`: $P_{cs}(4338)^0 \approx 4400 \times 0.125 \approx 550$ events; $P_{cs}(4459)^0 \approx 1750 \times 0.027 \approx 47$ events. LHCb Run 3 ($23\text{ fb}^{-1}$ with full software trigger) projects $\sim 5{,}000\text{--}8{,}000$ $P_{cs}(4338)$ and $\sim 500\text{--}800$ $P_{cs}(4459)$ events; Upgrade II ($300\text{ fb}^{-1}$) projects $\sim 30{,}000\text{--}50{,}000$ and $\sim 3{,}000\text{--}5{,}000$ events respectively.)*
+| Benchmark | Contrast | $P=0$ | $P_x=0.5$ |
+| :--- | :--- | ---: | ---: |
+| $4472$ OBE $-{}^4D$ variant | $x$ only | 54 | — |
+| $4338$ dipole $\Lambda_0=0.22\text{ GeV}$ | $x$ only | 471 | — |
+| $4472$ OBE $+{}^4D$ | $x$ and $\sin\Delta\Phi$ | 891 | 628 |
+| $4338$ dipole $\Lambda_0=0.22\text{ GeV}$ | $\sin\Delta\Phi$ only | 95,914 | 56,988 |
+| $4338$ dipole $\Lambda_0=0.70\text{ GeV}$ | $x$ only | 260,237 | — |
+
+**Separate MC injection:** $x=1/3,\Delta\Phi=0.25\text{ rad},\vec P=(0.5,0,0)$; 300 toys of 5,000 events, seed 2026. The empirical standard deviations times $\sqrt N$ are $1.5113$ for $x$, $6.3439$ for the joint sine estimator and $7.8205$ for the single-$J/\psi$ sine estimator using the injected $P_x$. These are moment-estimator spreads at one point, **not** validations of the Fisher bounds above.
+
+The Run 1+2 products $4400\times0.125\simeq550$ and $1750\times0.027\simeq47$ are sample-size times fit-fraction proxies, not effective angular yields. No acceptance, background, resolution or experimental reach analysis is included.
 
 ---
 
 ### Part 4: Concrete Unblocking Roadmap (Minimal Required Experimental & Theoretical Deliverables)
 
-To lift Channel A out of `BLOCKED_BY_INPUT_GAP` into a decisive test:
-
-1. **Minimal Experimental Deliverables (LHCb Run 3 / Belle II)**:
-   - **For $P_{cs}(4338)^0$ in $B^- \to J/\psi(\to\mu^+\mu^-)\,\Lambda(\to p\pi^-)\,\bar{p}$**: Release the $L=2, S=3/2$ partial-wave amplitude (complex ratio $a_{{}^4D}/a_{{}^2S}$) OR directly publish the 19 non-zero even-rank angular moments $\langle f_\psi(\Omega_\psi) f_\Lambda(\Omega_\Lambda)\rangle$ (especially $\langle P_{20}\rangle$, $\langle P_{21c} n_y + P_{21s} n_x\rangle$, $\langle P_{21s}\rangle$, and $\langle P_{20} n_z\rangle$) along with their covariance matrix. With Run 3 statistics ($\sim 6{,}000$ events, $\sigma_x \approx 0.019$), LHCb will immediately test the soft-cutoff molecular window ($\Lambda_0 \le 0.30\text{ GeV}$) at $>10\sigma$!
-   - **For $P_{cs}(4459)^0 / P_{cs}(4472)^0$ in $\Xi_b^- \to J/\psi\,\Lambda\,K^-$**: Include full $\Lambda \to p\pi^-$ decay angles in the nominal amplitude fit, publish $\theta_X$-binned $\Lambda$ spin observables (testing the $3/2^-$ OBE plunge vs $3/2^-$ pure ${}^4S$ vs $1/2^-$ flat profile), and perform a 2-mass-bin tomographic extraction across $[4448, 4462]\text{ MeV}$ and $[4462, 4478]\text{ MeV}$ to measure the Dim IV $d\mathcal{N}/d\sqrt{s}$ jump and purity dip.
+1. **Experimental inputs:**
+   - **$4338$ in $B^-\to J/\psi\,\Lambda\,\bar p$:** release a fitted complex ratio $a_{{}^4D}/a_{{}^2S}$ and production information, or the 23 efficiency-corrected moments with their covariance matrix. Include the four spin-$1/2$ null tests and report phase ambiguities.
+   - **$4459/4472$ in $\Xi_b^-\to J/\psi\,\Lambda\,K^-$:** include the full $\Lambda\to p\pi^-$ angles and retain $\theta_X$ and mass. Compare conditional moments such as $\langle P_{20}\rangle$ under explicit production and interference models. More mass bins alone cannot recover the hidden pure-$S$ mixture weights.
 2. **Minimal Theoretical Deliverables**:
    - **Lattice QCD / EFT calibration of $\Lambda_0$**: Constrain the $\Xi_c \bar{D}^{(*)} \to J/\psi\Lambda$ off-shell form factor cutoff $\Lambda_0$ (currently spanning $[0.18, 0.70]\text{ GeV}$ between `2402.14467` and `2504.07693`) from lattice $\Xi_c\bar{D}$–$J/\psi\Lambda$ coupled-channel phase shifts.
    - **Complementary non-QI channel to break $H_{A2}$ vs $H_{A3}$ degeneracy**: Because compact CMI pentaquarks and hadro-charmonium are spin-degenerate in $1/2^- \to J/\psi\Lambda$, separating them requires an orthogonal observable outside $J/\psi\Lambda$ spin space — specifically the $\Gamma(P_{cs}\to \eta_c\Lambda)/\Gamma(P_{cs}\to J/\psi\Lambda)$ ratio (`1904.09891` predicts $O(0.87\text{--}2.6)$ for compact CMI vs heavily suppressed in hadro-charmonium!).
@@ -113,7 +111,7 @@ To lift Channel A out of `BLOCKED_BY_INPUT_GAP` into a decisive test:
 
 ## Figures Produced
 
-- [`fig1_4d_qi_landscape_pcs4338.png`](figures/fig1_4d_qi_landscape_pcs4338.png): 4-panel QI landscape ($\mathcal{N}(x)$, non-redundant $M_2(x)$, controlled $|\vec{P}|\in[0,1]$ scan, and Dim II CHSH nonlocality onset & Procrustean $2\sqrt{2}$ limit).
-- [`fig2_pcs4459_twopole_dispersion.png`](figures/fig2_pcs4459_twopole_dispersion.png): $P_{cs}(4459)/P_{cs}(4472)$ two-pole dispersion ($\mathcal{N}(\sqrt{s})$, $d\mathcal{N}/d\sqrt{s}$, purity dip $\mathrm{Tr}\rho^2$, and $\Xi_b^- \to P_{cs}(3/2^-)K^-$ $\theta_X$-alignment signature).
-- [`fig3_triangle_loop_cusp_and_cutoffs.png`](figures/fig3_triangle_loop_cusp_and_cutoffs.png): Relativistic $D/D^*$-exchange triangle loop $x(\Lambda_0)$ and $\Delta\Phi(\Lambda_0)$ (monopole vs dipole) plus near-threshold $\Xi_c^0\bar{D}^0 / \Xi_c^+ D^-$ double square-root cusp and exact Watson turn-on of $\Delta\Phi(\sqrt{s})$.
-- [`fig4_fisher_Neff_LHCb.png`](figures/fig4_fisher_Neff_LHCb.png): 4D Cramér–Rao statistical precision validated by unbinned 4-body Monte Carlo and $N_{\text{eff}}^{3\sigma}$ comparison against LHCb Run 1+2, Run 3, and Upgrade II yields.
+- [`fig1_4d_qi_landscape_pcs4338.png`](figures/fig1_4d_qi_landscape_pcs4338.png): $\mathcal N(x)$, $M_2(x)$, polarization scan and postselected CHSH benchmarks.
+- [`fig2_pcs4459_twopole_dispersion.png`](figures/fig2_pcs4459_twopole_dispersion.png): internal two-pole diagnostics and a separate equal-weight $\theta_X$ alignment model.
+- [`fig3_triangle_loop_cusp_and_cutoffs.png`](figures/fig3_triangle_loop_cusp_and_cutoffs.png): covariant cutoff dependence and loop behavior near the two $\Xi_c\bar D$ thresholds.
+- [`fig4_fisher_Neff_LHCb.png`](figures/fig4_fisher_Neff_LHCb.png): local four-angle Fisher bounds and ideal event scales, not yield forecasts.

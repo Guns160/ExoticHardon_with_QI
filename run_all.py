@@ -2,18 +2,19 @@
 """Master end-to-end reproducibility runner for PHYS-2026-001.
 
 Executes the full verified computation and test pipeline:
-  1. Unit tests for the shared QI library (pytest common/test_qi_observables.py)
+  1. Shared QI tests and all channel/verification regression tests (pytest)
   2. Independent foundation cross-checks (verification/verify_foundations.py)
   3. Channel A symbolic verification (channel_a/verify_symbolic_A.py)
   4. Channel A full numerical pipeline (channel_a/run_channel_a.py)
   5. Channel B full numerical pipeline (channel_b/run_channel_b.py)
   6. Channel C full numerical pipeline (channel_c/run_channel_c.py)
+  7. Conditional statistical calibration (verification/calibrate_channel_c.py)
 
 Then verifies that all output JSONs, figures, and literature provenance files exist
 and parse cleanly, exiting with code 0 on full success.
 
 Use `--check` to run inside an isolated temporary copy of the repository and
-compare generated `results_{A,B,C}.json` numeric values against the committed
+compare generated result JSONs against the frozen
 reference JSONs without modifying the working tree.
 """
 
@@ -34,20 +35,14 @@ from typing import Any, List, Tuple
 ROOT = Path(__file__).resolve().parent
 DEFAULT_VENV_PY = ROOT / ".venv" / "bin" / "python"
 
-EXPECTED_JSONS = [
-    "literature/data_A.json",
-    "literature/data_B.json",
-    "literature/data_C.json",
-    "channel_a/results_A.json",
-    "channel_b/results_B.json",
-    "channel_c/results_C.json",
-]
-
-RESULT_JSONS = [
-    "channel_a/results_A.json",
-    "channel_b/results_B.json",
-    "channel_c/results_C.json",
-]
+RESULTS_BY_STEP = {
+    "channel_a_run": "channel_a/results_A.json",
+    "channel_b_run": "channel_b/results_B.json",
+    "channel_c_run": "channel_c/results_C.json",
+    "calibrate_c": "verification/calibration_C.json",
+}
+INPUT_JSONS = [f"literature/data_{c}.json" for c in "ABC"]
+EXPECTED_JSONS = INPUT_JSONS + list(RESULTS_BY_STEP.values())
 
 EXPECTED_FIGURES = [
     "channel_a/figures/fig1_4d_qi_landscape_pcs4338.png",
@@ -76,54 +71,88 @@ def build_steps(py: str, work_root: Path) -> List[Tuple[str, List[str], Path]]:
     return [
         (
             "qi_core_pytest",
-            [py, "-m", "pytest", "-v", str(work_root / "common" / "test_qi_observables.py")],
+            [py, "-I", "-m", "pytest", "-v", "-o", "pythonpath=.", "--rootdir=.",
+             "common", "channel_a", "channel_b", "channel_c", "verification"],
             work_root,
         ),
         (
             "verify_foundations",
-            [py, str(work_root / "verification" / "verify_foundations.py")],
+            [py, "-I", str(work_root / "verification" / "verify_foundations.py")],
             work_root,
         ),
         (
             "channel_a_symbolic",
-            [py, str(work_root / "channel_a" / "verify_symbolic_A.py")],
+            [py, "-I", str(work_root / "channel_a" / "verify_symbolic_A.py")],
             work_root / "channel_a",
         ),
         (
             "channel_a_run",
-            [py, str(work_root / "channel_a" / "run_channel_a.py")],
+            [py, "-I", str(work_root / "channel_a" / "run_channel_a.py")],
             work_root / "channel_a",
         ),
         (
             "channel_b_run",
-            [py, str(work_root / "channel_b" / "run_channel_b.py")],
+            [py, "-I", str(work_root / "channel_b" / "run_channel_b.py")],
             work_root / "channel_b",
         ),
         (
             "channel_c_run",
-            [py, str(work_root / "channel_c" / "run_channel_c.py")],
+            [py, "-I", str(work_root / "channel_c" / "run_channel_c.py")],
             work_root / "channel_c",
+        ),
+        (
+            "calibrate_c",
+            [py, "-I", str(work_root / "verification" / "calibrate_channel_c.py")],
+            work_root,
         ),
     ]
 
 
-def verify_artifacts(work_root: Path) -> List[str]:
+def selected_outputs(only):
+    steps = set(only) if only else set(RESULTS_BY_STEP)
+    results = [v for k, v in RESULTS_BY_STEP.items() if k in steps]
+    figures = [f for f in EXPECTED_FIGURES if f.split("/")[0] + "_run" in steps]
+    return results, figures
+
+
+def load_json(path):
+    def finite(text):
+        x = float(text)
+        if not math.isfinite(x):
+            raise ValueError(f"Non-finite number {text}")
+        return x
+
+    return json.loads(path.read_text(encoding="utf-8"), parse_float=finite, parse_constant=finite)
+
+
+def verify_artifacts(work_root: Path, only=None) -> List[str]:
+    from PIL import Image
+    results, figures = selected_outputs(only)
     errors: List[str] = []
-    for rel in EXPECTED_JSONS:
+    for rel in INPUT_JSONS + results:
         p = work_root / rel
         if not p.exists() or p.stat().st_size == 0:
             errors.append(f"Missing or empty JSON: {rel}")
             continue
         try:
-            with p.open("r", encoding="utf-8") as f:
-                json.load(f)
-        except Exception as exc:
+            load_json(p)
+        except (OSError, ValueError) as exc:
             errors.append(f"Invalid JSON {rel}: {exc}")
 
-    for rel in EXPECTED_FIGURES:
+    for rel in figures:
         p = work_root / rel
         if not p.exists() or p.stat().st_size < 1024:
             errors.append(f"Missing or tiny figure: {rel}")
+            continue
+        try:
+            with Image.open(p, formats=["PNG"]) as image:
+                image.verify()
+            with Image.open(p) as image:
+                image.load()
+                if all(lo == hi for lo, hi in image.convert("RGB").getextrema()):
+                    errors.append(f"Blank figure: {rel}")
+        except (OSError, ValueError, SyntaxError) as exc:
+            errors.append(f"Invalid figure {rel}: {exc}")
 
     return errors
 
@@ -139,13 +168,15 @@ def compare_json_recursive(
     if diffs is None:
         diffs = []
     if type(ref) is bool or type(new) is bool:
-        if ref != new:
+        if ref is not new:
             diffs.append(f"{path}: bool {ref} != {new}")
         return diffs
     if isinstance(ref, (int, float)) and isinstance(new, (int, float)):
-        if math.isnan(ref) and math.isnan(new):
-            return diffs
-        if not math.isclose(float(ref), float(new), rel_tol=rtol, abs_tol=atol):
+        if isinstance(ref, int) or isinstance(new, int):
+            if type(ref) is not type(new) or ref != new:
+                diffs.append(f"{path}: {ref} != {new}")
+        elif not (math.isfinite(ref) and math.isfinite(new)
+                  and math.isclose(ref, new, rel_tol=rtol, abs_tol=atol)):
             diffs.append(f"{path}: {ref} != {new}")
         return diffs
     if isinstance(ref, dict) and isinstance(new, dict):
@@ -171,7 +202,8 @@ def compare_json_recursive(
 
 def run_pipeline(work_root: Path, py: str, only: List[str] | None) -> Tuple[int, List[Tuple[str, int, float]]]:
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(work_root) + (":" + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    env.pop("PYTEST_ADDOPTS", None)
+    env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
     env["MPLBACKEND"] = "Agg"
 
     steps = build_steps(py, work_root)
@@ -204,12 +236,13 @@ def main() -> int:
         "--only",
         nargs="+",
         default=None,
+        choices=[name for name, _, _ in build_steps(sys.executable, ROOT)],
         help="Optional subset of step names to execute.",
     )
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Run in an isolated temporary copy and diff generated results_*.json against committed files without modifying the working tree.",
+        help="Run in an isolated temporary copy and diff generated result JSONs against frozen files without modifying the working tree.",
     )
     parser.add_argument(
         "--rtol",
@@ -225,6 +258,9 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    if not all(math.isfinite(tol) and tol >= 0 for tol in (args.rtol, args.atol)):
+        parser.error("tolerances must be finite and nonnegative")
+    to_check, figures = selected_outputs(args.only)
     py = resolve_python()
     mode_label = "CHECK (isolated temp copy)" if args.check else "IN-PLACE"
     print("=" * 76)
@@ -235,34 +271,33 @@ def main() -> int:
     if args.check:
         with tempfile.TemporaryDirectory(prefix="phys_2026_001_check_") as tmpdir:
             work_root = Path(tmpdir) / "repo_copy"
+            # Do not copy the expected products of selected stages. A successful
+            # return without fresh JSONs or plots must not count as reproduction.
+            skip = shutil.ignore_patterns(".git", ".venv", "__pycache__", ".pytest_cache",
+                                          *(Path(f).name for f in to_check + figures))
             shutil.copytree(
                 ROOT,
                 work_root,
-                ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", ".pytest_cache"),
+                ignore=skip,
             )
             rc, results = run_pipeline(work_root, py, args.only)
             if rc != 0:
                 return rc
-            errors = verify_artifacts(work_root)
+            errors = verify_artifacts(work_root, args.only)
             if errors:
                 for err in errors:
                     print(f"  [ERROR] {err}", file=sys.stderr)
                 return 1
 
-            print("\nComparing regenerated results_*.json against committed reference JSONs...")
-            step_names = {r[0] for r in results}
-            to_check = []
-            if "channel_a_run" in step_names:
-                to_check.append("channel_a/results_A.json")
-            if "channel_b_run" in step_names:
-                to_check.append("channel_b/results_B.json")
-            if "channel_c_run" in step_names:
-                to_check.append("channel_c/results_C.json")
-
+            print("\nComparing regenerated result JSONs against frozen reference JSONs...")
             any_diff = False
             for rel in to_check:
-                ref_data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
-                new_data = json.loads((work_root / rel).read_text(encoding="utf-8"))
+                try:
+                    ref_data = load_json(ROOT / rel)
+                    new_data = load_json(work_root / rel)
+                except (OSError, ValueError) as exc:
+                    print(f"  [ERROR] Cannot compare {rel}: {exc}", file=sys.stderr)
+                    return 1
                 diffs = compare_json_recursive(ref_data, new_data, path=rel, rtol=args.rtol, atol=args.atol)
                 if diffs:
                     any_diff = True
@@ -270,7 +305,7 @@ def main() -> int:
                     for d in diffs[:10]:
                         print(f"    - {d}")
                 else:
-                    print(f"  [OK] {rel}: matches committed reference within rtol={args.rtol}, atol={args.atol}")
+                    print(f"  [OK] {rel}: matches frozen reference within rtol={args.rtol}, atol={args.atol}")
             if any_diff:
                 return 1
     else:
@@ -279,20 +314,20 @@ def main() -> int:
             return rc
         print("\n" + "=" * 76)
         print("Verifying output JSONs and figures...")
-        errors = verify_artifacts(ROOT)
+        errors = verify_artifacts(ROOT, args.only)
         if errors:
             for err in errors:
                 print(f"  [ERROR] {err}", file=sys.stderr)
             return 1
 
-    print(f"  [OK] All {len(EXPECTED_JSONS)} JSON files valid.")
-    print(f"  [OK] All {len(EXPECTED_FIGURES)} PNG figures present and non-empty.")
+    print(f"  [OK] {len(INPUT_JSONS) + len(to_check)} selected JSON files valid.")
+    print(f"  [OK] {len(figures)} selected PNG figures verified and decoded.")
 
     total_dt = time.perf_counter() - t_total
     print("\nSummary:")
     for name, rc, dt in results:
         print(f"  - {name:20s}: PASS ({dt:6.2f}s)")
-    print(f"\nALL STEPS PASSED AND VERIFIED in {total_dt:.2f}s.")
+    print(f"\nALL SELECTED STEPS PASSED in {total_dt:.2f}s.")
     print("=" * 76)
     return 0
 

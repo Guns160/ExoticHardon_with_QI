@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Exact Relativistic Triangle Hadron Loop Calculator for Channel A (H_A1):
+Relativistic Triangle Hadron Loop Model for Channel A (H_A1):
   P_cs(1/2^-) -> [Xi_c(p1) Dbar(p2)] --(D, D* exchange q)--> J/psi(p3) + Lambda(p4)
   P_cs(1/2^-) -> [Xi_c(p1) Dbar*(p2)] --(D, D* exchange q)--> J/psi(p3) + Lambda(p4)
 
@@ -8,10 +8,9 @@ Uses exact analytic Feynman-parameter u-integration + high-order Gauss-Legendre 
 with exact Pauli-Villars decomposition for monopole (n=1) and dipole (n=2, F^2) form factors:
   F(q^2, m_E^2) = ((Lambda^2 - m_E^2) / (Lambda^2 - q^2))^n.
 
-Computes BOTH the dispersive (real) and absorptive (imaginary, Cutkosky) parts of the
-full Dirac spinor loop amplitude, extracts the exact Lorentz-invariant form factors (F1, F2)
-and helicity amplitudes (H_{0,+1/2}, H_{+1,+1/2}), and verifies Im(C_0) against the exact
-2-body Cutkosky rule to machine precision.
+Computes the complex helicity amplitudes (H_{0,+1/2}, H_{+1,+1/2}) numerically.
+The two-body Cutkosky check covers scalar Im(C_0) at a benchmark point, not
+all tensor integrals or the model's couplings and relative phases.
 """
 
 import numpy as np
@@ -33,7 +32,9 @@ def _int_uk_over_u_minus_r(k, r):
     # Small/moderate |r| <= 5: exact polynomial + log formula
     if np.any(~large):
         rs = r[~large]
-        log_term = np.log(1.0 - rs) - np.log(-rs)
+        # Use the same subtraction at both limits: unary -rs flips the sign
+        # of Im(+0j), giving opposite log branches for real roots above 1.
+        log_term = np.log(1.0 - rs) - np.log(0.0 - rs)
         poly = np.zeros_like(rs, dtype=complex)
         for j in range(k):
             poly += (rs ** j) / (k - j)
@@ -66,7 +67,7 @@ def _int_uk_log_u_minus_r(k, r):
     if np.any(large):
         rl = r[large]
         inv_r = 1.0 / rl
-        acc = np.log(-rl) / (k + 1)
+        acc = np.log(0.0 - rl) / (k + 1)
         pow_inv = inv_r.copy()
         for m in range(1, 24):
             acc -= pow_inv / (m * (k + m + 1))
@@ -97,8 +98,8 @@ def _build_t_grid(P2, m1sq, m2sq, n_sub=48):
             if 1e-12 < tr < 1.0 - 1e-12:
                 pts.append(tr)
     else:
-        # Below threshold: concentrate around minimum t0 = (s + m1^2 - m2^2)/(2s)
-        t0 = (s_re + m1sq - m2sq) / (2.0 * s_re) if s_re > 0 else 0.5
+        # Below threshold, split at the minimum of s*t**2 + b_coef*t + m2sq.
+        t0 = -b_coef / (2.0 * s_re) if s_re > 0 else 0.5
         if 0.05 < t0 < 0.95:
             pts.extend([max(0.0, t0 - 0.1), t0, min(1.0, t0 + 0.1)])
     pts = sorted(set(pts))
@@ -157,24 +158,19 @@ def _pv_3pt_single_mass(P2, m3sq, m4sq, m1sq, m2sq, Msq, eps=1e-9):
         return np.where(np.abs(A) > 1e-12, val_quad, val_lin)
 
     # Integral L_k = int_0^1 u^k * log(A u^2 + B u + C) du
-    # Carefully preserve exact branch of log(A (u - r1)(u - r2))!
-    # At u = 0: Delta(0) = Msq - i eps (arg = -0), and A*(-r1)*(-r2) = A * r1 * r2 = C_val = Msq - i eps!
-    # Check phase offset: log(A) + log(-r1) + log(-r2) vs log(C_val) can differ by +-2*pi*i!
-    # Fix by adding exact constant phase_fix = log(C_val) - (log(A + 0j) + log(-r1) + log(-r2))!
-    # Wait: verify that for u in [0, 1], since Im(Delta(u)) = -eps < 0 everywhere on [0, 1],
-    # log(Delta(u)) is continuous and equals log(Delta(0)) + int_0^u Delta'(s)/Delta(s) ds
-    # = log(C_val) + [log(u - r1) - log(-r1)] + [log(u - r2) - log(-r2)]!
-    # THAT FORMULA IS 100% BRANCH-CUT FREE FOR EVERY A (POSITIVE, NEGATIVE, OR ZERO)!!
+    # Anchor log(Delta) at u=0, using consistent branches at the two
+    # endpoints. For real external invariants and eps>0 the path lies
+    # strictly below the real axis; the linear case uses only one root.
     def L_k(k):
         # int_0^1 u^k * [log(C_val) + (log(u-r1) - log(-r1)) + (log(u-r2) - log(-r2))] du
         val_quad = (
-            (np.log(C_val) - np.log(-r1) - np.log(-r2)) / (k + 1)
+            (np.log(C_val) - np.log(0.0 - r1) - np.log(0.0 - r2)) / (k + 1)
             + _int_uk_log_u_minus_r(k, r1)
             + _int_uk_log_u_minus_r(k, r2)
         )
         r_lin = -C_val / B
         val_lin = (
-            (np.log(C_val) - np.log(-r_lin)) / (k + 1)
+            (np.log(C_val) - np.log(0.0 - r_lin)) / (k + 1)
             + _int_uk_log_u_minus_r(k, r_lin)
         )
         return np.where(np.abs(A) > 1e-12, val_quad, val_lin)
@@ -217,12 +213,11 @@ def pv_3pt_with_ff(P2, m3sq, m4sq, m1sq, m2sq, mE, Lambda, n_ff=2, eps=1e-9):
     """
     mE2 = mE**2
     L2 = Lambda**2
-    if abs(L2 - mE2) < 1e-6:
-        # Smooth limit Lambda -> mE: F(q^2) -> 0 for q^2 != mE^2
-        # Slightly shift Lambda by 1e-4 to avoid 0/0
-        L2 = mE2 + 1e-4
-
+    # The regulator has a zero numerator at equality. The subtraction
+    # formulas contain no division by L2-mE2, so do not shift the cutoff.
     base_E = _pv_3pt_single_mass(P2, m3sq, m4sq, m1sq, m2sq, mE2, eps=eps)
+    if L2 == mE2 and n_ff in (1, 2):
+        return {k: 0j for k in base_E}
     base_L = _pv_3pt_single_mass(P2, m3sq, m4sq, m1sq, m2sq, L2, eps=eps)
 
     if n_ff == 1:
@@ -249,21 +244,8 @@ def verify_cutkosky_C0():
     m4 = 1.115683  # Lambda
     mE = 1.86966   # D exchange
 
-    # Analytical Cutkosky imaginary part of scalar triangle C_0 = (1/i) int d^4q/(2pi)^4 1/[(p1^2-m1^2)(p2^2-m2^2)(q^2-mE^2)]:
-    # Wait: in our convention C0 = -1/(16pi^2) int dalpha1 dalpha2 / (Delta - i eps),
-    # Im(C0) = -1/(16pi^2) * pi * int delta(Delta) dalpha1 dalpha2 = -1/(16pi) * ...
-    # Exact Cutkosky formula for s = M^2 > (m1+m2)^2:
-    # Disc(C0) = 2i Im(C0): put p1, p2 on-shell:
-    # int d^4p1/(2pi)^4 (-2pi i) delta(p1^2-m1^2) (-2pi i) delta(p2^2-m2^2) / (q^2 - mE^2)
-    # = -1/(8pi) * (p_i / M) * int_{-1}^1 (dz/2) / (q^2(z) - mE^2)
-    # Note: 2 Im(C0) = (1/(8pi)) * (p_i / M) * int_{-1}^1 (dz/2) / (mE^2 - q^2(z)) * (-1)?
-    # Let's check exact sign: q^2(z) = (p1 - p4)^2 = m1^2 + m4^2 - 2 E1 E4 + 2 p_i p_f z < 0 < mE^2.
-    # So q^2 - mE^2 < 0!
-    # Cutkosky: 2i Im(M_loop) = i * int dPhi_2 (1/i) M_left M_right / (q^2 - mE^2) ->
-    # For C0 = (1/i) int d^4q/(2pi)^4 1/[D1 D2 D3]:
-    # Im(C0) = -1/(16 pi M) * p_i * (1/2) int_{-1}^1 dz / (q^2(z) - mE^2)
-    #        = +1/(32 pi p_f M) * ln( (2 E1 E4 - m1^2 - m4^2 + mE^2 + 2 p_i p_f) / (2 E1 E4 - m1^2 - m4^2 + mE^2 - 2 p_i p_f) ) * (-1)?
-    # Let's compute exact magnitude and sign!
+    # With C0 = -int d(alpha1)d(alpha2)/(16 pi^2 (Delta - i eps)),
+    # Im(C0) = p_i/(16 pi M) int_{-1}^1 dz/(q^2(z) - mE^2) < 0 here.
     s = M**2
     E1 = (s + m1**2 - m2**2) / (2 * M)
     E4 = (s + m4**2 - m3**2) / (2 * M)
@@ -280,7 +262,8 @@ def verify_cutkosky_C0():
     print(f"  Cutkosky  Im(C0) = {im_cutkosky_bare:.12e}")
     rel_err = abs(pv_bare['C0'].imag - im_cutkosky_bare) / abs(im_cutkosky_bare)
     print(f"  Relative error   = {rel_err:.3e}")
-    assert rel_err < 1e-8, f"Cutkosky check failed: rel_err={rel_err}"
+    if not rel_err < 1e-8:
+        raise ArithmeticError(f"Cutkosky check failed: rel_err={rel_err}")
 
     # Also verify with monopole & dipole FF at ghost-free physical cutoff Lambda = 2.2 GeV
     # (NOTE: covariant 1/(q^2 - Lambda^2) requires Lambda > max(m_Xic - m_Lambda, m_psi - m_D) = 1.355 GeV
@@ -295,9 +278,10 @@ def verify_cutkosky_C0():
     pv_ff2 = pv_3pt_with_ff(s, m3**2, m4**2, m1**2, m2**2, mE, Lambda, n_ff=2, eps=1e-10)
     print(f"  Monopole (n=1, Lam=2.2): num={pv_ff1['C0'].imag:.10e}, Cutkosky={im_cut_ff1:.10e}, rel_err={abs(pv_ff1['C0'].imag - im_cut_ff1)/abs(im_cut_ff1):.3e}")
     print(f"  Dipole   (n=2, Lam=2.2): num={pv_ff2['C0'].imag:.10e}, Cutkosky={im_cut_ff2:.10e}, rel_err={abs(pv_ff2['C0'].imag - im_cut_ff2)/abs(im_cut_ff2):.3e}")
-    assert abs(pv_ff1['C0'].imag - im_cut_ff1) / abs(im_cut_ff1) < 1e-7
-    assert abs(pv_ff2['C0'].imag - im_cut_ff2) / abs(im_cut_ff2) < 1e-6
-    print("[VERIFIED] Triangle loop Passarino-Veltman engine matches exact Cutkosky rules to <1e-7!")
+    for coeff, expected, tol in ((pv_ff1, im_cut_ff1, 1e-7), (pv_ff2, im_cut_ff2, 1e-6)):
+        if not abs(coeff["C0"].imag - expected) / abs(expected) < tol:
+            raise ArithmeticError(f"Regulated Cutkosky check failed at tolerance {tol}")
+    print("[VERIFIED] Scalar Im(C0) passes the three benchmark Cutkosky checks.")
 
 
 # =============================================================================
@@ -383,7 +367,7 @@ def triangle_amplitudes_Xic_Dbar(M, m1, m2, m3, m4, Lambda, n_ff=2,
                                  g_Xic_LD=5.5, g1_Xic_LDs=3.25, kappa_Xic_LDs=1.877,
                                  mD_ex=1.8672, mDs_ex=2.0086, eps=1e-9):
     """
-    Compute exact complex helicity amplitudes (H_{+1,+1/2}, H_{0,+1/2}) for
+    Compute model helicity amplitudes (H_{+1,+1/2}, H_{0,+1/2}) for
       P_cs(1/2^-) -> [Xi_c(m1) Dbar(m2)] --(D + D* exchange)--> J/psi(m3) + Lambda(m4)
     in units of g_mol = 1 (g_mol cancels in x and DeltaPhi, and is calibrated to LHCb width!).
 
@@ -465,7 +449,7 @@ def triangle_amplitudes_Xic_Dbar(M, m1, m2, m3, m4, Lambda, n_ff=2,
         #   3 Propagators: (i)^3 = -i
         #   int d^4q = i * PV
         #   Total i M_D = (i g_mol) * (-2 i g_psi_DD) * (-g_Xic_LD) * (-i) * (i) * PV_D
-        #               = (i) * (-2 g_mol g_psi_DD g_Xic_LD) * PV_D   ==> M_D = -2 g_psi_DD g_Xic_LD * PV_D!
+        #               = -2 g_mol g_psi_DD g_Xic_LD * PV_D, hence M_D carries +2i.
         #
         # --- Diagram 2: D*-exchange ---
         #   Vertex 1 (i L_mol): i g_mol
@@ -561,7 +545,7 @@ def triangle_amplitudes_Xic_Dbarstar(M, m1, m2, m3, m4, Lambda, n_ff=2,
                                      mD_ex=1.8672, mDs_ex=2.0086, eps=1e-9,
                                      include_width_imag=0.0):
     """
-    Compute exact complex helicity amplitudes (H_{+1,+1/2}, H_{0,+1/2}) for
+    Compute model helicity amplitudes (H_{+1,+1/2}, H_{0,+1/2}) for
       P_cs(1/2^-) -> [Xi_c(m1) Dbar*(m2)] --(D + D* exchange)--> J/psi(m3) + Lambda(m4)
     """
     s = (M - 0.5j * include_width_imag)**2 if include_width_imag > 0 else M**2

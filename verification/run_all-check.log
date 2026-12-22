@@ -1,0 +1,494 @@
+============================================================================
+PHYS-2026-001 Master Reproducibility Runner [CHECK (isolated temp copy)] | Python: <python3.12>
+============================================================================
+
+>>> [qi_core_pytest] Running: <python3.12> -I -m pytest -v -o pythonpath=. --rootdir=. common channel_a channel_b channel_c verification
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- <python3.12>
+cachedir: .pytest_cache
+rootdir: <isolated_copy>
+collecting ... collected 123 items
+
+common/test_qi_observables.py::test_validate_rho_valid_and_invalid PASSED [  0%]
+common/test_qi_observables.py::test_bell_states_2x2_benchmarks[phi+] PASSED [  1%]
+common/test_qi_observables.py::test_bell_states_2x2_benchmarks[phi-] PASSED [  2%]
+common/test_qi_observables.py::test_bell_states_2x2_benchmarks[psi+] PASSED [  3%]
+common/test_qi_observables.py::test_bell_states_2x2_benchmarks[psi-] PASSED [  4%]
+common/test_qi_observables.py::test_werner_states_exact_benchmarks[0.0] PASSED [  4%]
+common/test_qi_observables.py::test_werner_states_exact_benchmarks[0.2] PASSED [  5%]
+common/test_qi_observables.py::test_werner_states_exact_benchmarks[0.3333333333333333] PASSED [  6%]
+common/test_qi_observables.py::test_werner_states_exact_benchmarks[0.5] PASSED [  7%]
+common/test_qi_observables.py::test_werner_states_exact_benchmarks[0.7071067811865475] PASSED [  8%]
+common/test_qi_observables.py::test_werner_states_exact_benchmarks[0.85] PASSED [  8%]
+common/test_qi_observables.py::test_werner_states_exact_benchmarks[1.0] PASSED [  9%]
+common/test_qi_observables.py::test_concurrence_rank_two_bell_mixture PASSED [ 10%]
+common/test_qi_observables.py::test_mixed_stabilizer_ensemble_is_not_a_faithfulness_test PASSED [ 11%]
+common/test_qi_observables.py::test_partial_transpose_symmetries PASSED  [ 12%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.0-0.0] PASSED [ 13%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.0-0.1] PASSED [ 13%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.0-0.3333333333333333] PASSED [ 14%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.0-0.5] PASSED [ 15%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.0-0.6666666666666666] PASSED [ 16%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.0-0.9] PASSED [ 17%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.0-1.0] PASSED [ 17%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.7-0.0] PASSED [ 18%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.7-0.1] PASSED [ 19%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.7-0.3333333333333333] PASSED [ 20%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.7-0.5] PASSED [ 21%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.7-0.6666666666666666] PASSED [ 21%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.7-0.9] PASSED [ 22%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[0.7-1.0] PASSED [ 23%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[1.5707963267948966-0.0] PASSED [ 24%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[1.5707963267948966-0.1] PASSED [ 25%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[1.5707963267948966-0.3333333333333333] PASSED [ 26%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[1.5707963267948966-0.5] PASSED [ 26%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[1.5707963267948966-0.6666666666666666] PASSED [ 27%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[1.5707963267948966-0.9] PASSED [ 28%]
+common/test_qi_observables.py::test_channel_a_analytical_negativity_3x2[1.5707963267948966-1.0] PASSED [ 29%]
+common/test_qi_observables.py::test_chsh_subspace_3x2_embedded_bell_and_rotated_bell PASSED [ 30%]
+common/test_qi_observables.py::test_chsh_subspace_3x2_separable_and_channel_a PASSED [ 30%]
+common/test_qi_observables.py::test_cglmp_bell_operator_exact_properties PASSED [ 31%]
+common/test_qi_observables.py::test_cglmp_maximally_entangled_and_optimal_qutrit PASSED [ 32%]
+common/test_qi_observables.py::test_cglmp_channel_b_scalar_vv_and_permutation_optimization PASSED [ 33%]
+common/test_qi_observables.py::test_cglmp_isotropic_3x3_mixed_state PASSED [ 34%]
+common/test_qi_observables.py::test_cglmp_local_unitary_invariance PASSED [ 34%]
+common/test_qi_observables.py::test_weyl_heisenberg_group_orthogonality PASSED [ 35%]
+common/test_qi_observables.py::test_magic_M2_stabilizer_and_maximally_mixed_states PASSED [ 36%]
+common/test_qi_observables.py::test_magic_M2_exact_analytical_magic_states_and_additivity PASSED [ 37%]
+common/test_qi_observables.py::test_magic_M2_clifford_invariance_and_nonnegativity PASSED [ 38%]
+channel_a/test_tomography_A.py::test_analyzer_and_distribution_roundtrip[0.5-2.4-0.748-pol0] PASSED [ 39%]
+channel_a/test_tomography_A.py::test_analyzer_and_distribution_roundtrip[0.5-2.4-0.748-pol1] PASSED [ 39%]
+channel_a/test_tomography_A.py::test_analyzer_and_distribution_roundtrip[0.5-2.4-0.748-pol2] PASSED [ 40%]
+channel_a/test_tomography_A.py::test_analyzer_and_distribution_roundtrip[0.5-2.4-0.748-pol3] PASSED [ 41%]
+channel_a/test_tomography_A.py::test_analyzer_and_distribution_roundtrip[0.22--0.7--0.758-pol0] PASSED [ 42%]
+channel_a/test_tomography_A.py::test_analyzer_and_distribution_roundtrip[0.22--0.7--0.758-pol1] PASSED [ 43%]
+channel_a/test_tomography_A.py::test_analyzer_and_distribution_roundtrip[0.22--0.7--0.758-pol2] PASSED [ 43%]
+channel_a/test_tomography_A.py::test_analyzer_and_distribution_roundtrip[0.22--0.7--0.758-pol3] PASSED [ 44%]
+channel_a/test_tomography_A.py::test_unpolarized_measures_sine_not_phase_branch PASSED [ 45%]
+channel_a/test_tomography_A.py::test_helicity_endpoints[pol0-0.0] PASSED [ 46%]
+channel_a/test_tomography_A.py::test_helicity_endpoints[pol0-1.0] PASSED [ 47%]
+channel_a/test_tomography_A.py::test_helicity_endpoints[pol1-0.0] PASSED [ 47%]
+channel_a/test_tomography_A.py::test_helicity_endpoints[pol1-1.0] PASSED [ 48%]
+channel_a/test_tomography_A.py::test_bad_analyzer_or_fraction_is_not_silently_clipped PASSED [ 49%]
+channel_a/test_tomography_A.py::test_unpolarized_s_wave_blindness_despite_different_density_matrices PASSED [ 50%]
+channel_a/test_tomography_A.py::test_local_fisher_scale_is_distinct_from_single_point_toys PASSED [ 51%]
+channel_a/test_tomography_A.py::test_zero_regulator_and_small_mass_shift PASSED [ 52%]
+channel_a/test_tomography_A.py::test_fisher_small_nonzero_phase_derivative PASSED [ 52%]
+channel_a/test_tomography_A.py::test_scalar_integral_just_below_neutral_threshold PASSED [ 53%]
+channel_a/test_tomography_A.py::test_scalar_cutkosky_above_threshold PASSED [ 54%]
+channel_a/test_tomography_A.py::test_threshold_grid_slope[0.26-2.38516121] PASSED [ 55%]
+channel_a/test_tomography_A.py::test_threshold_grid_slope[0.65-0.03493375] PASSED [ 56%]
+channel_a/test_tomography_A.py::test_production_angle_keeps_alignment_information PASSED [ 56%]
+channel_b/test_channel_b.py::test_attainable_bell_bounds_and_phase_blindness[0.0] PASSED [ 57%]
+channel_b/test_channel_b.py::test_attainable_bell_bounds_and_phase_blindness[0.017] PASSED [ 58%]
+channel_b/test_channel_b.py::test_attainable_bell_bounds_and_phase_blindness[0.191] PASSED [ 59%]
+channel_b/test_channel_b.py::test_attainable_bell_bounds_and_phase_blindness[0.21132486540518713] PASSED [ 60%]
+channel_b/test_channel_b.py::test_attainable_bell_bounds_and_phase_blindness[0.23888351606645325] PASSED [ 60%]
+channel_b/test_channel_b.py::test_attainable_bell_bounds_and_phase_blindness[0.25] PASSED [ 61%]
+channel_b/test_channel_b.py::test_attainable_bell_bounds_and_phase_blindness[0.3333333333333333] PASSED [ 62%]
+channel_b/test_channel_b.py::test_attainable_bell_bounds_and_phase_blindness[0.492] PASSED [ 63%]
+channel_b/test_channel_b.py::test_attainable_bell_bounds_and_phase_blindness[0.983] PASSED [ 64%]
+channel_b/test_channel_b.py::test_attainable_bell_bounds_and_phase_blindness[1.0] PASSED [ 65%]
+channel_b/test_channel_b.py::test_off_grid_regression_and_direct_setting PASSED [ 65%]
+channel_b/test_channel_b.py::test_zero_helicity_and_zero_rate_are_distinct PASSED [ 66%]
+channel_b/test_channel_b.py::test_single_smeared_daughter_and_empty_tail PASSED [ 67%]
+channel_b/test_channel_b.py::test_magic_does_not_follow_the_sign_of_cosine PASSED [ 68%]
+channel_b/test_channel_b.py::test_threshold_and_reciprocal_cubic_splitting PASSED [ 69%]
+channel_b/test_channel_b.py::test_routing_convergence_and_coherent_counterexample[1.733-0.78266-ww] PASSED [ 69%]
+channel_b/test_channel_b.py::test_routing_convergence_and_coherent_counterexample[2.095-1.01946-phiphi] PASSED [ 70%]
+channel_b/test_channel_b.py::test_angular_moments_from_amplitude[0.1918155-0.0-1.0] PASSED [ 71%]
+channel_b/test_channel_b.py::test_angular_moments_from_amplitude[0.4-2.0943951023931953-0.7] PASSED [ 72%]
+channel_b/test_channel_b.py::test_angular_moments_from_amplitude[0.33-0.8-0.3] PASSED [ 73%]
+channel_b/test_channel_b.py::test_polar_information_vs_independent_quadrature PASSED [ 73%]
+channel_b/test_channel_b.py::test_nonregular_joint_fit_not_clipped[-1.0] PASSED [ 74%]
+channel_b/test_channel_b.py::test_nonregular_joint_fit_not_clipped[1.0] PASSED [ 75%]
+channel_b/test_channel_b.py::test_unphysical_or_unidentified_fisher_input[0-0-1] PASSED [ 76%]
+channel_b/test_channel_b.py::test_unphysical_or_unidentified_fisher_input[1-0.5-0.5] PASSED [ 77%]
+channel_b/test_channel_b.py::test_unphysical_or_unidentified_fisher_input[0.5-1.1-1] PASSED [ 78%]
+channel_b/test_channel_b.py::test_unphysical_or_unidentified_fisher_input[0.5-0.5-0] PASSED [ 78%]
+channel_b/test_channel_b.py::test_unphysical_or_unidentified_fisher_input[0.5-0-1.1] PASSED [ 79%]
+channel_c/test_channel_c.py::test_fsi_is_invisible_to_moduli_but_not_to_phase PASSED [ 80%]
+channel_c/test_channel_c.py::test_blind_fit_has_no_fsi_direction_or_phase_prediction PASSED [ 81%]
+channel_c/test_channel_c.py::test_fsi_is_fitted_with_all_components PASSED [ 82%]
+channel_c/test_channel_c.py::test_fixed_score_uses_no_fitted_parameters_or_additive_qi PASSED [ 82%]
+channel_c/test_channel_c.py::test_matched_slice_and_dipole_domain PASSED [ 83%]
+channel_c/test_channel_c.py::test_zero_residue_has_no_exported_vertex_ratio PASSED [ 84%]
+channel_c/test_channel_c.py::test_input_grid_sorting_and_mismatched_records PASSED [ 85%]
+channel_c/test_channel_c.py::test_even_acceptance_can_change_separability PASSED [ 86%]
+channel_c/test_channel_c.py::test_nonfinite_crosscheck_fails_explicitly PASSED [ 86%]
+channel_c/test_channel_c.py::test_real_ratio_fit_selects_lower_interference_branch PASSED [ 87%]
+channel_c/test_channel_c.py::test_fit_fails_loudly_even_if_another_start_succeeds PASSED [ 88%]
+channel_c/test_channel_c.py::test_interior_separable_angles_and_zero_rate PASSED [ 89%]
+channel_c/test_channel_c.py::test_bell_window_scalar_vector_boundaries PASSED [ 90%]
+verification/test_calibration.py::test_finite_resolution_and_failed_toy PASSED [ 91%]
+verification/test_calibration.py::test_qi_clipping_does_not_change_raw_measurements PASSED [ 91%]
+verification/test_calibration.py::test_bootstrap_pipeline_reproducible_and_refits PASSED [ 92%]
+verification/test_calibration.py::test_failed_refit_aborts PASSED        [ 93%]
+verification/test_runner.py::test_comparison_checks_types_keys_counts_and_tolerances PASSED [ 94%]
+verification/test_runner.py::test_nonfinite_is_not_reference_data[NaN] PASSED [ 95%]
+verification/test_runner.py::test_nonfinite_is_not_reference_data[-Infinity] PASSED [ 95%]
+verification/test_runner.py::test_nonfinite_is_not_reference_data[Infinity] PASSED [ 96%]
+verification/test_runner.py::test_nonfinite_is_not_reference_data[1e500] PASSED [ 97%]
+verification/test_runner.py::test_check_products_are_scoped_to_selected_stages PASSED [ 98%]
+verification/test_runner.py::test_stale_outputs_cannot_mask_noop_stage PASSED [ 99%]
+verification/test_runner.py::test_broken_or_blank_png_is_not_a_figure PASSED [100%]
+
+============================= 123 passed in 7.01s ==============================
+<<< [qi_core_pytest] PASS in 7.21s
+
+>>> [verify_foundations] Running: <python3.12> -I <isolated_copy>/verification/verify_foundations.py
+========================================================================
+WEYL-HEISENBERG MAGIC M_2 PROPERTIES VERIFICATION
+========================================================================
+  [OK] dims=(2, 2): M_2(I/d)=-0.00e+00, M_2(|00>)=-0.00e+00, random mixed states all >= 0
+  [OK] dims=(3, 2): M_2(I/d)=4.44e-16, M_2(|00>)=-0.00e+00, random mixed states all >= 0
+  [OK] dims=(3, 3): M_2(I/d)=-0.00e+00, M_2(|00>)=-0.00e+00, random mixed states all >= 0
+========================================================================
+CHANNEL A FOUNDATIONS VERIFICATION
+========================================================================
+  [OK] 1/2- S-wave (L=0, S=1/2): H(-l1,-l2)/H(l1,l2) = -1 (matches P_X*P_V*P_B*(-1)^(J-sV-sB))
+  [OK] 1/2- D-wave (L=2, S=3/2): H(-l1,-l2)/H(l1,l2) = -1 (matches P_X*P_V*P_B*(-1)^(J-sV-sB))
+  [OK] 3/2- S-wave (L=0, S=3/2): H(-l1,-l2)/H(l1,l2) = 1 (matches P_X*P_V*P_B*(-1)^(J-sV-sB))
+  [OK] 3/2- D-wave (L=2, S=1/2): H(-l1,-l2)/H(l1,l2) = 1 (matches P_X*P_V*P_B*(-1)^(J-sV-sB))
+  [OK] 3/2- D-wave (L=2, S=3/2): H(-l1,-l2)/H(l1,l2) = 1 (matches P_X*P_V*P_B*(-1)^(J-sV-sB))
+  [OK] 1/2- pure S-wave x = 1/3, pure D-wave x = 2/3
+  [OK] Exact unpolarized 1/2- Negativity N(x) = sqrt(x)*sqrt(4 - 3*x)/2 - x/2
+       Max at x=1/3: N_S = 1/3; D-wave at x=2/3: N_D = -1/3 + sqrt(3)/3 = 0.244017
+  [OK] 23 accessible moments: local rank and branch checks in the spin-1/2 model:
+       - Rank 5/5 for generic P != 0 (resolves both sin(phi) and cos(phi))
+       - At P = 0: joint (Qxz x sy, Qyz x sx) extracts sin(phi), while cos(phi) vanishes (phi <-> pi - phi degenerate)
+       - Single-particle J/psi moments (Qxz x I, Qyz x I) extract sin(phi) ONLY when P_T != 0
+========================================================================
+CHANNEL B FOUNDATIONS VERIFICATION
+========================================================================
+  [OK] Exact reciprocal benchmarks (general m1, m2):
+       Molecule |H00/H++| = (M**2 - m1**2 - m2**2)/(2*m1*m2)
+       Glueball |H00/H++| = -2*m1*m2/(-M**2 + m1**2 + m2**2)
+  [OK] Exact CGLMP I_3(max ent) = 2.8729340512 == 4(2*sqrt(3)+3)/9 = 2.8729340512
+  [OK] Exact CGLMP I_3(Acin opt) = 2.9148542155 == 1+sqrt(11/3) = 2.9148542155 (gamma=0.792287)
+  [OK] S(rho_V) & N(rho) strictly blind to delta; fixed-basis M_2 varies with delta: min=0.0334, max=0.4702
+  [INFO] At f_L=0.85: I_3(b in |11>) = 1.466190, I_3(b in |00>) = 1.766251 (must maximize over permutations/LU!)
+========================================================================
+CHANNEL C FOUNDATIONS VERIFICATION
+========================================================================
+  [OK] Theta = pi/2 exact closed forms verified (completely independent of dphi):
+       C = |alpha|, N = |alpha|/2, m12 = 1 + alpha^2, M2 = -ln((1+alpha^4)/(1+alpha^2))
+  [OK] sgn(cos dPhi) symmetry verified on the sampled angle grid:
+       rho(pi - dPhi) = (sz x sz) rho(dPhi)^* (sz x sz)
+       => N, C, m12, DeltaTheta_Bell, M2 are invariant on this grid under dPhi <-> pi - dPhi!
+       => Only C_xz (and continuous form-factor phase branch across sqrt(s)) flips sign.
+========================================================================
+CROSS-CHECKING common/qi_observables.py
+========================================================================
+  [OK] Random-state cross-check passed for (2,2), (3,2), (3,3)
+  [OK] CGLMP operator, max-entangled, Acin optimal, and selected LU-search benchmarks verified
+  [OK] chsh_subspace_3x2 (x=0.3333): B_max=2.000000, B_pairs_max=2.000000, best_pair=(0, 2)
+  [OK] chsh_subspace_3x2 (x=0.6667): B_max=2.000000, B_pairs_max=2.000000, best_pair=(0, 2)
+  [OK] Both longitudinal S-wave adjacent-pair CHSH branches
+  [OK] Weyl-Heisenberg completeness, M_2 additivity, and qutrit Clifford invariance verified
+
+ALL INDEPENDENT FOUNDATIONAL CHECKS PASSED.
+<<< [verify_foundations] PASS in 2.06s
+
+>>> [channel_a_symbolic] Running: <python3.12> -I <isolated_copy>/channel_a/verify_symbolic_A.py
+========================================================================
+1. EXACT L-S <-> HELICITY TRANSFORMATION & JACOB-WICK PARITY SIGN
+========================================================================
+
+--- J^P = 1/2^-: eta_P = P_X P_V P_B (-1)^(J-s1-s2) = -1 ---
+Allowed (L, S) partial waves: [(0, 1/2), (2, 3/2)]
+Matrix M[(lam1, lam2), (L, S)] (unnormalized by sqrt(2) for positive-lam pair):
+  (+1,  1/2) [lam= 1/2]: [sqrt(3)/3, sqrt(6)/6]
+  (+0,  1/2) [lam=-1/2]: [sqrt(6)/6, -sqrt(3)/3]
+  (+0, -1/2) [lam= 1/2]: [-sqrt(6)/6, sqrt(3)/3]
+  (-1, -1/2) [lam=-1/2]: [-sqrt(3)/3, -sqrt(6)/6]
+  [VERIFIED] H_{-l1,-l2} = (-1) * H_{l1,l2} identically for all (L,S)!
+  Orthogonal transformation U from [(0, 1/2), (2, 3/2)] to [(1, 1/2), (0, 1/2)]:
+⎡√6   √3 ⎤
+⎢──   ── ⎥
+⎢3    3  ⎥
+⎢        ⎥
+⎢√3  -√6 ⎥
+⎢──  ────⎥
+⎣3    3  ⎦
+  [VERIFIED] U^T U = I (exact orthogonal transformation)!
+
+--- J^P = 3/2^-: eta_P = P_X P_V P_B (-1)^(J-s1-s2) = 1 ---
+Allowed (L, S) partial waves: [(2, 1/2), (0, 3/2), (2, 3/2)]
+Matrix M[(lam1, lam2), (L, S)] (unnormalized by sqrt(2) for positive-lam pair):
+  (+1,  1/2) [lam= 1/2]: [-sqrt(3)/3, sqrt(3)/6, -sqrt(3)/6]
+  (+1, -1/2) [lam= 3/2]: [0, 1/2, 1/2]
+  (+0,  1/2) [lam=-1/2]: [sqrt(6)/6, sqrt(6)/6, -sqrt(6)/6]
+  (+0, -1/2) [lam= 1/2]: [sqrt(6)/6, sqrt(6)/6, -sqrt(6)/6]
+  (-1,  1/2) [lam=-3/2]: [0, 1/2, 1/2]
+  (-1, -1/2) [lam=-1/2]: [-sqrt(3)/3, sqrt(3)/6, -sqrt(3)/6]
+  [VERIFIED] H_{-l1,-l2} = (+1) * H_{l1,l2} identically for all (L,S)!
+  Orthogonal transformation U from [(2, 1/2), (0, 3/2), (2, 3/2)] to [(1, -1/2), (1, 1/2), (0, 1/2)]:
+⎡      √2   √2 ⎤
+⎢ 0    ──   ── ⎥
+⎢      2    2  ⎥
+⎢              ⎥
+⎢-√6   √6  -√6 ⎥
+⎢────  ──  ────⎥
+⎢ 3    6    6  ⎥
+⎢              ⎥
+⎢ √3   √3  -√3 ⎥
+⎢ ──   ──  ────⎥
+⎣ 3    3    3  ⎦
+  [VERIFIED] U^T U = I (exact orthogonal transformation)!
+
+========================================================================
+2. EXACT 6x6 DENSITY MATRIX FOR J^P = 1/2^- AND LOCAL-UNITARY THEOREM
+========================================================================
+[VERIFIED] T^dagger T = I_2 (isometry)!
+[VERIFIED] Global purity Tr(rho_AB^2) = P_x**2/2 + P_y**2/2 + P_z**2/2 + 1/2 (independent of x, DeltaPhi!)
+[VERIFIED] (diag(1, e^{-i DeltaPhi}, 1) x I_2) rho_AB (...)^dag == rho_AB(DeltaPhi=0) for ALL (Px, Py, Pz)!
+  ==> THEOREM: ALL local-unitary-invariant observables (Negativity N, optimal subspace
+      CHSH B_max^sub, purity Tr(rho^2), entanglement entropy) are IDENTICALLY INDEPENDENT
+      of strong phase DeltaPhi for any single J=1/2 resonance, regardless of polarization P!
+
+Unpolarized partial-transpose eigenvalues (in terms of x):
+  1/2 - x/2  (mult 2)
+  -sqrt(x)*sqrt(4 - 3*x)/4 + x/4  (mult 2)
+  sqrt(x)*sqrt(4 - 3*x)/4 + x/4  (mult 2)
+[VERIFIED] Unpolarized Negativity N(x) = sqrt(x)*sqrt(4 - 3*x)/2 - x/2
+  N(1/3) [pure S-wave] = 1/3
+  N(2/3) [pure D-wave] = -1/3 + sqrt(3)/3 = 0.244017
+
+Longitudinally polarized (Px=Py=0, Pz!=0) partial-transpose eigenvalues:
+  -(P_z + 1)*(x - 1)/2  (mult 1)
+  -P_z*x/4 - sqrt(x)*sqrt(-3*P_z**2*x + 4*P_z**2 - 10*P_z*x + 8*P_z - 3*x + 4)/4 + x/4  (mult 1)
+  -P_z*x/4 + sqrt(x)*sqrt(-3*P_z**2*x + 4*P_z**2 - 10*P_z*x + 8*P_z - 3*x + 4)/4 + x/4  (mult 1)
+  P_z*x/4 - sqrt(x)*sqrt(-3*P_z**2*x + 4*P_z**2 + 10*P_z*x - 8*P_z - 3*x + 4)/4 + x/4  (mult 1)
+  P_z*x/4 + sqrt(x)*sqrt(-3*P_z**2*x + 4*P_z**2 + 10*P_z*x - 8*P_z - 3*x + 4)/4 + x/4  (mult 1)
+  (P_z - 1)*(x - 1)/2  (mult 1)
+[VERIFIED] Symmetric B-extension at P=0 (no CHSH violation after A-only filtering).
+
+========================================================================
+3. EXACT 4-BODY ANGULAR DISTRIBUTION W(Omega_psi, Omega_Lambda) & 23 MOMENTS
+========================================================================
+Wigner d^1(theta_psi) from exp(-i theta J_y):
+⎡cos(θₚₛᵢ)   1  -√2⋅sin(θₚₛᵢ)   1   cos(θₚₛᵢ) ⎤
+⎢───────── + ─  ──────────────  ─ - ───────── ⎥
+⎢    2       2        2         2       2     ⎥
+⎢                                             ⎥
+⎢√2⋅sin(θₚₛᵢ)                   -√2⋅sin(θₚₛᵢ) ⎥
+⎢────────────     cos(θₚₛᵢ)     ──────────────⎥
+⎢     2                               2       ⎥
+⎢                                             ⎥
+⎢1   cos(θₚₛᵢ)   √2⋅sin(θₚₛᵢ)   cos(θₚₛᵢ)   1 ⎥
+⎢─ - ─────────   ────────────   ───────── + ─ ⎥
+⎣2       2            2             2       2 ⎦
+[VERIFIED] J/psi -> l^+ l^- decay analyzer M_psi satisfies Tr(M_psi J_k) = 0 for k=x,y,z (100% blind to odd-rank vector polarization T^1_M)!
+[VERIFIED] Full 4-body angular distribution W(Omega_psi, Omega_Lambda) integrates to 1 (int M_psi = I_3, int M_Lam = I_2, Tr(rho_AB) = 1)!
+
+ALL 23 NONTRIVIAL MEASURABLE EVEN-RANK MOMENTS <f_psi(Omega_psi) * f_lam(Omega_Lambda)>:
+  (Notation: a = sqrt(1-x), s = sqrt(x), so a*s = sqrt(x*(1-x)))
+  <Y00 * nz>      = P_z*alpha_Lambda*(1 - 2*x)/3
+  <Y00 * nx>      = -P_x*alpha_Lambda*x/3
+  <Y00 * ny>      = P_y*alpha_Lambda*x/3
+  <P20 * 1>       = 1/10 - 3*x/10
+  <P20 * nz>      = P_z*alpha_Lambda*(x + 1)/30
+  <P20 * nx>      = P_x*alpha_Lambda*x/15
+  <P20 * ny>      = -P_y*alpha_Lambda*x/15
+  <P21c * 1>      = -sqrt(2)*P_y*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/5
+  <P21c * nz>     = sqrt(2)*P_x*alpha_Lambda*sqrt(x)*sqrt(1 - x)*cos(DeltaPhi)/15
+  <P21c * nx>     = -sqrt(2)*P_z*alpha_Lambda*sqrt(x)*sqrt(1 - x)*cos(DeltaPhi)/15
+  <P21c * ny>     = -sqrt(2)*alpha_Lambda*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/15
+  <P21s * 1>      = sqrt(2)*P_x*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/5
+  <P21s * nz>     = sqrt(2)*P_y*alpha_Lambda*sqrt(x)*sqrt(1 - x)*cos(DeltaPhi)/15
+  <P21s * nx>     = -sqrt(2)*alpha_Lambda*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/15
+  <P21s * ny>     = sqrt(2)*P_z*alpha_Lambda*sqrt(x)*sqrt(1 - x)*cos(DeltaPhi)/15
+  <P22c * 1>      = 0
+  <P22c * nz>     = 0
+  <P22c * nx>     = P_x*alpha_Lambda*(x - 1)/15
+  <P22c * ny>     = P_y*alpha_Lambda*(x - 1)/15
+  <P22s * 1>      = 0
+  <P22s * nz>     = 0
+  <P22s * nx>     = P_y*alpha_Lambda*(x - 1)/15
+  <P22s * ny>     = P_x*alpha_Lambda*(1 - x)/15
+[VERIFIED] Inversion: cos weight Px^2+Py^2+2 Pz^2; no phase at a*s=0, sine only at P=0.
+[VERIFIED] All 23 moments vanish for every unpolarized pure-S mixture weight w.
+
+Summary: 19 / 23 moments are non-zero for general 1/2^- polarization (Px, Py, Pz)!
+
+Moments containing sin(DeltaPhi):
+  <P21c * 1>      = -sqrt(2)*P_y*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/5   | at P=0: 0  | at P_T=0: 0
+  <P21c * ny>     = -sqrt(2)*alpha_Lambda*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/15   | at P=0: -sqrt(2)*alpha_Lambda*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/15  | at P_T=0: -sqrt(2)*alpha_Lambda*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/15
+  <P21s * 1>      = sqrt(2)*P_x*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/5   | at P=0: 0  | at P_T=0: 0
+  <P21s * nx>     = -sqrt(2)*alpha_Lambda*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/15   | at P=0: -sqrt(2)*alpha_Lambda*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/15  | at P_T=0: -sqrt(2)*alpha_Lambda*sqrt(x)*sqrt(1 - x)*sin(DeltaPhi)/15
+
+Moments containing cos(DeltaPhi):
+  <P21c * nz>     = sqrt(2)*P_x*alpha_Lambda*sqrt(x)*sqrt(1 - x)*cos(DeltaPhi)/15   | at P=0: 0
+  <P21c * nx>     = -sqrt(2)*P_z*alpha_Lambda*sqrt(x)*sqrt(1 - x)*cos(DeltaPhi)/15   | at P=0: 0
+  <P21s * nz>     = sqrt(2)*P_y*alpha_Lambda*sqrt(x)*sqrt(1 - x)*cos(DeltaPhi)/15   | at P=0: 0
+  <P21s * ny>     = sqrt(2)*P_z*alpha_Lambda*sqrt(x)*sqrt(1 - x)*cos(DeltaPhi)/15   | at P=0: 0
+
+========================================================================
+4. EXACT WEYL-HEISENBERG x PAULI MAGIC M_2(rho) DEPENDENCE ON (x, dPhi, P)
+========================================================================
+Unpolarized (P=0): sum|Tr(rho P)|^4 = 63*x**4/4 - 27*x**3 + 18*x**2 - 6*x + 9/4
+  exp(-M2) = S4 / (6 * Tr(rho^2)) = 21*x**4/4 - 9*x**3 + 6*x**2 - 2*x + 3/4
+  Depends on DeltaPhi at P=0? False
+    x = 1/3 (S-wave)   -> M_2(P=0) = 0.730888
+    x = 1/2            -> M_2(P=0) = 0.791587
+    x = 2/3 (D-wave)   -> M_2(P=0) = 0.790311
+
+Transversely polarized (x=1/3, P_T=1/2, P_L=0): exp(-M2) = 731/1620
+  Depends on DeltaPhi at P_T != 0? False
+    DeltaPhi = 0    -> M_2 = 0.795768
+    DeltaPhi = pi/4 -> M_2 = 0.795768
+    DeltaPhi = pi/3 -> M_2 = 0.795768
+    DeltaPhi = pi/2 -> M_2 = 0.795768
+    DeltaPhi = pi   -> M_2 = 0.795768
+<<< [channel_a_symbolic] PASS in 1.98s
+
+>>> [channel_a_run] Running: <python3.12> -I <isolated_copy>/channel_a/run_channel_a.py
+========================================================================
+PHYS-2026-001 CHANNEL A MASTER ANALYSIS: P_cs(4338)/P_cs(4459) -> J/psi Lambda
+========================================================================
+[1/7] Verifying triangle loop Cutkosky rules...
+Cutkosky verification for bare C0 at P_cs(4338) (Xi_c+ D- -> J/psi Lambda):
+  Numerical Im(C0) = -1.818194651137e-04
+  Cutkosky  Im(C0) = -1.818194653035e-04
+  Relative error   = 1.044e-09
+  Monopole (n=1, Lam=2.2): num=-7.0562536566e-05, Cutkosky=-7.0562536657e-05, rel_err=1.292e-09
+  Dipole   (n=2, Lam=2.2): num=-2.7385842139e-05, Cutkosky=-2.7385842184e-05, rel_err=1.655e-09
+[VERIFIED] Scalar Im(C0) passes the three benchmark Cutkosky checks.
+[2/7] Computing compact pentaquark 9j recoupling & recoil bands (H_A2/H_A3)...
+[3/7] Running relativistic triangle loop scans & 2504.07693 OBE benchmarks (H_A1)...
+[4/7] Running two-pole 3/2^- + 1/2^- dispersion & Xi_b^- alignment scans (H_A4)...
+[5/7] Running controlled polarization scans (P=0, P_T=0.5, P_L=0.5, |P| in [0,1])...
+[6/7] Computing local Fisher event scales and separate single-point moment toys...
+[7/7] Auditing pairwise uncertainty-band overlaps & generating 4 figures...
+
+========================================================================
+CHANNEL A COMPLETE in 14.6s! Wrote <isolated_copy>/channel_a/results_A.json and 4 figures in <isolated_copy>/channel_a/figures
+========================================================================
+
+KEY QUANTITATIVE SUMMARY:
+  P_cs(4338) H_A1 full Lam0 band: x in [0.3159 0.6169], N(P=0) in [0.2673 0.3333], dPhi in [-0.    4.74] deg
+  P_cs(4338) H_A2 compact band:   x in [0.3118 0.3893]
+  P_cs(4338) H_A3 hadro band:     x in [0.3333 0.3641]
+  P_cs(4338) Overlaps: H_A1 vs H_A2 (x)=True, (dPhi)=True; H_A2 vs H_A3 (x)=True
+  H_A4 pure S model: max |dN/dsqrt(s)| = 103.95 GeV^-1, min Tr(rho^2) = 0.1669
+    23 moments vs unpolarized 1/2: max difference 3/2=1.39e-17, mixtures=2.78e-17; no spin test from these moments alone.
+    Separate theta_X alignment model: constant N for pure 4S, varying N for OBE.
+  P_cs(4472) OBE 2504.07693 (+4D): x=0.2281, dPhi=+153.00 deg
+  Local Fisher scales, x=1/3 and dPhi=0:
+    sigma_x * sqrt(N) [P=0]: 1.4907
+    sigma_sin(dPhi)*sqrt(N): P=0 6.3415, PT=0.5 4.8881
+  Separate moment toys: x=0.3333, dPhi=0.25 rad, Px=0.5, 300 toys of N=5000
+    SD * sqrt(N): x 1.5113, sine joint 6.3439, sine single (known Px) 7.8205
+  Ideal local N_eff^{3sigma} estimates (not reach forecasts):
+    Pcs4338_HA1_softDipole022_vs_HA3_via_x                 : 471
+    Pcs4338_HA1_softDipole022_vs_HA3_via_phase_P0          : 95914
+    Pcs4338_HA1_softDipole022_vs_HA3_via_phase_PT05        : 56988
+    Pcs4338_HA1_hardDipole070_vs_HA3_via_x                 : 260237
+    Pcs4472_HA1_OBE_plus4D_vs_HA3_x_only                   : 1808
+    Pcs4472_HA1_OBE_plus4D_vs_HA3_phase_only_P0            : 1757
+    Pcs4472_HA1_OBE_plus4D_vs_HA3_phase_only_PT05          : 1044
+    Pcs4472_HA1_OBE_plus4D_vs_HA3_combined_P0              : 891
+    Pcs4472_HA1_OBE_plus4D_vs_HA3_combined_PT05            : 628
+    Pcs4472_HA1_OBE_minus4D_vs_HA3_x_only                  : 54
+<<< [channel_a_run] PASS in 14.94s
+
+>>> [channel_b_run] Running: <python3.12> -I <isolated_copy>/channel_b/run_channel_b.py
+[chan-b] Loading literature/data_B.json ...
+[chan-b] Hard kinematic guardrail verified: 2 m_phi = 2038.92 MeV > M_f0(1710) = 1733.00 MeV.
+[chan-b] Searching CGLMP settings for attainable lower bounds ...
+[chan-b] Verifying analytical theorems against common/qi_observables.py ...
+[chan-b] Running full parameter scans for H_B1..H_B4 on f_0(1710) -> omega omega ...
+[chan-b] Running full parameter scans for H_B1..H_B4 on f_0(2100) -> phi phi (PDG 2025) ...
+[chan-b] Computing BW/upper-tail averages & cross-flavor scaling Delta N_f ...
+[chan-b] Computing purity degradation & Bell-threshold p_crit ...
+[chan-b] Computing local Fisher diagnostics; no joint metric at pure nodes ...
+[chan-b] Wrote <isolated_copy>/channel_b/results_B.json
+[chan-b] Generating 5 figures in channel_b/figures/ ...
+
+================ CHANNEL B SUMMARY ================
+
+--- f0_1710_ww ---
+  H_B1 leading:    fL=0.1918, N=0.9609, S=1.0490, I3_fix=2.9023, I3_found=2.9023, M2=0.1016
+  H_B2 contact:    fL=0.5130, N=0.9504, S=1.0304, I3_fix=2.6065, I3_found=2.8419, M2=0.1268
+  H_B2 cont+tloop: fL=0.4479, N=0.9793, S=1.0704, I3_fix=2.7284, I3_found=2.8768, M2=0.0543, delta=-0.0037
+  H_B1 (scan_summary): fL=[0.117,0.246], N=[0.897,0.986], I3_fix=[2.784,2.915], M2=[0.037,0.285]
+  H_B2 (scan_summary): fL=[0.402,0.513], N=[0.950,0.992], I3_fix=[2.574,2.797], M2=[0.020,0.162]
+  H_B3 (tight_CCL_NR_summary): fL=[0.014,0.537], N=[0.661,1.000], I3_fix=[0.882,2.911], M2=[0.000,0.629]
+  H_B3 (full_GapB_summary): fL=[0.000,0.616], N=[0.503,1.000], I3_fix=[-0.561,2.914], M2=[0.002,0.693]
+  H_B4 (rate_cut_summary): fL=[0.082,0.737], N=[0.755,1.000], I3_fix=[1.965,2.915], M2=[0.000,0.446]
+  H_B4 (full_GapB_matching_summary): fL=[0.018,0.771], N=[0.681,1.000], I3_fix=[1.769,2.915], M2=[0.000,0.616]
+  Polar-only local 3-sigma scales: p=1: 44.92; p=0.7: 88.44
+  Joint metric: p=1: undefined: nonregular pure-signal node at |cos_delta|=1; p=0.7 (formal): 72.23
+
+--- f0_2100_phiphi ---
+  H_B1 leading:    fL=0.2881, N=0.9964, S=1.0939, I3_fix=2.9029, I3_found=2.9029, M2=0.0095
+  H_B2 contact:    fL=0.3819, N=0.9962, S=1.0934, I3_fix=2.8230, I3_found=2.8852, M2=0.0102
+  H_B2 cont+tloop: fL=0.3628, N=0.9986, S=1.0967, I3_fix=2.8446, I3_found=2.8823, M2=0.0039, delta=-0.0109
+  H_B1 (scan_summary): fL=[0.241,0.315], N=[0.984,0.999], I3_fix=[2.840,2.915], M2=[0.002,0.090]
+  H_B2 (scan_summary): fL=[0.354,0.382], N=[0.996,0.999], I3_fix=[2.791,2.854], M2=[0.002,0.046]
+  H_B3 (tight_CCL_NR_summary): fL=[0.007,0.951], N=[0.331,0.990], I3_fix=[-0.725,2.783], M2=[0.026,0.670]
+  H_B3 (full_GapB_summary): fL=[0.016,1.000], N=[0.013,1.000], I3_fix=[-0.725,2.913], M2=[0.000,0.669]
+  H_B4 (rate_cut_summary): fL=[0.258,0.426], N=[0.986,1.000], I3_fix=[2.763,2.913], M2=[0.000,0.036]
+  H_B4 (full_GapB_matching_summary): fL=[0.229,0.468], N=[0.972,1.000], I3_fix=[2.620,2.915], M2=[0.000,0.153]
+  Polar-only local 3-sigma scales: p=1: 564.71; p=0.7: 1082.93
+  Joint metric: p=1: undefined: nonregular pure-signal node at |cos_delta|=1; p=0.7 (formal): 893.61
+
+[chan-b] Done successfully!
+<<< [channel_b_run] PASS in 24.30s
+
+>>> [channel_c_run] Running: <python3.12> -I <isolated_copy>/channel_c/run_channel_c.py
+=== Channel C: angle-conditioned tomography ===
+[1/6] QI cross-checks passed (200 sampled triples, discrepancies < 1e-11)
+max_closed_form_vs_core_error {'N': '4.44e-16', 'C': '1.67e-15', 'm12': '1.33e-15', 'M2': '5.55e-16', 'purity': '2.22e-16'}
+max_theorem_C2_branch_diff {'rho_antiunitary': '8.89e-17', 'N': '4.44e-16', 'C': '2.00e-15', 'm12': '6.66e-16', 'M2': '3.33e-16', 'dTh_Bell': '9.33e-15'}
+max_theorem_C1_pi2_diff {'rho': '0.00e+00', 'N': '2.50e-16', 'C': '8.47e-16', 'm12': '4.44e-16', 'M2': '3.89e-16'}
+[2/6] Projected input MC, 10,000 draws per energy (not confidence intervals)
+Finite differences (MC means and SDs, GeV^-1): {'dC_pi2_dE_GeV_inv': {'mean': 7.148385220048425, 'std': 1.6510610981340081}, 'dN_pi2_dE_GeV_inv': {'mean': 3.5741926100242125, 'std': 0.8255305490670041}, 'dC_pi4_dE_GeV_inv': {'mean': 3.314440652211936, 'std': 1.135395256634939}, 'dN_pi4_dE_GeV_inv': {'mean': 1.5069332782348408, 'std': 0.44511075355991}}
+[3/6] Blind calibrations and 42-component fits
+Diagonal-error fit diagnostics only. Counts n-p are nominal, not calibrated dof.
+Chen is fixed (overlapping data, no parameter covariance); other fits are bounded local searches.
+Correlations unknown. QI distances reuse the same inputs; not extra tests or structural exclusions.
+Model                          |  n   p |   sigma   alpha   sinDP |    total | QI 2D distance^2 | active bounds (0-based)
+H_C1a_published_Chen_VMD       | 42   0 |    8.19   40.20  187.19 |   235.58 |           546.20 | []
+H_C1b_refit_VMD_cal29          | 29   9 |    7.24   26.04      -- |    33.28 |               -- | []
+H_C2_molecule_FSI_cal29        | 29  11 |   11.46   39.26      -- |    50.72 |               -- | [2]
+    c_FSI unidentified: absent from 29-component calibration; no phase prediction.
+H_C3b_complex_kR_cal29         | 29  10 |    7.33   25.88      -- |    33.20 |               -- | []
+H_C4_hadrocharm_cal29          | 29   9 |   37.80   77.69      -- |   115.48 |               -- | []
+H_C1b_refit_VMD_glo42          | 42   9 |   18.73   31.96    9.21 |    59.90 |            37.73 | []
+H_C2_molecule_FSI_glo42        | 42  12 |   14.29   42.41    7.21 |    63.91 |            47.85 | []
+H_C3b_complex_kR_glo42         | 42  10 |   17.23   31.24    7.39 |    55.86 |            36.10 | []
+H_C4_hadrocharm_glo42          | 42   9 |   24.82  142.51  126.19 |   293.52 |           255.05 | [8]
+H_C3_1res_tetra_glo42          | 42   9 |   71.60  123.70   54.76 |   250.06 |           181.42 | [1, 7]
+[4/6] Discrete real kappa_R profile, bounded nuisance refits
+[5/6] Plotting central curves and input propagation only
+[6/6] Saved <isolated_copy>/channel_c/results_C.json and 4 figures in <isolated_copy>/channel_c/figures.
+<<< [channel_c_run] PASS in 5.10s
+
+>>> [calibrate_c] Running: <python3.12> -I <isolated_copy>/verification/calibrate_channel_c.py
+fixed_published_VMD: 999 samples; raw tail=0, derived tail=0
+bounded_refit_VMD: 999 samples; raw tail=3, derived tail=35
+<<< [calibrate_c] PASS in 16.30s
+
+Comparing regenerated result JSONs against frozen reference JSONs...
+  [OK] channel_a/results_A.json: matches frozen reference within rtol=0.0001, atol=1e-06
+  [OK] channel_b/results_B.json: matches frozen reference within rtol=0.0001, atol=1e-06
+  [OK] channel_c/results_C.json: matches frozen reference within rtol=0.0001, atol=1e-06
+  [OK] verification/calibration_C.json: matches frozen reference within rtol=0.0001, atol=1e-06
+  [OK] 7 selected JSON files valid.
+  [OK] 13 selected PNG figures verified and decoded.
+
+Summary:
+  - qi_core_pytest      : PASS (  7.21s)
+  - verify_foundations  : PASS (  2.06s)
+  - channel_a_symbolic  : PASS (  1.98s)
+  - channel_a_run       : PASS ( 14.94s)
+  - channel_b_run       : PASS ( 24.30s)
+  - channel_c_run       : PASS (  5.10s)
+  - calibrate_c         : PASS ( 16.30s)
+
+ALL SELECTED STEPS PASSED in 72.07s.
+============================================================================
+
+[exited with code 0]

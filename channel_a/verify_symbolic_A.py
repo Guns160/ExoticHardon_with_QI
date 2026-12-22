@@ -11,9 +11,8 @@ Verifies:
 3. Exact 4-body joint angular distribution W(Omega_psi, Omega_Lambda) and all 23 measurable
    even-rank moments (L_V in {0, 2}, L_B in {0, 1}), plus exact closed-form tomographic
    inversion map for (x, dPhi, Px, Py, Pz).
-4. Exact Weyl-Heisenberg x Pauli Stabilizer Renyi Entropy Magic M_2(rho) dependence on
-   (x, dPhi, P_T, P_L).
-5. Exact 2x2 subspace projections for CHSH B_max^sub.
+4. Weyl-Heisenberg x Pauli M_2 at P=0 and a transverse benchmark.
+5. A symmetric extension excluding subspace CHSH violation at P=0.
 """
 
 import sympy as sp
@@ -169,6 +168,14 @@ def build_rho_half_minus():
         ev_x = simplify(ev.subs({a**2: 1 - x, s**2: x}))
         print(f"  {ev_x}  (mult {mult})")
 
+    # For P=0, append a copy of the qubit. The two conditional columns
+    # are psi_+ and -psi_-, with equal weight. Their (A,B,B') tensor is
+    # symmetric in B,B', so even an A-only filter leaves a B-extension.
+    extension = Matrix.hstack(psi_p, -psi_m).subs(eta, -1) / sqrt(2)
+    assert all(extension[2*i, 1] == extension[2*i+1, 0] for i in range(3))
+    assert simplify(extension * extension.H - rho_unpol) == sp.zeros(6)
+    print("[VERIFIED] Symmetric B-extension at P=0 (no CHSH violation after A-only filtering).")
+
     return rho_AB.subs(eta, -1), (x, a, s, dPhi, Px, Py, Pz)
 
 
@@ -282,6 +289,7 @@ def verify_tomography_23_moments(rho_AB, syms):
 
     print("\nALL 23 NONTRIVIAL MEASURABLE EVEN-RANK MOMENTS <f_psi(Omega_psi) * f_lam(Omega_Lambda)>:")
     print("  (Notation: a = sqrt(1-x), s = sqrt(x), so a*s = sqrt(x*(1-x)))")
+    moments = {}
     nonzero_moments = {}
     sin_dphi_moments = []
     cos_dphi_moments = []
@@ -293,6 +301,7 @@ def verify_tomography_23_moments(rho_AB, syms):
             val = sp.trace(rho_AB * op)
             val = simplify(trigsimp(expand(val.rewrite(sp.cos)).subs(sub_xs)))
             key = f"<{n1} * {n2}>"
+            moments[n1, n2] = val
             if val != 0:
                 nonzero_moments[key] = val
                 print(f"  {key:15s} = {val}")
@@ -303,6 +312,33 @@ def verify_tomography_23_moments(rho_AB, syms):
             else:
                 print(f"  {key:15s} = 0")
 
+    assert len(moments) == 23 and len(nonzero_moments) == 19
+    # Feed the integrated moments back into §4.3. Keep the interference
+    # factors explicit: there is no division by zero at a blind point.
+    m = moments
+    x_inv = simplify((1 - 10*m['P20', '1']) / 3)
+    px = simplify(15*(m['P20', 'nx'] - m['P22c', 'nx']) / alpha_L)
+    py = simplify(-15*(m['P20', 'ny'] + m['P22c', 'ny']) / alpha_L)
+    pz = simplify(30*m['P20', 'nz'] / (alpha_L*(1+x_inv)))
+    assert (x_inv, px, py, pz) == (x, Px, Py, Pz)
+    sin_num = -(m['P21c', 'ny'] + m['P21s', 'nx']) / 2
+    cos_num = px*m['P21c', 'nz'] + py*m['P21s', 'nz'] + pz*(m['P21s', 'ny'] - m['P21c', 'nx'])
+    scale = sqrt(2)*alpha_L*sqrt(x)*sqrt(1-x) / 15
+    assert simplify(sin_num - scale*sin(dPhi)) == 0
+    assert simplify(cos_num - scale*(Px**2 + Py**2 + 2*Pz**2)*cos(dPhi)) == 0
+    print("[VERIFIED] Inversion: cos weight Px^2+Py^2+2 Pz^2; no phase at a*s=0, sine only at P=0.")
+
+    # In the S-wave limit the two spin sectors are complementary projectors.
+    rho12 = rho_AB.subs({Px: 0, Py: 0, Pz: 0, dPhi: 0,
+                         a: sqrt(Rational(2, 3)), s: sqrt(Rational(1, 3))})
+    rho32 = (sp.eye(6) - 2*rho12) / 4
+    w = Symbol('w', real=True)
+    mixed = w*rho12 + (1-w)*rho32
+    for f, g in moments:
+        op = sp.kronecker_product(A_psi_mats[f], A_lam_mats[g])
+        assert simplify(sp.trace(mixed * op)) == 0, (f, g)
+    assert simplify(sp.trace(mixed**2) - w**2/2 - (1-w)**2/4) == 0
+    print("[VERIFIED] All 23 moments vanish for every unpolarized pure-S mixture weight w.")
     print(f"\nSummary: {len(nonzero_moments)} / 23 moments are non-zero for general 1/2^- polarization (Px, Py, Pz)!")
     print("\nMoments containing sin(DeltaPhi):")
     for k, v in sin_dphi_moments:
@@ -350,6 +386,9 @@ def verify_magic_M2(rho_AB, syms):
         S4_0 += expand(mod2**2)
     S4_0 = simplify(trigsimp(expand(S4_0.rewrite(sp.cos)).subs(sub_xs)))
     ratio_0 = simplify(S4_0 / (6 * Rational(1, 2)))
+    polynomial = Rational(21, 4)*x**4 - 9*x**3 + 6*x**2 - 2*x + Rational(3, 4)
+    assert simplify(ratio_0 - polynomial) == 0
+    assert -sp.diff(ratio_0, x).subs(x, Rational(1, 3)) / ratio_0.subs(x, Rational(1, 3)) == Rational(6, 13)
     print(f"Unpolarized (P=0): sum|Tr(rho P)|^4 = {S4_0}")
     print(f"  exp(-M2) = S4 / (6 * Tr(rho^2)) = {ratio_0}")
     print(f"  Depends on DeltaPhi at P=0? {ratio_0.has(dPhi)}")
@@ -367,6 +406,7 @@ def verify_magic_M2(rho_AB, syms):
     S4_pt = simplify(trigsimp(expand(S4_pt.rewrite(sp.cos))))
     pur_pt = simplify(sp.trace(rho_pt * rho_pt))
     ratio_pt = simplify(S4_pt / (6 * pur_pt))
+    assert simplify(ratio_pt - Rational(731, 1620)) == 0
     print(f"\nTransversely polarized (x=1/3, P_T=1/2, P_L=0): exp(-M2) = {ratio_pt}")
     print(f"  Depends on DeltaPhi at P_T != 0? {ratio_pt.has(dPhi)}")
     for phi_val, lbl in [(0, "0"), (pi / 4, "pi/4"), (pi / 3, "pi/3"), (pi / 2, "pi/2"), (pi, "pi")]:

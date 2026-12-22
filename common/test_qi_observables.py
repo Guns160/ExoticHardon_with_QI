@@ -150,6 +150,21 @@ def test_werner_states_exact_benchmarks(p):
     assert qi.purity(rho) == pytest.approx((1.0 + 3.0 * p ** 2) / 4.0, abs=1e-11)
 
 
+def test_concurrence_rank_two_bell_mixture():
+    # The original squared eigenproblem lost about 3e-9 at this point.
+    rho = 0.625 * _bell_2x2('phi+') + 0.375 * _bell_2x2('psi+')
+    assert qi.concurrence_2x2(rho) == pytest.approx(0.25, abs=1e-12)
+    local = np.kron(np.diag([1, np.exp(0.63j)]), qi.SIGMA_X)
+    rotated = local @ rho @ local.conj().T
+    assert qi.concurrence_2x2(rotated) == pytest.approx(0.25, abs=1e-12)
+
+
+def test_mixed_stabilizer_ensemble_is_not_a_faithfulness_test():
+    # A convex combination of two stabilizer states can have positive M2.
+    rho = np.diag([0.75, 0., 0.25, 0.])
+    assert qi.stabilizer_renyi_entropy_M2(rho, (2, 2)) == pytest.approx(np.log(20/17), abs=1e-13)
+
+
 def test_partial_transpose_symmetries():
     rng = np.random.default_rng(7)
     for dims in [(2, 2), (3, 2), (3, 3)]:
