@@ -1,0 +1,395 @@
+{
+  "channel": "F",
+  "title": "Spin-2 all-charm tetraquark candidates X(6600)/X(6900)/X(7100) -> J/psi J/psi & J/psi psi(2S) plus tensor glueball benchmark f_2(2340) -> phi phi (3 x 3 spin-2 two-qutrit tomography & QI)",
+  "extracted_at": "2026-12-23",
+  "extraction_method": "Direct verbatim extraction from arXiv LaTeX e-print source files (2506.07944v2, 2306.07164, 2602.02252v1, 2412.13455v2/v3, 1602.01523, 1001.3396, 1208.4018), HEPData record metadata (158584, 167853), JHUGenMELA source (mod_Graviton.F90, RooSpinTwo.cc), and vector-coordinate calibration of primary Mathematica/ROOT PDF figures where tabulated numbers were not printed in the text",
+  "pdg_reference_parameters": {
+    "source": "PDG 2024/2025 (Phys. Rev. D 110, 030001 (2024) and 2025 update) and values quoted in CMS 2506.07944, CMS 2602.02252, and BESIII 1602.01523",
+    "Jpsi": {
+      "mass_MeV": {"val": 3096.900, "err": 0.006},
+      "width_keV": {"val": 92.6, "err": 1.7},
+      "BF_mumu_percent": {"val": 5.961, "err": 0.033},
+      "cms_constraint_mass_MeV": 3096.9
+    },
+    "psi_2S": {
+      "mass_MeV": {"val": 3686.097, "err": 0.011},
+      "width_keV": {"val": 294.0, "err": 8.0},
+      "BF_Jpsi_X_percent": {"val": 61.5, "err": 0.7, "source_note": "Quoted verbatim in CMS 2602.02252 (BPH-24-003_temp.tex line 470)"}
+    },
+    "phi_1020": {
+      "mass_MeV": {"val": 1019.460, "err": 0.016},
+      "width_MeV": {"val": 4.249, "err": 0.013},
+      "BF_KpKm_percent_in_1602_01523": {"val": 48.9, "err": 0.5}
+    },
+    "thresholds_MeV": {
+      "Jpsi_Jpsi_exact": 6193.80,
+      "Jpsi_Jpsi_cms_quoted": 6194.0,
+      "Jpsi_psi2S_exact": 6783.00,
+      "Jpsi_psi2S_cms_quoted": 6783.0,
+      "phi_phi_exact": 2038.92
+    }
+  },
+  "papers": {
+    "2506.07944": {
+      "arxiv_id": "2506.07944v2",
+      "journal_ref": "Nature 648, 58-63 (2025)",
+      "doi": "10.1038/s41586-025-09711-7",
+      "hepdata_record": "158584",
+      "inspire_id": "ins2931712",
+      "hepdata_url": "https://www.hepdata.net/record/158584",
+      "source_url": "https://arxiv.org/abs/2506.07944",
+      "eprint_source_file": "BPH-24-002_temp.tex",
+      "collaboration": "CMS Collaboration",
+      "title": "Determination of the spin and parity of all-charm tetraquarks",
+      "data_sample": {
+        "years": "2016-2018 (LHC Run 2)",
+        "sqrt_s_TeV": 13.0,
+        "luminosity_fb_inv": 135.0,
+        "candidates_6p2_to_9p0_GeV": 8651,
+        "signal_fraction_quoted": "approximately a quarter (~2163) expected to correspond to the three X states (X(6600), X(6900), X(7100)); remainder mostly nonresonant di-J/psi background",
+        "background_subtracted_signal_6p2_to_8p0_GeV_Fig6": 1905.5,
+        "selection_summary": "At least 4 muons with pT > 2 GeV; J/psi -> mu+mu- candidates with pT > 3.5 GeV, common vertex + J/psi mass constraint; 2D binned template fit in 36 x 5 grid of (m_4mu, D_ij) over 6.2 < m_4mu < 8.0 GeV (0.05 GeV mass bins, 5 D_ij bins per mass slice); JHUGen v7.5.7 + Pythia 8.240 + GEANT4 + Combine v10.0.2."
+      },
+      "models_Table_1": [
+        {"JPC": "0-+", "model": "0^-", "contributing_amplitudes": "A_++ = -A_--"},
+        {"JPC": "0++", "model": "0_m^+", "contributing_amplitudes": "A_00 and A_++ = A_-- (a_1 contact term)"},
+        {"JPC": "0++", "model": "0_h^+", "contributing_amplitudes": "A_++ = A_-- and A_00 (a_2 field-strength term)"},
+        {"JPC": "1-+", "model": "1^-", "contributing_amplitudes": "A_+0 = -A_0+ = A_-0 = -A_0- (b_1 term)"},
+        {"JPC": "1++", "model": "1^+", "contributing_amplitudes": "A_+0 = -A_0+ = -A_-0 = A_0- (b_2 term)"},
+        {"JPC": "2-+", "model": "2_m^-", "contributing_amplitudes": "A_++ = -A_-- (g_8^(2) != 0; decay angles identical to 0^-)"},
+        {"JPC": "2-+", "model": "2_h^-", "contributing_amplitudes": "A_+0 = A_0+ = -A_-0 = -A_0- (g_10^(2) != 0; decay angles identical to 1^-)"},
+        {"JPC": "2++", "model": "2_m^+", "contributing_amplitudes": "A_+0 = A_0+ = A_-0 = A_0-, A_+- = A_-+, A_00, A_++ = A_-- (g_1^(2) = g_5^(2) != 0)"}
+      ],
+      "hypothesis_tests_Table_2_and_3": [
+        {
+          "alt_model": "0^-",
+          "JPC_alt": "0-+",
+          "obs_p_alt": 2.7e-13,
+          "obs_Z_alt": 7.2,
+          "exp_p_alt": 6.5e-14,
+          "exp_Z_alt": 7.4,
+          "obs_p_2mp": 0.42,
+          "obs_Z_2mp": 0.2,
+          "gaussian_extrapolated": true
+        },
+        {
+          "alt_model": "0_m^+",
+          "JPC_alt": "0++",
+          "obs_p_alt": 4.3e-5,
+          "obs_Z_alt": 3.9,
+          "exp_p_alt": 5.6e-9,
+          "exp_Z_alt": 5.7,
+          "obs_p_2mp": 0.072,
+          "obs_Z_2mp": 1.5,
+          "gaussian_extrapolated": false
+        },
+        {
+          "alt_model": "0_mix^+",
+          "JPC_alt": "0++",
+          "obs_p_alt": 1.4e-2,
+          "obs_Z_alt": 2.2,
+          "exp_p_alt": 8.4e-4,
+          "exp_Z_alt": 3.1,
+          "obs_p_2mp": 0.17,
+          "obs_Z_2mp": 1.0,
+          "gaussian_extrapolated": false,
+          "note": "Least-separated mixture among 11 fractional steps of (a_1, a_2) constructive/destructive interference"
+        },
+        {
+          "alt_model": "0_h^+",
+          "JPC_alt": "0++",
+          "obs_p_alt": 3.1e-9,
+          "obs_Z_alt": 5.8,
+          "exp_p_alt": 8.5e-5,
+          "exp_Z_alt": 3.8,
+          "obs_p_2mp": 0.90,
+          "obs_Z_2mp": -1.3,
+          "gaussian_extrapolated": true
+        },
+        {
+          "alt_model": "1^-",
+          "JPC_alt": "1-+",
+          "obs_p_alt": 8.0e-8,
+          "obs_Z_alt": 5.2,
+          "exp_p_alt": 6.4e-9,
+          "exp_Z_alt": 5.7,
+          "obs_p_2mp": 0.38,
+          "obs_Z_2mp": 0.3,
+          "gaussian_extrapolated": true
+        },
+        {
+          "alt_model": "1^+",
+          "JPC_alt": "1++",
+          "obs_p_alt": 4.7e-3,
+          "obs_Z_alt": 2.6,
+          "exp_p_alt": 2.7e-5,
+          "exp_Z_alt": 4.0,
+          "obs_p_2mp": 0.052,
+          "obs_Z_2mp": 1.6,
+          "gaussian_extrapolated": false
+        },
+        {
+          "alt_model": "2_m^-",
+          "JPC_alt": "2-+",
+          "obs_p_alt": 4.1e-12,
+          "obs_Z_alt": 6.8,
+          "exp_p_alt": 3.9e-14,
+          "exp_Z_alt": 7.5,
+          "obs_p_2mp": 0.28,
+          "obs_Z_2mp": 0.6,
+          "gaussian_extrapolated": true
+        },
+        {
+          "alt_model": "2_mix^-",
+          "JPC_alt": "2-+",
+          "obs_p_alt": 6.5e-4,
+          "obs_Z_alt": 3.2,
+          "exp_p_alt": 1.5e-4,
+          "exp_Z_alt": 3.6,
+          "obs_p_2mp": 0.31,
+          "obs_Z_2mp": 0.5,
+          "gaussian_extrapolated": false
+        },
+        {
+          "alt_model": "2_h^-",
+          "JPC_alt": "2-+",
+          "obs_p_alt": 2.2e-8,
+          "obs_Z_alt": 5.5,
+          "exp_p_alt": 6.3e-9,
+          "exp_Z_alt": 5.7,
+          "obs_p_2mp": 0.43,
+          "obs_Z_2mp": 0.2,
+          "gaussian_extrapolated": true
+        }
+      ],
+      "amplitude_fractions_at_6p9_GeV_audit": {
+        "0_m^+_text_quote": {"abs_A00_sq_percent": 52, "exact_analytic_percent": 52.34},
+        "0_h^+_text_quote": {"abs_A00_sq_percent": 19, "exact_analytic_percent": 18.54},
+        "2_m^+_text_quote_line_645": {
+          "abs_A00_sq_percent": 21,
+          "two_abs_App_sq_percent": 9,
+          "four_abs_Ap0_sq_percent": 47,
+          "two_abs_Apm_sq_percent": 23
+        },
+        "2_m^+_exact_JHUGen_Bolognesi_g1_eq_g5": {
+          "abs_A00_sq_percent": 12.43,
+          "two_abs_App_sq_percent": 4.95,
+          "four_abs_Ap0_sq_percent": 36.87,
+          "two_abs_Apm_sq_percent": 45.75,
+          "verification_note": "Verified identically to 15 digits across 4 independent checks: (1) direct Lorentz contraction of Proca t_{mu nu} T^{mu nu}, (2) Gao et al. 1001.3396 Eq. (35), (3) Bolognesi et al. 1208.4018 Eq. (20)-(24), and (4) JHUGenMELA mod_Graviton.F90 lines 307-312 & 910-921. Moreover, CMS Figure_006-b/c blue 2^+ MC curve is concave UP (alpha_theta1 > 0, matching exact g1=g5 giving alpha_theta1 = +0.0566), whereas the prose percentages (21, 9, 47, 23) would yield concave DOWN alpha_theta1 = -0.2318."
+        }
+      },
+      "figure_6a_Phi_acceptance_audit": {
+        "source": "Vector coordinates extracted from BPH-24-002 Figure_006-a.pdf (y-axis tick calibration residual 5.68e-14); 10 uniform bins across Phi in [-pi, pi], sum = 1905.5 candidates in 6.2 < m_4mu < 8.0 GeV",
+        "purpose": "Used strictly to quantify CMS detector acceptance modulation on MC templates — NOT for raw acceptance-blind data fitting",
+        "bin_centers_rad": [-2.8274, -2.1991, -1.5708, -0.9425, -0.3142, 0.3142, 0.9425, 1.5708, 2.1991, 2.8274],
+        "mc_templates_candidates_per_bin": {
+          "2_m^+": [227.03, 189.68, 164.59, 174.92, 196.54, 196.54, 174.92, 164.59, 189.68, 227.03],
+          "0^-": [174.09, 210.69, 214.15, 196.04, 157.78, 157.78, 196.04, 214.15, 210.69, 174.09],
+          "0_mix^+": [251.82, 179.84, 140.68, 164.69, 215.73, 215.73, 164.69, 140.68, 179.84, 251.82],
+          "1^+": [230.53, 189.62, 161.53, 173.54, 197.54, 197.54, 173.54, 161.53, 189.62, 230.53]
+        },
+        "fitted_fourier_coeffs_CMS_acc": {
+          "1^+": {"c_cosPhi": -0.0857, "c_cos2Phi": 0.1523, "ideal_4pi_c_cos2Phi": 0.0, "note": "Ideal 1^+ is strictly flat in Phi; the +15.2% cos(2Phi) and -8.6% cos(Phi) modulation is 100% CMS detector acceptance"},
+          "2_m^+": {"c_cosPhi": -0.0791, "c_cos2Phi": 0.1373, "ideal_4pi_c_cos2Phi": 0.0124, "note": "Detector acceptance amplifies cos(2Phi) by ~11x over ideal 2_m^+"},
+          "0_mix^+": {"c_cosPhi": -0.0907, "c_cos2Phi": 0.2752, "ideal_4pi_universal_upper_bound": 0.25, "note": "Acceptance pushes c_cos2Phi above the exact 4pi QM upper bound of 0.25"},
+          "0^-": {"c_cosPhi": -0.0506, "c_cos2Phi": -0.1498, "ideal_4pi_c_cos2Phi": -0.25}
+        }
+      },
+      "explicit_caveats_and_gaps": {
+        "Gap_F1_unpublished_2pp_amplitudes": "GENUINELY_UNPUBLISHED_GAP: CMS 2506.07944 tests ONLY ONE fixed spin-2 coupling realization (minimal graviton 2_m^+, g_1^(2)=g_5^(2)!=0) via pairwise 2D (m_4mu, D_ij) discriminants. It does NOT fit or publish the 4 independent complex 2++ -> J/psi J/psi helicity amplitudes (A_00, A_++, A_+0, A_+-), nor the 9x9 J/psi-J/psi spin density matrix, nor detector efficiency maps.",
+        "Gap_F2_common_JPC_and_production_pol": "Assumes identical J^PC and identical decay couplings across all three resonances X(6600), X(6900), X(7100); assumes unpolarized production nominally (J_z / J_z' varied only as systematics); J >= 3 with P=C=+1 is not excluded by angular distributions alone.",
+        "Gap_F3_acceptance_blind_Fig6": "Figure 6 displays 1D projections summed over 6.2-8.0 GeV with background subtracted, no systematic uncertainties, and CMS detector acceptance folded in. Fitting ideal 4pi expressions directly to Fig. 6 without efficiency maps is invalid."
+      }
+    },
+    "2306.07164": {
+      "arxiv_id": "2306.07164",
+      "journal_ref": "Phys. Rev. Lett. 132, 111901 (2024)",
+      "doi": "10.1103/PhysRevLett.132.111901",
+      "source_url": "https://arxiv.org/abs/2306.07164",
+      "eprint_source_file": "BPH-21-003_temp.tex",
+      "collaboration": "CMS Collaboration",
+      "title": "New Structures in the J/psi J/psi Mass Spectrum in Proton-Proton Collisions at sqrt(s) = 13 TeV",
+      "data_sample": "135 fb^-1 Run 2 (2016-2018), 8651 di-J/psi candidates in 6.2-9.0 GeV (full fit up to 15 GeV); background proportions over 6-15 GeV: 58% NRSPS, 25% DPS, 9% BW_0.",
+      "table_I_no_interference": {
+        "X6600": {"mass_MeV": {"val": 6552, "stat": 10, "syst": 12}, "width_MeV": {"val": 124, "stat_plus": 32, "stat_minus": 26, "syst": 33}, "yield": {"val": 470, "stat_plus": 120, "stat_minus": 110}, "local_sig_sigma": 6.5},
+        "X6900": {"mass_MeV": {"val": 6927, "stat": 9, "syst": 4}, "width_MeV": {"val": 122, "stat_plus": 24, "stat_minus": 21, "syst": 18}, "yield": {"val": 492, "stat_plus": 78, "stat_minus": 73}, "local_sig_sigma": 9.4},
+        "X7100": {"mass_MeV": {"val": 7287, "stat_plus": 20, "stat_minus": 18, "syst": 5}, "width_MeV": {"val": 95, "stat_plus": 59, "stat_minus": 40, "syst": 19}, "yield": {"val": 156, "stat_plus": 64, "stat_minus": 51}, "local_sig_sigma": 4.1}
+      },
+      "table_I_interference": {
+        "X6600": {"mass_MeV": {"val": 6638, "stat_plus": 43, "stat_minus": 38, "syst_plus": 16, "syst_minus": 31}, "width_MeV": {"val": 440, "stat_plus": 230, "stat_minus": 200, "syst_plus": 110, "syst_minus": 240}},
+        "X6900": {"mass_MeV": {"val": 6847, "stat_plus": 44, "stat_minus": 28, "syst_plus": 48, "syst_minus": 20}, "width_MeV": {"val": 191, "stat_plus": 66, "stat_minus": 49, "syst_plus": 25, "syst_minus": 17}},
+        "X7100": {"mass_MeV": {"val": 7134, "stat_plus": 48, "stat_minus": 25, "syst_plus": 41, "syst_minus": 15}, "width_MeV": {"val": 97, "stat_plus": 40, "stat_minus": 29, "syst_plus": 29, "syst_minus": 26}, "local_sig_sigma": 4.7, "global_sig_sigma": 3.4}
+      }
+    },
+    "2602.02252": {
+      "arxiv_id": "2602.02252v1",
+      "journal_ref": "CERN-EP-2025-248 (Submitted to Science Advances, Feb 2026)",
+      "hepdata_record": "167853",
+      "inspire_id": "ins3113723",
+      "hepdata_url": "https://www.hepdata.net/record/167853",
+      "source_url": "https://arxiv.org/abs/2602.02252",
+      "eprint_source_file": "BPH-24-003_temp.tex and supplemental_material.tex",
+      "collaboration": "CMS Collaboration",
+      "title": "Observation of a family of all-charm tetraquarks",
+      "data_sample": {
+        "run2_lumi_fb_inv": 135.0,
+        "run2_sqrt_s_TeV": 13.0,
+        "run3_lumi_fb_inv": 180.0,
+        "run3_sqrt_s_TeV": 13.6,
+        "total_lumi_fb_inv": 315.0,
+        "Jpsi_Jpsi_6_to_15_GeV_run2": {"val": 12622, "err": 165},
+        "Jpsi_Jpsi_6_to_15_GeV_run3": {"val": 31802, "err": 476},
+        "Jpsi_Jpsi_yield_ratio_to_run2": 3.6,
+        "Jpsi_psi2S_up_to_15_GeV_run23": {"val": 386, "err": 26},
+        "angular_analysis_status": "NOT_PERFORMED: 2602.02252 is strictly a 1D invariant-mass spectrum analysis; no angular or helicity analysis on the 315 fb^-1 Run 2+3 sample is published."
+      },
+      "Jpsi_Jpsi_run23_interference_Table_1": {
+        "X6600": {"mass_MeV": {"val": 6593, "stat_plus": 15, "stat_minus": 14, "syst": 25}, "width_MeV": {"val": 446, "stat_plus": 66, "stat_minus": 54, "syst": 87}, "significance_sigma": ">5"},
+        "X6900": {"mass_MeV": {"val": 6847, "stat": 10, "syst": 15}, "width_MeV": {"val": 135, "stat_plus": 16, "stat_minus": 14, "syst": 14}, "significance_sigma": ">5"},
+        "X7100": {"mass_MeV": {"val": 7173, "stat_plus": 9, "stat_minus": 10, "syst": 13}, "width_MeV": {"val": 73, "stat_plus": 18, "stat_minus": 15, "syst": 10}, "significance_sigma": 7.7},
+        "fit_quality_below_7p8_GeV": {"chi2": 52, "nbins": 65},
+        "fit_quality_full_range": {"chi2": 346, "ndof": 334, "free_params": 19},
+        "interference_dip_6750_sig_sigma": 9.7,
+        "interference_dip_7150_sig_sigma": 6.5
+      },
+      "Jpsi_Jpsi_run23_noninterference_Table_S1": {
+        "X6600": {"mass_MeV": {"val": 6540, "stat": 8}, "width_MeV": {"val": 142, "stat": 19}},
+        "X6900": {"mass_MeV": {"val": 6927, "stat": 6}, "width_MeV": {"val": 97, "stat": 13}},
+        "X7100": {"mass_MeV": {"val": 7247, "stat": 8}, "width_MeV": {"val": 37, "stat": 24}},
+        "fit_quality_below_7p8_GeV": {"chi2": 147, "nbins": 65}
+      },
+      "Jpsi_psi2S_run23_interference_Table_1": {
+        "X6900": {
+          "mass_MeV": {"val": 6876, "stat_plus": 46, "stat_minus": 29, "syst_plus": 111, "syst_minus": 112},
+          "width_MeV": {"val": 253, "stat_plus": 290, "stat_minus": 100, "syst_plus": 140, "syst_minus": 134},
+          "constrained_significance_sigma": 8.1
+        },
+        "X7100": {
+          "mass_MeV": {"val": 7169, "stat_plus": 26, "stat_minus": 52, "syst_plus": 80, "syst_minus": 72},
+          "width_MeV": {"val": 154, "stat_plus": 110, "stat_minus": 82, "syst_plus": 140, "syst_minus": 181},
+          "constrained_significance_sigma": 4.3
+        },
+        "interference_dip_sig_sigma": 2.5,
+        "fit_quality_below_9_GeV": {"chi2": 57, "nbins": 56},
+        "X6600_tail_alternative_chi2_nbins": {"chi2": 57, "nbins": 56}
+      },
+      "regge_and_width_patterns": {
+        "width_ratio_Gamma_nplus1_over_n": {"val": 0.37, "stat": 0.07, "p_value_stat_only": 0.075},
+        "Upsilon_3g_width_ratio_comparison": {"val": 0.41, "err": 0.02},
+        "projected_n1_mass_MeV_approx": 6240,
+        "projected_n5_mass_MeV": {"val": 7453, "err": 21, "observation_status": "not observed in J/psi J/psi (above Xi_cc Xi_cc_bar ~7240 MeV threshold)"}
+      }
+    },
+    "2412.13455": {
+      "arxiv_id_v2": "2412.13455v2",
+      "arxiv_id_v3": "2412.13455v3",
+      "authors": ["Kaiwen Chen", "Feng-Xiao Liu", "Qiang Zhao", "Xian-Hui Zhong", "Ruilin Zhu", "Bing-Song Zou"],
+      "title_v2": "Decoding spin-parity quantum numbers and decay widths of double J/psi exotic states (Nov 2025)",
+      "title_v3": "Helicity Amplitudes and Quantum Entanglement Analysis in Fully Charm Tetraquark Decays into Double Vector Charmonia or Charmed Mesons (Nov 2026)",
+      "source_url": "https://arxiv.org/abs/2412.13455",
+      "eprint_source_files": ["TetraquarkDecayfR1.tex (v2)", "TetraquarkDecayfRevise1121.tex (v3)"],
+      "model_I_QM_Table_I_and_II": [
+        {"config": "1^1S_0 (6-6bar)", "JPC": "0++", "mass_MeV": 6455, "Gamma_JpsiJpsi_MeV": 0.70, "xi_theta1": 0.24814, "c_Phi_v2plot": 0.05201, "fL_from_xi": 0.16791, "C_exact_0pp": 1.11859},
+        {"config": "1^1S_0 (3bar-3)", "JPC": "0++", "mass_MeV": 6550, "Gamma_JpsiJpsi_MeV": 1.78, "xi_theta1": 0.30240, "c_Phi_v2plot": 0.05427, "fL_from_xi": 0.13173, "C_exact_0pp": 1.10064},
+        {"config": "1^5S_2 (3bar-3)", "JPC": "2++", "mass_MeV": 6524, "Gamma_tot_TableI_MeV": 60.2},
+        {"config": "2^1S_0 (6-6bar, xi12)", "JPC": "0++", "mass_MeV": 6908, "Gamma_JpsiJpsi_MeV": 0.12, "xi_theta1": 0.47456, "c_Phi_v2plot": 0.06144, "fL_from_xi": 0.01696, "C_exact_0pp": 1.01640},
+        {"config": "2^1S_0 (3bar-3, xi12)", "JPC": "0++", "mass_MeV": 6957, "Gamma_JpsiJpsi_MeV": 4.66, "xi_theta1": 0.09829, "c_Phi_v2plot": 0.04576, "fL_from_xi": 0.26781, "C_exact_0pp": 1.14911},
+        {"config": "2^1S_0 (6-6bar, xi3)", "JPC": "0++", "mass_MeV": 7018, "Gamma_JpsiJpsi_MeV": 1.87, "xi_theta1": -0.01263, "c_Phi_v2plot": 0.04114, "fL_from_xi": 0.34175, "C_exact_0pp": 1.15461},
+        {"config": "2^1S_0 (3bar-3, xi3)", "JPC": "0++", "mass_MeV": 7185, "Gamma_JpsiJpsi_MeV": 0.48, "xi_theta1": -0.38253, "c_Phi_v2plot": 0.02573, "fL_from_xi": 0.58835, "C_exact_0pp": 1.06688},
+        {"config": "2^5S_2 (3bar-3, xi12)", "JPC": "2++", "mass_MeV": 6927, "Gamma_JpsiJpsi_MeV": 0.36, "Gamma_tot_TableI_MeV": 50.7, "xi_theta1": -0.00220, "c_Phi_v2plot": 0.01631, "C_Chen_pure_ansatz": 0.51755},
+        {"config": "2^5S_2 (3bar-3, xi3)", "JPC": "2++", "mass_MeV": 7032, "Gamma_JpsiJpsi_MeV": 7.12, "Gamma_tot_TableI_MeV": 692.9, "xi_theta1": -0.00194, "c_Phi_v2plot": 0.01635, "C_Chen_pure_ansatz": 0.51709}
+      ],
+      "model_II_DQM_v2_Table_I_and_plots": [
+        {"config": "2^1S_0 (3bar-3)", "JPC": "0++", "mass_MeV": 6468, "xi_theta1": -0.06070, "c_Phi_v2plot": 0.03914, "fL_from_xi": 0.37380, "C_exact_0pp": 1.15257},
+        {"config": "2^1S_0 (6-6bar)", "JPC": "0++", "mass_MeV": 6555, "xi_theta1": -0.08062, "c_Phi_v2plot": 0.03831, "fL_from_xi": 0.38708, "C_exact_0pp": 1.15094},
+        {"config": "3^1S_0 (3bar-3)", "JPC": "0++", "mass_MeV": 6795, "xi_theta1": -0.13699, "c_Phi_v2plot": 0.03596, "fL_from_xi": 0.42466, "C_exact_0pp": 1.14381},
+        {"config": "3^1S_0 (6-6bar)", "JPC": "0++", "mass_MeV": 6883, "xi_theta1": -0.15814, "c_Phi_v2plot": 0.03508, "fL_from_xi": 0.43876, "C_exact_0pp": 1.14017},
+        {"config": "4^1S_0 (3bar-3)", "JPC": "0++", "mass_MeV": 7066, "xi_theta1": -0.20277, "c_Phi_v2plot": 0.03322, "fL_from_xi": 0.46852, "C_exact_0pp": 1.13071},
+        {"config": "4^1S_0 (6-6bar)", "JPC": "0++", "mass_MeV": 7154, "xi_theta1": -0.22451, "c_Phi_v2plot": 0.03231, "fL_from_xi": 0.48301, "C_exact_0pp": 1.12522},
+        {"config": "2^5S_2 (3bar-3)", "JPC": "2++", "mass_MeV": 6566, "Gamma_tot_TableI_MeV": 136.3, "xi_theta1": -0.00220, "c_Phi_v2plot": 0.01631, "C_Chen_pure_ansatz": 0.86524},
+        {"config": "3^5S_2 (3bar-3)", "JPC": "2++", "mass_MeV": 6890, "Gamma_tot_TableI_MeV": 108.4, "xi_theta1": -0.00220, "c_Phi_v2plot": 0.01631, "C_Chen_pure_ansatz": 0.96602},
+        {"config": "4^5S_2 (3bar-3)", "JPC": "2++", "mass_MeV": 7160, "Gamma_tot_TableI_MeV": 73.8, "xi_theta1": -0.00220, "c_Phi_v2plot": 0.01631, "C_Chen_pure_ansatz": 1.00869}
+      ],
+      "v3_acceptance_blind_Fig6_fit_audit": {
+        "xi_fitted": {"val": 0.063, "err": 0.099, "chi2_dof": 0.44},
+        "beta_fitted": {"val": 0.174, "err": 0.060, "chi2_dof": 2.6},
+        "audit_flags": [
+          "CRITICAL_AUDIT_1 (Unphysical pure-state spin-2 density matrix): Eq. (694) of v3 (Sec. IV of v2) builds |Psi> = N^{-1/2} sum_{l1,l2} F^2_{l1,l2} |l1,l2> and applies the pure-state concurrence C = sqrt(2(1-Tr rho_A^2)) to unpolarized spin-2 decay. In reality, Wigner D-matrix orthogonality forces unpolarized/angle-averaged 2++ -> VV into a rank-5 block-diagonal mixed state (purity 1/5 for pure ^5S_2), NOT a pure state.",
+          "CRITICAL_AUDIT_2 (Factor-of-4 typo in 0++ azimuthal coefficient): Eq. (172) & (657) of v3 (Eq. (167) of v2) write +(1/8) sin^2(th1) sin^2(th2) cos(2Phi) h^{11}_{11} (giving beta_0 = |F_11|^2 / (8 N_0)), missing a factor of 4 relative to the exact Wigner-D result +(1/2) sin^2(th1) sin^2(th2) cos(2Phi) h^{11}_{11} (beta_0 = |F_11|^2 / (2 N_0), consistent with their own 2++ Delta_lam=0 sector). Also Eq. (665) has a typographical duplication writing |F_11|^2 twice instead of |F_11|^2 + |F_{1,-1}|^2.",
+          "CRITICAL_AUDIT_3 (Acceptance-blind Fig. 6 fit): Sec. III.C of v3 fits CMS Fig. 6a directly with ideal 4pi (1 + beta cos 2Phi)/(2pi), obtaining beta = 0.174 +/- 0.060 (chi2/dof = 2.6), which predominantly measures CMS detector acceptance (+0.137 to +0.152 in Fig. 6a MC templates) rather than the true 2_m^+/+^5S_2 physics signal (+0.0124 to +0.0167)."
+        ]
+      }
+    },
+    "1602.01523": {
+      "arxiv_id": "1602.01523",
+      "journal_ref": "Phys. Rev. D 93, 112011 (2016)",
+      "doi": "10.1103/PhysRevD.93.112011",
+      "source_url": "https://arxiv.org/abs/1602.01523",
+      "eprint_source_file": "gphiphi_draft.tex",
+      "collaboration": "BESIII Collaboration",
+      "title": "Observation of pseudoscalar and tensor resonances in J/psi -> gamma phi phi",
+      "data_sample": {
+        "N_Jpsi_1e6": {"val": 1310.6, "err": 10.5},
+        "total_gamma_phiphi_candidates": 58049,
+        "pwa_events_M_lt_2p7_GeV": 45852,
+        "non_phiphi_sideband_bkg_percent": 5.4,
+        "acceptance_coverage_percent_4pi": 93.0
+      },
+      "tensor_resonances_Table_I_and_II": [
+        {
+          "resonance": "f_2(2010)",
+          "JPC": "2++",
+          "mass_MeV": 2011.0,
+          "width_MeV": 202.0,
+          "mass_width_status": "fixed to PDG 2014",
+          "product_BF_1e_4": {"val": 0.35, "stat": 0.05, "syst_plus": 0.28, "syst_minus": 0.15},
+          "significance_sigma": 9.5,
+          "fit_fraction_percent": {"val": 5.9, "stat": 0.8}
+        },
+        {
+          "resonance": "f_2(2300)",
+          "JPC": "2++",
+          "mass_MeV": 2297.0,
+          "width_MeV": 149.0,
+          "mass_width_status": "fixed to PDG 2014",
+          "product_BF_1e_4": {"val": 0.44, "stat": 0.07, "syst_plus": 0.09, "syst_minus": 0.15},
+          "significance_sigma": 6.4,
+          "fit_fraction_percent": {"val": 8.8, "stat": 1.4}
+        },
+        {
+          "resonance": "f_2(2340)",
+          "JPC": "2++",
+          "mass_MeV": 2339.0,
+          "width_MeV": 319.0,
+          "mass_width_status": "fixed to PDG 2014",
+          "product_BF_1e_4": {"val": 1.91, "stat": 0.14, "syst_plus": 0.72, "syst_minus": 0.73},
+          "significance_sigma": 11.0,
+          "fit_fraction_percent": {"val": 38.4, "stat": 2.8},
+          "note": "Leading tensor glueball candidate in radiative J/psi -> gamma phi phi; strong destructive interference with f_2(2010) (-18.6 +/- 1.6 %) and f_2(2300) (-22.0 +/- 3.5 %)"
+        }
+      ],
+      "tensor_interference_fractions_percent_Table_II": {
+        "f2_2010_with_f2_2300": {"val": 6.0, "stat": 0.7},
+        "f2_2010_with_f2_2340": {"val": -18.6, "stat": 1.6},
+        "f2_2300_with_f2_2340": {"val": -22.0, "stat": 3.5}
+      },
+      "Delta_Ndof_per_2pp_state_Table_III": 12,
+      "missing_or_gap": {
+        "Gap_F4_f2_2340_helicity_amplitudes": "GENUINELY_UNPUBLISHED_GAP: BESIII 1602.01523 includes 6 complex partial-wave couplings (Delta Ndof = 12) per 2++ resonance in its GPUPWA covariant tensor fit of J/psi -> gamma phi phi, and reports a large fit fraction (38.4 +/- 2.8 %) and product BF (1.91 +/- 0.14 +0.72 -0.73) x 10^-4 for f_2(2340), but does NOT publish the 4 independent f_2(2340) -> phi phi decay helicity amplitudes, D/S ratios, or 9x9 phi-phi spin density matrix."
+      }
+    },
+    "1001.3396_and_1208.4018": {
+      "arxiv_ids": ["1001.3396", "1208.4018"],
+      "journal_refs": ["Phys. Rev. D 81, 075022 (2010)", "Phys. Rev. D 86, 095031 (2012)"],
+      "authors": ["Y. Gao", "A. V. Gritsan", "Z. Guo", "K. Melnikov", "M. Schulze", "N. V. Tran", "S. Bolognesi", "F. Caola"],
+      "exact_spin2_equal_mass_couplings": {
+        "c_from_g": "c_1 = 2 g_1 + 2 g_5 m_V^2 / s, c_2 = -g_1/2 + 2 g_4 s/Lambda^2 + ..., c_3 = -(g_2/2 + g_3 + 2 g_4) M^2/Lambda^2, c_4 = -g_1 - ... where s = (M^2 - 2 m_V^2)/2 = (M^2/4)(1 + beta^2)",
+        "2_m^+_definition": "g_1^(2) = g_5^(2) != 0 (minimal Proca/graviton coupling): A_+- : A_+0 : A_++ : A_00 = 1 : sqrt(1-beta^2)/sqrt(2) : (1-beta^2)/sqrt(6) : (2-beta^2)/sqrt(6)",
+        "contact_definition": "g_5^(2) != 0 only (X_{mu nu} V^mu V^nu): A_+- : A_+0 : A_++ : A_00 = 1 : gamma/sqrt(2) : 1/sqrt(6) : 2 gamma^2/sqrt(6), where gamma = M/(2 m_V) = 1/sqrt(1-beta^2)",
+        "field_strength_definition": "g_1^(2) != 0 only (t_{mu nu} f^{mu alpha} f^nu_alpha): A_+- : A_+0 : A_++ : A_00 = 1 : sqrt(1-beta^2)/(sqrt(2)(1+beta^2)) : (1-beta^2)/(sqrt(6)(1+beta^2)) : 2(1-beta^2)/(sqrt(6)(1+beta^2))",
+        "2_h^+_definition": "g_4^(2) != 0 only (t_{mu nu} qtilde^mu qtilde^nu f1 f2): A_+- = A_+0 = 0, A_00 / A_++ = -1/kappa (identical 3D decay distribution to 0_h^+)"
+      }
+    }
+  }
+}
