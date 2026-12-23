@@ -1,0 +1,342 @@
+{
+  "module": "calibration",
+  "title": "Experimental Full-Tomography Calibration Anchors: BESIII chi_{c0,1,2} -> phi phi (2301.12922v2 / JHEP 05 (2023) 069) and BESIII psi(3686) -> Lambda Lambdabar (2509.15276v2)",
+  "extracted_at": "2026-12-23",
+  "extraction_method": "Direct verbatim extraction from arXiv LaTeX e-print source files (2301.12922v2 draft_v9.2.tex, 2509.15276v2 main.tex + supplementary.pdf), Springer SCOAP3 published PDF JHEP 05 (2023) 069, INSPIRE-HEP metadata, and PDG 2025 mass_width_2025.txt",
+  "pdg_reference_parameters": {
+    "source": "https://pdg.lbl.gov/2025/mcdata/mass_width_2025.txt (PDG 2025)",
+    "phi_1020": {
+      "pdg_id": 333,
+      "mass_MeV": {"val": 1019.460, "err": 0.016},
+      "width_MeV": {"val": 4.249, "err": 0.013}
+    },
+    "J_psi_1S": {
+      "pdg_id": 443,
+      "mass_MeV": {"val": 3096.900, "err": 0.006},
+      "width_MeV": {"val": 0.0926, "err": 0.0017}
+    },
+    "chi_c0_1P": {
+      "pdg_id": 10441,
+      "mass_MeV": {"val": 3414.71, "err": 0.30},
+      "width_MeV": {"val": 10.9, "err": 0.6},
+      "note_2301_12922_PDG2020": "2301.12922 quoted PDG 2020 width 10.8 +/- 0.6 MeV and fitted free M=3415.42 MeV, Gamma=11.4 MeV."
+    },
+    "chi_c1_1P": {
+      "pdg_id": 20443,
+      "mass_MeV": {"val": 3510.67, "err": 0.05},
+      "width_MeV": {"val": 0.84, "err": 0.04}
+    },
+    "chi_c2_1P": {
+      "pdg_id": 445,
+      "mass_MeV": {"val": 3556.17, "err": 0.07},
+      "width_MeV": {"val": 1.97, "err": 0.09}
+    },
+    "psi_3686": {
+      "pdg_id": 100443,
+      "mass_MeV": {"val": 3686.097, "err": 0.011},
+      "width_MeV": {"val": 0.293, "err": 0.009}
+    },
+    "Lambda": {
+      "pdg_id": 3122,
+      "mass_MeV": {"val": 1115.683, "err": 0.006},
+      "alpha_minus_p_piminus": {"val": 0.748, "err": 0.008, "source": "PDG 2024/2025 summary S018"}
+    }
+  },
+  "papers": {
+    "2301.12922": {
+      "arxiv_id": "2301.12922v2",
+      "submitted_dates": {"v1": "2023-01-27", "v2": "2023-03-09"},
+      "journal_ref": "JHEP 05 (2023) 069",
+      "doi": "10.1007/JHEP05(2023)069",
+      "erratum": {
+        "journal_ref": "JHEP 12 (2024) 173",
+        "doi": "10.1007/JHEP12(2024)173",
+        "scope": "Publisher typesetting correction only (page 19 collaboration name); no numerical changes."
+      },
+      "source_url": "https://arxiv.org/abs/2301.12922",
+      "eprint_source_file": "draft_v9.2.tex",
+      "published_pdf_verified": "JHEP 05 (2023) 069 (SCOAP3 Open Access)",
+      "collaboration": "BESIII Collaboration",
+      "title": "Helicity amplitude analysis of chi_{cJ} -> phi phi",
+      "data_sample": {
+        "N_psi3686_millions_abstract_sec6": {"val": 447.9, "err": 2.3},
+        "N_psi3686_millions_table4": {"val": 447.9, "err": 2.9},
+        "N_obs": 8664,
+        "N_bkg_sideband": {"val": 166, "err": 13},
+        "yield_fractions_percent": {
+          "chi_c0": {"val": 31.79, "stat": 0.99},
+          "chi_c1": {"val": 17.99, "stat": 0.53},
+          "chi_c2": {"val": 49.98, "stat": 1.09}
+        },
+        "signal_yields_table4": {
+          "chi_c0": {"N": 2701, "stat": 84, "efficiency_percent": {"val": 29.73, "err": 0.10}},
+          "chi_c1": {"N": 1529, "stat": 45, "efficiency_percent": {"val": 34.09, "err": 0.10}},
+          "chi_c2": {"N": 4247, "stat": 93, "efficiency_percent": {"val": 32.60, "err": 0.10}}
+        }
+      },
+      "version_difference_note": "Helicity amplitude modulus ratios (Eqs. 4.14-4.16 and 6.2-6.5) and Table 1 theory predictions are 100% identical between arXiv:2301.12922v2 and published JHEP 05 (2023) 069. Only the derived branching fractions (Eq. 6.1, Tables 4-6) changed slightly between arXiv v2 (using PDG 2020 intermediate BFs) and published JHEP (updated to PDG 2022 intermediate BFs). Both sets are recorded verbatim below. Note also a minor typographical label in Table 6 of both versions where row 3 prints chi_{c1} instead of chi_{c2}.",
+      "table_1_theory_predictions": {
+        "definitions": {
+          "x": "|F^0_{1,1} / F^0_{0,0}| (chi_c0 -> phi phi, transverse over longitudinal)",
+          "omega_1": "|F^2_{0,1} / F^2_{0,0}| (chi_c2 -> phi phi)",
+          "omega_2": "|F^2_{1,-1} / F^2_{0,0}| (chi_c2 -> phi phi)",
+          "omega_4": "|F^2_{1,1} / F^2_{0,0}| (chi_c2 -> phi phi)"
+        },
+        "pQCD_Zhou_Ping_Zou_2005": {
+          "ref": "Phys. Lett. B 611 (2005) 123",
+          "x": {"val": 0.293, "err": 0.030},
+          "omega_1": {"val": 0.812, "err": 0.018},
+          "omega_2": {"val": 1.647, "err": 0.067},
+          "omega_4": {"val": 0.344, "err": 0.020}
+        },
+        "3P0_Chen_Ping_2013": {
+          "ref": "Phys. Rev. D 88 (2013) 034025",
+          "x": {"val": 0.515, "err": 0.029},
+          "omega_1": {"val": 1.399, "err": 0.580},
+          "omega_2": {"val": 0.971, "err": 0.275},
+          "omega_4": {"val": 0.406, "err": 0.017}
+        },
+        "DDbar_loop_Huang_et_al_2021": {
+          "ref": "Phys. Rev. D 103 (2021) 096006 (arXiv:2102.07104)",
+          "x": {"val": 0.359, "err": 0.019},
+          "omega_1": {"val": 1.285, "err": 0.017},
+          "omega_2": {"val": 5.110, "err": 0.057},
+          "omega_4": {"val": 0.465, "err": 0.002}
+        }
+      },
+      "branching_fractions_eq_6_1": {
+        "JHEP_05_2023_069_PDG2022": {
+          "unit": "1e-4",
+          "chi_c0_to_phiphi": {"val": 8.59, "stat": 0.27, "syst": 0.20, "rel_syst_percent": 2.3},
+          "chi_c1_to_phiphi": {"val": 4.26, "stat": 0.13, "syst": 0.15, "rel_syst_percent": 3.5},
+          "chi_c2_to_phiphi": {"val": 12.67, "stat": 0.28, "syst": 0.33, "rel_syst_percent": 2.6},
+          "intermediate_BFs_percent": {
+            "psi_to_gamma_chic0": {"val": 9.79, "err": 0.20},
+            "psi_to_gamma_chic1": {"val": 9.75, "err": 0.24},
+            "psi_to_gamma_chic2": {"val": 9.52, "err": 0.20},
+            "phi_to_KpKm": {"val": 49.1, "err": 0.5}
+          }
+        },
+        "arXiv_2301_12922v2_PDG2020": {
+          "unit": "1e-4",
+          "chi_c0_to_phiphi": {"val": 8.48, "stat": 0.26, "syst": 0.27, "rel_syst_percent": 3.2},
+          "chi_c1_to_phiphi": {"val": 4.36, "stat": 0.13, "syst": 0.18, "rel_syst_percent": 4.0},
+          "chi_c2_to_phiphi": {"val": 13.36, "stat": 0.29, "syst": 0.49, "rel_syst_percent": 3.7},
+          "intermediate_BFs_percent": {
+            "psi_to_gamma_chic0": {"val": 10.0, "err": 0.3},
+            "psi_to_gamma_chic1": {"val": 9.6, "err": 0.3},
+            "psi_to_gamma_chic2": {"val": 9.1, "err": 0.3},
+            "phi_to_KpKm": {"val": 48.9, "err": 0.5}
+          }
+        }
+      },
+      "helicity_amplitude_ratios": {
+        "chi_c0_eq_6_2": {
+          "x": {
+            "definition": "|F^0_{1,1}| / |F^0_{0,0}|",
+            "val": 0.299,
+            "stat": 0.003,
+            "syst": 0.019,
+            "rel_syst_percent_table5": 6.4
+          }
+        },
+        "chi_c1_eq_4_15_bose_test": {
+          "u_1": {
+            "definition": "|F^1_{1,0} / F^1_{0,1}|",
+            "val": 1.05,
+            "stat": 0.05,
+            "syst": null,
+            "bose_symmetry_expectation": 1.0
+          },
+          "u_2": {
+            "definition": "|F^1_{1,1} / F^1_{1,0}|",
+            "val": 0.07,
+            "stat": 0.04,
+            "syst": null,
+            "bose_symmetry_expectation": 0.0
+          },
+          "note": "Section 4.5 reports statistical uncertainties only for u_1 and u_2; Table 5 does not list systematic uncertainties for u_1, u_2. Under exact identical-boson Bose symmetry + parity, only (L,S)=(2,2) (^5D_1 / B_22) survives, fixing u_1 = 1, u_2 = 0 with zero free shape parameters."
+        },
+        "chi_c2_eqs_6_3_to_6_5": {
+          "omega_1": {
+            "definition": "|F^2_{0,1}| / |F^2_{0,0}|",
+            "val": 1.265,
+            "stat": 0.054,
+            "syst": 0.079,
+            "rel_syst_percent_table5": 6.2
+          },
+          "omega_2": {
+            "definition": "|F^2_{1,-1}| / |F^2_{0,0}|",
+            "val": 1.450,
+            "stat": 0.097,
+            "syst": 0.104,
+            "rel_syst_percent_table5": 7.1
+          },
+          "omega_4": {
+            "definition": "|F^2_{1,1}| / |F^2_{0,0}|",
+            "val": 0.808,
+            "stat": 0.051,
+            "syst": 0.009,
+            "rel_syst_percent_table5": 1.1
+          },
+          "reported_chi2_ndf_vs_models_sec6": {
+            "pQCD": 23.2,
+            "3P0": 23.8,
+            "DDbar_loop": 155.2
+          }
+        }
+      },
+      "missing_or_unpublished": {
+        "relative_phases": "NOT_PUBLISHED: 2301.12922v2 / JHEP 05 (2023) 069 fits complex L-S couplings g_{LS} internally (Sec. 4.4) but publishes ONLY modulus ratios (x, u_1, u_2, omega_1, omega_2, omega_4). Relative phases delta = arg(F^0_{0,0}/F^0_{1,1}) and delta_{1,2,4} for chi_{c2} are not tabulated.",
+        "covariance_matrix": "NOT_PUBLISHED: The MIGRAD covariance matrix among (omega_1, omega_2, omega_4) is not tabulated."
+      }
+    },
+    "2509.15276": {
+      "arxiv_id": "2509.15276v2",
+      "submitted_dates": {"v1": "2025-09-18", "v2": "2026-10-23"},
+      "journal_ref": "Science Bulletin (2026)",
+      "doi_comment_in_tex": "10.1016/j.scib.2026.04.059",
+      "source_url": "https://arxiv.org/abs/2509.15276",
+      "eprint_source_files": ["main.tex", "supplementary.pdf"],
+      "collaboration": "BESIII Collaboration",
+      "title": "First determination of the full spin density matrix in psi(3686) -> Lambda Lambdabar",
+      "v1_vs_v2_note": "v1 reported alpha_psi = 0.83 +/- 0.02 +/- 0.01, DeltaPhi = (21.0 +/- 3.7 +/- 0.8) deg without full spin density matrix or Bell test; v2 updated the fit to alpha_psi = 0.82 +/- 0.02 +/- 0.01, DeltaPhi = (20.6 +/- 3.6 +/- 0.6) deg and added full spin density matrix tomography (Tables S1-S4) and CHSH violation m_bar_12 = 1.266 +/- 0.078 +/- 0.049 (3.7 sigma).",
+      "data_sample": {
+        "N_psi3686_millions": {"val": 448.1, "err": 2.9},
+        "N_signal_candidates": 23560,
+        "N_bkg_non_LambdaLambdabar_sideband": {"val": 653, "err": 18},
+        "N_bkg_continuum_scaled": 60,
+        "peaking_bkg_fraction_percent": 0.3
+      },
+      "global_fit_parameters_sec5": {
+        "alpha_psi": {"val": 0.82, "stat": 0.02, "syst": 0.01, "syst_sec4_quadrature": 0.009},
+        "Delta_Phi_deg": {"val": 20.6, "stat": 3.6, "syst": 0.6, "syst_sec4_quadrature": 0.59},
+        "correlation_rho_alpha_DeltaPhi": 0.330,
+        "Py_max": {"val": 0.074, "stat": 0.013, "syst": 0.003, "significance_sigma": 6.3},
+        "m_bar_12": {
+          "val": 1.266,
+          "stat": 0.078,
+          "syst": 0.049,
+          "syst_10bin_without_binning": 0.042,
+          "significance_sigma": 3.7,
+          "lrt_t_data_10bins": 12.306
+        },
+        "m_bar_12_binning_checks": {
+          "8_bins": {"val": 1.240, "stat": 0.078, "syst": 0.041, "significance_sigma": 4.1},
+          "12_bins": {"val": 1.250, "stat": 0.077, "syst": 0.042, "significance_sigma": 4.1}
+        },
+        "Jpsi_reference_quoted_sec5": {
+          "alpha_Jpsi": {"val": 0.461, "stat": 0.006, "syst": 0.007}
+        }
+      },
+      "systematic_breakdown_sec4": {
+        "MC_efficiency_correction": {"alpha_psi": 0.005, "Delta_Phi_deg": 0.23},
+        "decay_length_ratio": {"alpha_psi": 0.000, "Delta_Phi_deg": 0.06},
+        "kinematic_fit": {"alpha_psi": 0.003, "Delta_Phi_deg": 0.17},
+        "signal_mass_window": {"alpha_psi": 0.000, "Delta_Phi_deg": 0.06},
+        "fit_method": {"alpha_psi": 0.003, "Delta_Phi_deg": 0.17},
+        "fixed_alpha_Lambda_Lambdabar": {"alpha_psi": 0.005, "Delta_Phi_deg": 0.34},
+        "cos_theta_fit_range": {"alpha_psi": 0.001, "Delta_Phi_deg": 0.06},
+        "sideband_regions": {"alpha_psi": 0.001, "Delta_Phi_deg_upper": 0.01},
+        "continuum_contribution": {"alpha_psi": 0.002, "Delta_Phi_deg": 0.34},
+        "total_quadrature": {"alpha_psi": 0.009, "Delta_Phi_deg": 0.59}
+      },
+      "table_1_covariant_LS_parameters": {
+        "psi3686_to_Lambda_Lambdabar": {
+          "gD_over_gS_GeV_inv2": {"val": 0.108, "stat": 0.004, "syst": 0.002},
+          "delta_rad": {"val": -0.203, "stat": 0.034, "syst": 0.009},
+          "Gamma_S_over_Gamma_tot_percent": {"val": 83.7, "stat": 1.0, "syst": 0.4},
+          "r_eff_fm": {"val": 0.0438, "stat": 0.0026, "syst": 0.0011}
+        },
+        "Jpsi_to_Lambda_Lambdabar": {
+          "gD_over_gS_GeV_inv2": {"val": 0.180, "tot": 0.005},
+          "delta_rad": {"val": -0.804, "tot": 0.024},
+          "Gamma_S_over_Gamma_tot_percent": {"val": 86.7, "tot": 0.6},
+          "r_eff_fm": {"val": 0.0488, "tot": 0.0021}
+        },
+        "psi3770_to_Lambda_Lambdabar": {
+          "gD_over_gS_GeV_inv2": {"val": 0.145, "stat": 0.130, "syst": 0.006},
+          "delta_rad": {"val": -0.416, "stat": 0.447, "syst": 0.032},
+          "Gamma_S_over_Gamma_tot_percent": {"val": 71.3, "stat": 29.5, "syst": 1.6},
+          "r_eff_fm": {"val": 0.0740, "stat": 0.0759, "syst": 0.0040}
+        },
+        "psi3686_to_Sigma0_Sigma0bar": {
+          "gD_over_gS_GeV_inv2": {"val": 0.123, "stat": 0.008, "syst": 0.006},
+          "delta_rad": {"val": -0.28, "stat": 0.07, "syst": 0.04},
+          "Gamma_S_over_Gamma_tot_percent": {"val": 82.7, "stat": 1.9, "syst": 1.4},
+          "r_eff_fm": {"val": 0.049, "stat": 0.005, "syst": 0.004}
+        },
+        "Jpsi_to_Sigma0_Sigma0bar": {
+          "gD_over_gS_GeV_inv2": {"val": 0.1217, "stat": 0.0015, "syst": 0.0028},
+          "delta_rad": {"val": 2.947, "stat": 0.017, "syst": 0.012},
+          "Gamma_S_over_Gamma_tot_percent": {"val": 95.23, "stat": 0.11, "syst": 0.21},
+          "r_eff_fm": {"val": 0.0191, "stat": 0.0005, "syst": 0.0008}
+        }
+      },
+      "fig3_and_figS1_chi2_over_nbin": {
+        "yield_cosTheta": 1.28,
+        "Py": 0.79,
+        "Cxx": 0.95,
+        "Cyy": 2.11,
+        "Czz": 1.93,
+        "Cxz": 1.87,
+        "m12_10bins": 1.10,
+        "concurrence_10bins": 1.74,
+        "m12_8bins": 1.72,
+        "m12_12bins": 1.73
+      },
+      "conventions_and_sign_audit": {
+        "frame_relation": "main.tex Fig. 1 and Eq. (2) use the Perotti helicity frame for Lambdabar (x2=+x1, y2=-y1, z2=-z1, related to the common-axis CM frame of channel_c by the local unitary I (x) sigma_x). Under I (x) sigma_x, C_yy^Per = -C_yy^com = +alpha_psi sin^2(theta)/I_0 > 0, C_zz^Per = -C_zz^com = -(alpha_psi + cos^2(theta))/I_0 < 0, C_xz^Per = -C_zx^Per, and P_y^(2) = -P_y^(1). Table S1 and Fig. S1 measure and tabulate the Perotti-frame coefficients (C_yy > 0, C_zz < 0).",
+        "prose_vs_table_sign_note": "main.tex Eq. (4) prints the common-axis signs (C_yy = -alpha_psi sin^2/I_0, C_zz = +(alpha_psi+cos^2)/I_0, C_xz = C_zx), and main.tex Eqs. (6)-(7) / Supp Eqs. (1)-(3) write the common-axis (symmetric C_xz = C_zx) formulas for m_12 and C. Applying Supp Eqs. (1)-(3) directly to Table S1 reproduces every central value in Table S2 to 0.000 (all 3 decimals) and yields m_bar_12 = 1.266 +/- 0.078 +/- 0.042 (10 bins). For the exact theoretical state rho(alpha_psi=0.82, DeltaPhi=20.6 deg), m_12 is algebraically identical in both conventions (since u_- >= C_yy^2 everywhere for alpha_psi > 0), while exact Perotti-frame SVD / Wootters evaluation on noisy Table S1 bins is cross-checked separately in run_calibration.py."
+      },
+      "table_S1_10bins_Py_Cij": [
+        {"cos_theta_bin": [-1.0, -0.8], "Py": {"val": -0.109, "stat": 0.051, "syst": 0.008}, "Cxx": {"val": 0.063, "stat": 0.260, "syst": 0.051}, "Cyy": {"val": 0.269, "stat": 0.147, "syst": 0.011}, "Czz": {"val": -1.222, "stat": 0.189, "syst": 0.019}, "Cxz": {"val": -0.032, "stat": 0.157, "syst": 0.046}},
+        {"cos_theta_bin": [-0.8, -0.6], "Py": {"val": -0.062, "stat": 0.028, "syst": 0.003}, "Cxx": {"val": 0.237, "stat": 0.111, "syst": 0.020}, "Cyy": {"val": 0.305, "stat": 0.085, "syst": 0.020}, "Czz": {"val": -1.066, "stat": 0.105, "syst": 0.016}, "Cxz": {"val": -0.358, "stat": 0.078, "syst": 0.012}},
+        {"cos_theta_bin": [-0.6, -0.4], "Py": {"val": -0.082, "stat": 0.028, "syst": 0.003}, "Cxx": {"val": 0.545, "stat": 0.099, "syst": 0.009}, "Cyy": {"val": 0.384, "stat": 0.087, "syst": 0.012}, "Czz": {"val": -1.097, "stat": 0.110, "syst": 0.031}, "Cxz": {"val": -0.075, "stat": 0.077, "syst": 0.006}},
+        {"cos_theta_bin": [-0.4, -0.2], "Py": {"val": -0.089, "stat": 0.028, "syst": 0.006}, "Cxx": {"val": 0.832, "stat": 0.099, "syst": 0.011}, "Cyy": {"val": 0.601, "stat": 0.090, "syst": 0.010}, "Czz": {"val": -0.648, "stat": 0.117, "syst": 0.016}, "Cxz": {"val": -0.262, "stat": 0.077, "syst": 0.012}},
+        {"cos_theta_bin": [-0.2,  0.0], "Py": {"val": -0.017, "stat": 0.029, "syst": 0.003}, "Cxx": {"val": 0.930, "stat": 0.098, "syst": 0.010}, "Cyy": {"val": 0.738, "stat": 0.095, "syst": 0.014}, "Czz": {"val": -0.688, "stat": 0.120, "syst": 0.010}, "Cxz": {"val": -0.220, "stat": 0.077, "syst": 0.007}},
+        {"cos_theta_bin": [ 0.0,  0.2], "Py": {"val":  0.050, "stat": 0.029, "syst": 0.003}, "Cxx": {"val": 0.968, "stat": 0.097, "syst": 0.013}, "Cyy": {"val": 0.481, "stat": 0.092, "syst": 0.013}, "Czz": {"val": -0.577, "stat": 0.116, "syst": 0.009}, "Cxz": {"val":  0.157, "stat": 0.075, "syst": 0.013}},
+        {"cos_theta_bin": [ 0.2,  0.4], "Py": {"val":  0.037, "stat": 0.027, "syst": 0.002}, "Cxx": {"val": 0.881, "stat": 0.096, "syst": 0.018}, "Cyy": {"val": 0.627, "stat": 0.087, "syst": 0.009}, "Czz": {"val": -0.956, "stat": 0.111, "syst": 0.016}, "Cxz": {"val":  0.044, "stat": 0.072, "syst": 0.009}},
+        {"cos_theta_bin": [ 0.4,  0.6], "Py": {"val":  0.049, "stat": 0.027, "syst": 0.003}, "Cxx": {"val": 0.551, "stat": 0.099, "syst": 0.015}, "Cyy": {"val": 0.389, "stat": 0.086, "syst": 0.005}, "Czz": {"val": -0.896, "stat": 0.109, "syst": 0.018}, "Cxz": {"val":  0.178, "stat": 0.072, "syst": 0.007}},
+        {"cos_theta_bin": [ 0.6,  0.8], "Py": {"val":  0.056, "stat": 0.027, "syst": 0.002}, "Cxx": {"val": 0.328, "stat": 0.110, "syst": 0.013}, "Cyy": {"val": 0.236, "stat": 0.083, "syst": 0.013}, "Czz": {"val": -0.741, "stat": 0.109, "syst": 0.026}, "Cxz": {"val":  0.244, "stat": 0.077, "syst": 0.009}},
+        {"cos_theta_bin": [ 0.8,  1.0], "Py": {"val":  0.129, "stat": 0.050, "syst": 0.008}, "Cxx": {"val": 0.298, "stat": 0.248, "syst": 0.069}, "Cyy": {"val": 0.086, "stat": 0.143, "syst": 0.063}, "Czz": {"val": -0.955, "stat": 0.214, "syst": 0.070}, "Cxz": {"val":  0.197, "stat": 0.165, "syst": 0.042}}
+      ],
+      "table_S2_10bins_m12_concurrence": [
+        {"cos_theta_bin": [-1.0, -0.8], "m12": {"val": 1.568, "stat": 0.472, "syst": 0.047}, "concurrence": {"val": 0.278, "stat": 0.180, "syst": 0.028}},
+        {"cos_theta_bin": [-0.8, -0.6], "m12": {"val": 1.449, "stat": 0.231, "syst": 0.038}, "concurrence": {"val": 0.396, "stat": 0.080, "syst": 0.014}},
+        {"cos_theta_bin": [-0.6, -0.4], "m12": {"val": 1.512, "stat": 0.266, "syst": 0.069}, "concurrence": {"val": 0.516, "stat": 0.085, "syst": 0.017}},
+        {"cos_theta_bin": [-0.4, -0.2], "m12": {"val": 1.249, "stat": 0.232, "syst": 0.030}, "concurrence": {"val": 0.586, "stat": 0.086, "syst": 0.011}},
+        {"cos_theta_bin": [-0.2,  0.0], "m12": {"val": 1.465, "stat": 0.232, "syst": 0.028}, "concurrence": {"val": 0.707, "stat": 0.089, "syst": 0.010}},
+        {"cos_theta_bin": [ 0.0,  0.2], "m12": {"val": 1.319, "stat": 0.230, "syst": 0.028}, "concurrence": {"val": 0.529, "stat": 0.087, "syst": 0.010}},
+        {"cos_theta_bin": [ 0.2,  0.4], "m12": {"val": 1.694, "stat": 0.267, "syst": 0.044}, "concurrence": {"val": 0.733, "stat": 0.083, "syst": 0.013}},
+        {"cos_theta_bin": [ 0.4,  0.6], "m12": {"val": 1.170, "stat": 0.220, "syst": 0.037}, "concurrence": {"val": 0.440, "stat": 0.082, "syst": 0.012}},
+        {"cos_theta_bin": [ 0.6,  0.8], "m12": {"val": 0.776, "stat": 0.177, "syst": 0.040}, "concurrence": {"val": 0.206, "stat": 0.081, "syst": 0.015}},
+        {"cos_theta_bin": [ 0.8,  1.0], "m12": {"val": 1.078, "stat": 0.440, "syst": 0.144}, "concurrence": {"val": 0.200, "stat": 0.174, "syst": 0.058}}
+      ],
+      "table_S3_8bins_m12": [
+        {"cos_theta_bin": [-1.0, -0.75], "m12": {"val": 1.335, "stat": 0.312, "syst": 0.063}},
+        {"cos_theta_bin": [-0.75, -0.5], "m12": {"val": 1.583, "stat": 0.225, "syst": 0.058}},
+        {"cos_theta_bin": [-0.5, -0.25], "m12": {"val": 1.125, "stat": 0.203, "syst": 0.028}},
+        {"cos_theta_bin": [-0.25,  0.0], "m12": {"val": 1.588, "stat": 0.233, "syst": 0.032}},
+        {"cos_theta_bin": [ 0.0,  0.25], "m12": {"val": 1.587, "stat": 0.221, "syst": 0.033}},
+        {"cos_theta_bin": [ 0.25,  0.5], "m12": {"val": 1.623, "stat": 0.232, "syst": 0.038}},
+        {"cos_theta_bin": [ 0.5,  0.75], "m12": {"val": 0.748, "stat": 0.155, "syst": 0.032}},
+        {"cos_theta_bin": [ 0.75,  1.0], "m12": {"val": 0.848, "stat": 0.278, "syst": 0.084}}
+      ],
+      "table_S4_12bins_m12": [
+        {"cos_theta_bin": [-1.0, -0.8333333333333334], "m12": {"val": 1.580, "stat": 0.665, "syst": 0.106}},
+        {"cos_theta_bin": [-0.8333333333333334, -0.6666666666666666], "m12": {"val": 1.196, "stat": 0.244, "syst": 0.054}},
+        {"cos_theta_bin": [-0.6666666666666666, -0.5], "m12": {"val": 1.866, "stat": 0.301, "syst": 0.088}},
+        {"cos_theta_bin": [-0.5, -0.3333333333333333], "m12": {"val": 1.042, "stat": 0.236, "syst": 0.022}},
+        {"cos_theta_bin": [-0.3333333333333333, -0.16666666666666666], "m12": {"val": 1.785, "stat": 0.296, "syst": 0.041}},
+        {"cos_theta_bin": [-0.16666666666666666, 0.0], "m12": {"val": 1.402, "stat": 0.249, "syst": 0.032}},
+        {"cos_theta_bin": [0.0, 0.16666666666666666], "m12": {"val": 1.396, "stat": 0.263, "syst": 0.030}},
+        {"cos_theta_bin": [0.16666666666666666, 0.3333333333333333], "m12": {"val": 1.832, "stat": 0.295, "syst": 0.041}},
+        {"cos_theta_bin": [0.3333333333333333, 0.5], "m12": {"val": 1.538, "stat": 0.276, "syst": 0.042}},
+        {"cos_theta_bin": [0.5, 0.6666666666666666], "m12": {"val": 0.694, "stat": 0.186, "syst": 0.024}},
+        {"cos_theta_bin": [0.6666666666666666, 0.8333333333333334], "m12": {"val": 0.839, "stat": 0.214, "syst": 0.044}},
+        {"cos_theta_bin": [0.8333333333333334, 1.0], "m12": {"val": 2.131, "stat": 0.901, "syst": 0.319}}
+      ]
+    }
+  }
+}

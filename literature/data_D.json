@@ -1,0 +1,383 @@
+{
+  "channel": "D",
+  "title": "Unified B+ -> K+ (V1 V2) exotic channel: X(3872) -> J/psi rho0 (1++), X(4140/4274/4685) -> J/psi phi (1++), and X(4500/4700) -> J/psi phi (0++) with zero production vector polarization (M_X=0) and mixed J/psi(mu+mu-) + V(PP) analyzer",
+  "extracted_at": "2026-12-23",
+  "extraction_method": "Direct verbatim extraction from arXiv LaTeX e-print source archives and PDG 2025/2026 official mass/width tables and API",
+  "pdg_reference_parameters": {
+    "source": "https://pdg.lbl.gov/2025/mcdata/mass_width_2025.txt and https://pdgapi.lbl.gov/summaries/M176 (PDG 2025/2026)",
+    "J_psi": {"mass_MeV": {"val": 3096.900, "err": 0.006}, "width_keV": {"val": 92.6, "err": 1.7}},
+    "psi_2S": {"mass_MeV": {"val": 3686.097, "err": 0.011}, "width_keV": {"val": 293.0, "err": 9.0}},
+    "rho_770_0": {"mass_MeV": {"val": 775.26, "err": 0.23}, "width_MeV": {"val": 147.4, "err": 0.8}},
+    "omega_782": {"mass_MeV": {"val": 782.66, "err": 0.13}, "width_MeV": {"val": 8.68, "err": 0.13}},
+    "phi_1020": {"mass_MeV": {"val": 1019.460, "err": 0.016}, "width_MeV": {"val": 4.249, "err": 0.013}},
+    "B_plus": {"mass_MeV": {"val": 5279.41, "err": 0.07}},
+    "K_plus": {"mass_MeV": {"val": 493.677, "err": 0.015}},
+    "pi_plus": {"mass_MeV": {"val": 139.57039, "err": 0.00018}},
+    "mu_minus": {"mass_MeV": {"val": 105.6583755, "err": 0.0000023}},
+    "D_0": {"mass_MeV": {"val": 1864.84, "err": 0.05}},
+    "D_star_0": {"mass_MeV": {"val": 2006.85, "err": 0.05}},
+    "D_s_plus": {"mass_MeV": {"val": 1968.35, "err": 0.07}},
+    "D_s_star_plus": {"mass_MeV": {"val": 2112.2, "err": 0.4}},
+    "chi_c1_3872": {
+      "mass_MeV": {"val": 3871.64, "err": 0.06},
+      "width_MeV": {"val": 1.19, "err": 0.21},
+      "t_matrix_pole_MeV": "(3871.70 +/- 0.15 +0.07 -0.08) - i (0.19 +/- 0.08 +0.14 -0.19)",
+      "source": "PDG 2026 API M176 (OUR AVERAGE)"
+    },
+    "thresholds_MeV": {
+      "J_psi_phi": 4116.360,
+      "J_psi_rho0_pole": 3872.160,
+      "J_psi_omega_pole": 3879.560,
+      "D0_Dbarstar0": 3871.690,
+      "Ds_Dsstar": 4080.550,
+      "Dsstar_Dsstar": 4224.400,
+      "psi2S_phi": 4705.557
+    }
+  },
+  "papers": {
+    "1504.06339": {
+      "arxiv_id": "1504.06339",
+      "arxiv_version": "1504.06339v2",
+      "journal_ref": "Phys. Rev. D 92, 011102 (2015)",
+      "doi": "10.1103/PhysRevD.92.011102",
+      "source_url": "https://arxiv.org/abs/1504.06339v2",
+      "eprint_source_file": "paper-body.tex",
+      "collaboration": "LHCb Collaboration",
+      "title": "Quantum numbers of the X(3872) state and orbital angular momentum in its rho^0 J/psi decay",
+      "data_sample": "3 fb^-1 pp collisions (1 fb^-1 at 7 TeV + 2 fb^-1 at 8 TeV)",
+      "process": "B+ -> X(3872) K+, X(3872) -> rho0 J/psi, rho0 -> pi+ pi-, J/psi -> mu+ mu-",
+      "selection_and_yield": {
+        "N_sig": {"val": 1011, "err": 38},
+        "N_bkg_fit_window": {"val": 1468, "err": 44},
+        "DeltaM_fit_window_MeV": [725.0, 825.0],
+        "sigma_DeltaM_MeV": 2.8,
+        "purity_within_2p5sigma_percent": 80.0,
+        "Q_cut_MeV": 250.0,
+        "dominant_bkg": "B+ -> J/psi K_1(1270)+, K_1(1270)+ -> K+ pi+ pi-",
+        "bkg_subtraction": "sPlot with constant log-likelihood scale factor s_w = sum(w_i)/sum(w_i^2)"
+      },
+      "amplitude_convention_audit": {
+        "Eq_1_matrix_element": "|M(Omega|J_X)|^2 = sum_{Delta lambda_mu = +-1} |sum_{lambda_psi, lambda_rho} A_{lambda_psi, lambda_rho} D^{J_X*}_{0, lambda_psi-lambda_rho}(0, theta_X, 0) D^{1*}_{lambda_rho, 0}(Delta phi_{X,rho}, theta_rho, 0) D^{1*}_{lambda_psi, Delta lambda_mu}(Delta phi_{X,psi}, theta_psi, 0)|^2",
+        "Eq_2_LS_coupling": "A_{lambda_psi, lambda_rho} = sum_{L,S} B_{LS} <1 lambda_psi; 1 (-lambda_rho) | S (lambda_psi-lambda_rho)> <L 0; S (lambda_psi-lambda_rho) | J_X (lambda_psi-lambda_rho)>",
+        "normalization_alert": "Eq. (2) omits the standard Jacob-Wick prefactor sqrt((2L+1)/(2J_X+1)). For J_X = 1, sum_{l1,l2} |A(B_01)|^2 = 3 |B_01|^2 whereas sum_{l1,l2} |A(B_21)|^2 = (3/5) |B_21|^2 and sum_{l1,l2} |A(B_22)|^2 = (3/5) |B_22|^2, with zero cross-terms in the full angular integral. Hence f_D = (|B_21|^2 + |B_22|^2) / (5 |B_01|^2 + |B_21|^2 + |B_22|^2), NOT (|B_21|^2 + |B_22|^2) / (|B_01|^2 + |B_21|^2 + |B_22|^2).",
+        "reference_fixing": "B_{01} = (1, 0)"
+      },
+      "Table_1_allowed_LS_1pp": ["B_01", "B_21", "B_22"],
+      "fit_results_1pp": {
+        "abs_B21_sq_over_B01_sq": {"val": 0.002, "err": 0.004},
+        "abs_B22_sq_over_B01_sq": {"val": 0.007, "err": 0.008},
+        "D_wave_significance_sigma": 0.8,
+        "D_wave_significance_method": "Wilks theorem comparing floated B_21, B_22 vs fixed to zero",
+        "f_D_definition": "int |M(Omega)_D|^2 dOmega / int |M(Omega)_{S+D}|^2 dOmega",
+        "f_D_likelihood_weighted_peak_percent": 0.4,
+        "f_D_upper_limit_95CL_percent": 4.0,
+        "f_D_upper_limit_method": "Bayesian 95% C.L. integrating uniform 4D prior over complex (B_21, B_22) weighted by data likelihood (Fig. 2)"
+      },
+      "JPC_exclusion": {
+        "favored": "1++",
+        "tested_alternatives": ["0-+", "0++", "1-+", "2-+", "2++", "3-+", "3++", "4-+", "4++"],
+        "all_alternatives_excluded_above_sigma": 16.0,
+        "consistent_1pp_toy_fraction_range_percent": [25.0, 91.0],
+        "no_L_assumption": true
+      },
+      "caveats_and_missing_inputs": {
+        "phases_unpublished": "Complex phases arg(B_21/B_01) and arg(B_22/B_01) are NOT published.",
+        "covariance_unpublished": "Full 4D likelihood surface and 4x4 parameter covariance matrix are NOT published; the three summary numbers (|B_21|^2/|B_01|^2, |B_22|^2/|B_01|^2, f_D < 4%) come from a single unbinned fit and MUST NOT be treated as independent Gaussians.",
+        "dipion_model_caveat": "Treated pi+pi- as rho0 only; LHCb 2204.12597 later measured (21.4 +/- 2.3 +/- 2.0)% total rate impact from rho0-omega interference. Because both rho0 and omega are J^PC = 1-- decaying via P-wave to pi+pi-, the 5D spin-angular structure for a fixed dipion mass is identical."
+      }
+    },
+    "2204.12597": {
+      "arxiv_id": "2204.12597",
+      "arxiv_version": "2204.12597v2",
+      "journal_ref": "Phys. Rev. D 108, L011103 (2023)",
+      "journal_ref_metadata_note": "arXiv metadata string prints 'Phys. Rev. D 131 (2023) L011103' (volume typo); official DOI confirms Phys. Rev. D 108, L011103 (2023).",
+      "doi": "10.1103/PhysRevD.108.L011103",
+      "source_url": "https://arxiv.org/abs/2204.12597v2",
+      "eprint_source_file": "body.tex",
+      "collaboration": "LHCb Collaboration",
+      "title": "Observation of sizeable omega contribution to chi_c1(3872) -> pi+ pi- J/psi decays",
+      "data_sample": "9 fb^-1 pp collisions (7, 8, 13 TeV); N_sig = 6788 +/- 117; sigma_m = 2.66 +/- 0.09 MeV; purity 77% within +/- 2 sigma_m",
+      "Table_1_summary_Kmatrix": {
+        "chi2_over_ndf_default": "24.7/32",
+        "p_value_default": 0.82,
+        "R_omega_all": {"val": 0.214, "stat": 0.023, "syst": 0.020, "note": "1 - I_rho / I_tot, total omega impact including rho0-omega interference"},
+        "R_omega_0": {"val": 0.019, "stat": 0.004, "syst": 0.003, "default_precise": {"val": 0.0193, "stat": 0.0044}, "note": "I_omega / I_tot excluding interference"},
+        "R_omega_over_rho_0": {"val": 0.025, "stat": 0.006, "syst": 0.005, "default_precise": {"val": 0.0246, "stat": 0.0062}, "note": "I_omega / I_rho"},
+        "significance_sigma": "> 7.1 (default 8.1 sigma)",
+        "BR_rho0_over_pipi": {"val": 0.786, "stat": 0.023, "syst": 0.020}
+      },
+      "isospin_violation_coupling_ratio": {
+        "g_X_rhoJpsi_over_g_X_omegaJpsi": {"val": 0.29, "err": 0.04},
+        "psi2S_benchmark_g_pi0Jpsi_over_g_etaJpsi": {"val": 0.045, "err": 0.001},
+        "conclusion": "Pure charmonium chi_c1(2P) strongly disfavored by order-of-magnitude enhanced isospin violation"
+      },
+      "D_wave_systematic_check": {
+        "A_D_fitted": {"val": 0.13, "err": 0.41},
+        "A_D_for_4pct_fD": 0.176,
+        "R_omega_all_with_D_free": {"val": 0.210, "stat": 0.029}
+      }
+    },
+    "1903.04695": {
+      "arxiv_id": "1903.04695",
+      "arxiv_version": "1903.04695v2",
+      "journal_ref": "Phys. Rev. Lett. 122, 232002 (2019)",
+      "doi": "10.1103/PhysRevLett.122.232002",
+      "source_url": "https://arxiv.org/abs/1903.04695v2",
+      "eprint_source_file": "draft_prl_short.tex",
+      "collaboration": "BESIII Collaboration",
+      "title": "Study of e+e- -> gamma omega J/psi and Observation of X(3872) -> omega J/psi",
+      "data_sample": "11.6 fb^-1 e+e- at sqrt(s) = 4.008 to 4.600 GeV",
+      "results": {
+        "significance_sigma": "> 5.0 (5.7 sigma in 3-BW fit, > 5.1 sigma in 2-BW fit incl. syst)",
+        "N_sig_3BW": {"val": 45, "stat": 9, "syst": 3},
+        "N_sig_2BW": {"val": 40, "stat": 8, "syst": 3},
+        "R_omegaJpsi_over_pipiJpsi": {"val": 1.6, "stat_plus": 0.4, "stat_minus": 0.3, "syst": 0.2}
+      }
+    },
+    "2406.17006": {
+      "arxiv_id": "2406.17006",
+      "arxiv_version": "2406.17006v2",
+      "journal_ref": "JHEP 11 (2024) 121",
+      "doi": "10.1007/JHEP11(2024)121",
+      "source_url": "https://arxiv.org/abs/2406.17006v2",
+      "eprint_source_file": "body.tex",
+      "collaboration": "LHCb Collaboration",
+      "title": "Probing the nature of the chi_c1(3872) state using radiative decays",
+      "data_sample": "9 fb^-1 pp collisions (Run 1 at 7, 8 TeV + Run 2 at 13 TeV)",
+      "observable": "R_{psi gamma} = Gamma(chi_c1(3872) -> psi(2S) gamma) / Gamma(chi_c1(3872) -> J/psi gamma)",
+      "results": {
+        "R_psi_gamma_combined": {"val": 1.67, "stat": 0.21, "syst": 0.12, "br_ext": 0.04},
+        "R_psi_gamma_Run1": {"val": 2.50, "stat": 0.52, "syst_plus": 0.20, "syst_minus": 0.23, "br_ext": 0.06, "significance_sigma": 4.8},
+        "R_psi_gamma_Run2": {"val": 1.49, "stat": 0.23, "syst_plus": 0.13, "syst_minus": 0.12, "br_ext": 0.03, "significance_sigma": 6.0},
+        "total_quadrature_err": 0.245153
+      },
+      "Table_1_theory_predictions": {
+        "pure_DDstar_molecule_no_tuned_coupling": [
+          {"ref": "Swanson (2004)", "val": 0.0038},
+          {"ref": "Dong et al. (2009)", "val": 0.0033},
+          {"ref": "Lebed & Martinez (2022)", "val": 0.0033},
+          {"ref": "Grinstein, Maiani, Polosa (2024)", "val": 0.036},
+          {"ref": "Rathaud & Rai (2016)", "val": 0.25}
+        ],
+        "DDstar_molecule_coupling_dependent": [
+          {"ref": "Guo et al. (2014)", "expr": "0.21 * (g2'/g2)^2"},
+          {"ref": "Molnar, Luiz, Higa (2016)", "range": [2.0, 10.0]}
+        ],
+        "conventional_ccbar_chic1_2P": {
+          "range": [0.8, 6.4],
+          "selected": [
+            {"ref": "Badalian et al. (2012)", "val": 0.8, "err": 0.2},
+            {"ref": "Li & Chao (2009); Deng et al. (2016)", "val": 1.3},
+            {"ref": "De Fazio (2008)", "val": 1.64, "err": 0.25},
+            {"ref": "Badalian et al. (2015)", "val": 2.4},
+            {"ref": "Barnes, Godfrey, Swanson (2005)", "val": 2.6},
+            {"ref": "Barnes & Godfrey (2004)", "val": 5.8},
+            {"ref": "Ferretti, Galata, Santopinto (2014)", "val": 6.4}
+          ]
+        },
+        "mixed_molecule_plus_compact": [
+          {"ref": "Ortega et al. (2012)", "val": 1.2},
+          {"ref": "Takeuchi, Takizawa, Shimizu (2016)", "range": [1.1, 3.4]},
+          {"ref": "Cincioglu et al. (2016)", "upper_bound": 4.0}
+        ],
+        "compact_tetraquark": [
+          {"ref": "Grinstein, Maiani, Polosa (2024)", "lower_bound": 0.95, "err_plus": 0.01, "err_minus": 0.07, "note": "up to 12 for large diquark sizes"}
+        ]
+      }
+    },
+    "2103.01803": {
+      "arxiv_id": "2103.01803",
+      "arxiv_version": "2103.01803v2",
+      "journal_ref": "Phys. Rev. Lett. 127, 082001 (2021)",
+      "doi": "10.1103/PhysRevLett.127.082001",
+      "source_url": "https://arxiv.org/abs/2103.01803v2",
+      "eprint_source_file": "main.tex",
+      "collaboration": "LHCb Collaboration",
+      "title": "Observation of new resonances decaying to J/psi K+ and J/psi phi",
+      "data_sample": "9 fb^-1 pp collisions (3 fb^-1 Run 1 at 7, 8 TeV + 6 fb^-1 Run 2 at 13 TeV)",
+      "process": "B+ -> J/psi phi K+, J/psi -> mu+ mu-, phi -> K+ K-",
+      "yield_and_backgrounds": {
+        "N_sig": {"val": 24220, "err": 170},
+        "signal_window_MeV": "+/- 15 around B+ mass",
+        "combinatorial_bkg_fraction_percent": 4.0,
+        "non_phi_bkg_fraction_percent": 2.0,
+        "phi_window_MeV": "+/- 15 around phi mass",
+        "total_coherent_components": 19,
+        "component_breakdown": {"Kstar_plus": 9, "X_Jpsi_phi": 7, "Zcs_plus": 2, "NR_Jpsi_phi": 1}
+      },
+      "Table_1_X_Jpsi_phi_and_Zcs": {
+        "X(4140)": {
+          "JPC": "1++",
+          "significance_total_sigma": 13.0,
+          "significance_stat_sigma": 16.0,
+          "mass_MeV": {"val": 4118.0, "stat": 11.0, "syst_plus": 19.0, "syst_minus": 36.0},
+          "width_MeV": {"val": 162.0, "stat": 21.0, "syst_plus": 24.0, "syst_minus": 49.0},
+          "FF_percent": {"val": 17.0, "stat": 3.0, "syst_plus": 19.0, "syst_minus": 6.0}
+        },
+        "X(4274)": {
+          "JPC": "1++",
+          "significance_total_sigma": 18.0,
+          "significance_stat_sigma": 18.0,
+          "mass_MeV": {"val": 4294.0, "stat": 4.0, "syst_plus": 3.0, "syst_minus": 6.0},
+          "width_MeV": {"val": 53.0, "stat": 5.0, "syst_plus": 5.0, "syst_minus": 5.0},
+          "FF_percent": {"val": 2.8, "stat": 0.5, "syst_plus": 0.8, "syst_minus": 0.4}
+        },
+        "X(4685)": {
+          "JPC": "1++",
+          "significance_total_sigma": 15.0,
+          "significance_stat_sigma": 15.0,
+          "mass_MeV": {"val": 4684.0, "stat": 7.0, "syst_plus": 13.0, "syst_minus": 16.0},
+          "width_MeV": {"val": 126.0, "stat": 15.0, "syst_plus": 37.0, "syst_minus": 41.0},
+          "FF_percent": {"val": 7.2, "stat": 1.0, "syst_plus": 4.0, "syst_minus": 2.0}
+        },
+        "X(4500)": {
+          "JPC": "0++",
+          "significance_total_sigma": 20.0,
+          "significance_stat_sigma": 20.0,
+          "mass_MeV": {"val": 4474.0, "stat": 3.0, "syst_plus": 3.0, "syst_minus": 3.0},
+          "width_MeV": {"val": 77.0, "stat": 6.0, "syst_plus": 10.0, "syst_minus": 8.0},
+          "FF_percent": {"val": 5.6, "stat": 0.7, "syst_plus": 2.4, "syst_minus": 0.6}
+        },
+        "X(4700)": {
+          "JPC": "0++",
+          "significance_total_sigma": 17.0,
+          "significance_stat_sigma": 18.0,
+          "mass_MeV": {"val": 4694.0, "stat": 4.0, "syst_plus": 16.0, "syst_minus": 3.0},
+          "width_MeV": {"val": 87.0, "stat": 8.0, "syst_plus": 16.0, "syst_minus": 6.0},
+          "FF_percent": {"val": 8.9, "stat": 1.2, "syst_plus": 4.9, "syst_minus": 1.4}
+        },
+        "NR_Jpsi_phi": {
+          "JPC": "0++",
+          "significance_total_sigma": 4.8,
+          "significance_stat_sigma": 5.7,
+          "FF_percent": {"val": 28.0, "stat": 8.0, "syst_plus": 19.0, "syst_minus": 11.0}
+        },
+        "X(4150)": {
+          "JPC": "2-+",
+          "significance_total_sigma": 4.8,
+          "significance_stat_sigma": 8.7,
+          "mass_MeV": {"val": 4146.0, "stat": 18.0, "syst_plus": 33.0, "syst_minus": 33.0},
+          "width_MeV": {"val": 135.0, "stat": 28.0, "syst_plus": 59.0, "syst_minus": 30.0},
+          "FF_percent": {"val": 2.0, "stat": 0.5, "syst_plus": 0.8, "syst_minus": 1.0}
+        },
+        "X(4630)": {
+          "JPC": "1-+",
+          "significance_total_sigma": 5.5,
+          "significance_stat_sigma": 5.7,
+          "mass_MeV": {"val": 4626.0, "stat": 16.0, "syst_plus": 18.0, "syst_minus": 110.0},
+          "width_MeV": {"val": 174.0, "stat": 27.0, "syst_plus": 134.0, "syst_minus": 73.0},
+          "FF_percent": {"val": 2.6, "stat": 0.5, "syst_plus": 2.9, "syst_minus": 1.5}
+        },
+        "Z_cs(4000)+": {
+          "JP": "1+",
+          "significance_total_sigma": 15.0,
+          "significance_stat_sigma": 16.0,
+          "mass_MeV": {"val": 4003.0, "stat": 6.0, "syst_plus": 4.0, "syst_minus": 14.0},
+          "width_MeV": {"val": 131.0, "stat": 15.0, "syst_plus": 26.0, "syst_minus": 26.0},
+          "FF_percent": {"val": 9.4, "stat": 2.1, "syst_plus": 3.4, "syst_minus": 3.4}
+        },
+        "Z_cs(4220)+": {
+          "JP": "1+ (favored over 1- by 2 sigma)",
+          "significance_total_sigma": 5.9,
+          "significance_stat_sigma": 8.4,
+          "mass_MeV": {"val": 4216.0, "stat": 24.0, "syst_plus": 43.0, "syst_minus": 30.0},
+          "width_MeV": {"val": 233.0, "stat": 52.0, "syst_plus": 97.0, "syst_minus": 73.0},
+          "FF_percent": {"val": 10.0, "stat": 4.0, "syst_plus": 10.0, "syst_minus": 7.0}
+        }
+      },
+      "missing_or_gap": {
+        "Gap_D_Jpsi_phi_helicity_and_BLS": "GENUINELY_UNPUBLISHED_GAP: LHCb 2103.01803 fits 19 coherent amplitudes across 6D phase space, but Table 1 publishes only (M_0, Gamma_0, FF, significance). Neither the longitudinal polarization fraction f_L and relative phase delta for 0++ X(4500)/X(4700), nor the complex LS coupling ratios B_21/B_01 and B_22/B_01 for 1++ X(4140)/X(4274)/X(4685), nor the joint covariance matrix or likelihood profile is released."
+      }
+    },
+    "1606.07898": {
+      "arxiv_id": "1606.07898",
+      "arxiv_version": "1606.07898v2",
+      "journal_ref": "Phys. Rev. D 95, 012002 (2017)",
+      "doi": "10.1103/PhysRevD.95.012002",
+      "source_url": "https://arxiv.org/abs/1606.07898v2",
+      "eprint_source_file": "paper-body.tex",
+      "collaboration": "LHCb Collaboration",
+      "title": "Amplitude analysis of B+ -> J/psi phi K+ decays",
+      "data_sample": "3 fb^-1 Run 1 pp collisions (7, 8 TeV); N_sig = 4289 +/- 151; combinatorial bkg beta = (23 +/- 6)%; non-phi bkg 2.1%",
+      "formalism_and_Lmin_details": {
+        "LS_equation": "Eq. (14) includes standard Jacob-Wick prefactor sqrt((2L+1)/(2J_A+1))",
+        "Blatt_Weisskopf_Lmin": "Eq. (17) uses minimal allowed L_B and L_A in Blatt-Weisskopf barrier factors with nominal d = 3.0 GeV^-1 (varied 1.5 to 5.0 GeV^-1)",
+        "higher_L_in_X_decays": "All parity-allowed B_LS couplings were internally floated in the default 98-parameter fit (e.g., 8 free params for X(4140)), and Appendix B notes higher L_X amplitudes were found insignificant, but NO numerical values of B_LS, f_L, or delta are published for any X state (Table III leaves f_L, f_perp blank for all X states while printing them only for K*+)."
+      },
+      "Table_III_Run1_X_states": {
+        "X(4140)": {"JPC": "1++", "sig_sigma": 8.4, "JPC_sig_sigma": 5.7, "mass_MeV": {"val": 4146.5, "stat": 4.5, "syst_plus": 4.6, "syst_minus": 2.8}, "width_MeV": {"val": 83.0, "stat": 21.0, "syst_plus": 21.0, "syst_minus": 14.0}, "FF_percent": {"val": 13.0, "stat": 3.2, "syst_plus": 4.8, "syst_minus": 2.0}},
+        "X(4274)": {"JPC": "1++", "sig_sigma": 6.0, "JPC_sig_sigma": 5.8, "mass_MeV": {"val": 4273.3, "stat": 8.3, "syst_plus": 17.2, "syst_minus": 3.6}, "width_MeV": {"val": 56.0, "stat": 11.0, "syst_plus": 8.0, "syst_minus": 11.0}, "FF_percent": {"val": 7.1, "stat": 2.5, "syst_plus": 3.5, "syst_minus": 2.4}},
+        "X(4500)": {"JPC": "0++", "sig_sigma": 6.1, "JPC_sig_sigma": 4.0, "mass_MeV": {"val": 4506.0, "stat": 11.0, "syst_plus": 12.0, "syst_minus": 15.0}, "width_MeV": {"val": 92.0, "stat": 21.0, "syst_plus": 21.0, "syst_minus": 20.0}, "FF_percent": {"val": 6.6, "stat": 2.4, "syst_plus": 3.5, "syst_minus": 2.3}},
+        "X(4700)": {"JPC": "0++", "sig_sigma": 5.6, "JPC_sig_sigma": 4.5, "mass_MeV": {"val": 4704.0, "stat": 10.0, "syst_plus": 14.0, "syst_minus": 24.0}, "width_MeV": {"val": 120.0, "stat": 31.0, "syst_plus": 42.0, "syst_minus": 33.0}, "FF_percent": {"val": 12.0, "stat": 5.0, "syst_plus": 9.0, "syst_minus": 5.0}}
+      }
+    },
+    "2407.14301": {
+      "arxiv_id": "2407.14301",
+      "arxiv_version": "2407.14301v2",
+      "journal_ref": "Phys. Rev. Lett. 134, 031902 (2025)",
+      "doi": "10.1103/PhysRevLett.134.031902",
+      "source_url": "https://arxiv.org/abs/2407.14301v2",
+      "eprint_source_files": ["body.tex", "lhcb-symbols-def.tex"],
+      "collaboration": "LHCb Collaboration",
+      "title": "Observation of exotic J/psi phi resonant structure in diffractive processes in proton-proton collisions",
+      "data_sample": "5 fb^-1 at 13 TeV (L_eff ~ 1.75 fb^-1 single-interaction); 989 J/psi phi candidates; purity (93.0 +/- 0.5)%; >= 69% proton dissociation",
+      "results": {
+        "total_fiducial_cs_pb": {"val": 2.52, "stat": 0.08, "syst": 0.12, "lumi": 0.05},
+        "X(4140)": {"cs_pb": {"val": 0.80, "stat": 0.15, "syst": 0.28}, "significance_sigma": 2.3},
+        "X(4274)": {"cs_pb": {"val": 0.73, "stat": 0.08, "syst": 0.17}, "significance_sigma": 4.1, "mass_MeV": {"val": 4298.0, "stat": 6.0, "syst": 9.0}, "width_MeV": {"val": 92.0, "stat_plus": 22.0, "stat_minus": 18.0, "syst": 57.0}},
+        "X(4500)": {"cs_pb": {"val": 0.42, "stat_plus": 0.09, "stat_minus": 0.08, "syst": 0.06}, "significance_sigma": 6.1, "mass_MeV": {"val": 4512.5, "stat_plus": 6.0, "stat_minus": 6.2, "syst": 3.0}, "width_MeV": {"val": 65.0, "stat_plus": 20.0, "stat_minus": 16.0, "syst": 32.0}},
+        "X(4685)_plus_X(4700)": {"cs_pb": {"val": 0.14, "stat_plus": 0.07, "stat_minus": 0.06, "syst": 0.06}, "significance_sigma": 1.8},
+        "NR_Jpsi_phi": {"cs_pb": {"val": 0.43, "stat_plus": 0.24, "stat_minus": 0.18, "syst": 0.20}}
+      },
+      "angular_analysis_status": "1D invariant-mass fit only (no polarization or helicity decomposition)."
+    },
+    "1606.03179": {
+      "arxiv_id": "1606.03179",
+      "arxiv_version": "1606.03179v3",
+      "journal_ref": "Eur. Phys. J. C 77, 160 (2017)",
+      "doi": "10.1140/epjc/s10052-017-4737-5",
+      "source_url": "https://arxiv.org/abs/1606.03179v3",
+      "eprint_source_file": "ccss12.tex",
+      "authors": ["Hua-Xing Chen", "Er-Liang Cui", "Wei Chen", "Xiang Liu", "Shi-Lin Zhu"],
+      "title": "Understanding the internal structures of the X(4140), X(4274), X(4500) and X(4700)",
+      "framework": "QCD sum rules for D-wave cs cbar sbar tetraquarks (L=S=2, J^P=0+, one D-wave bad diquark + one S-wave bad antidiquark)",
+      "mass_predictions_GeV": {
+        "X_4500_color_3bar_3": {"val": 4.55, "err_plus": 0.19, "err_minus": 0.13},
+        "X_4700_color_6_6bar": {"val": 4.66, "err_plus": 0.20, "err_minus": 0.14}
+      },
+      "decay_wave_implication": "Explicitly notes small overlap with S-wave J/psi phi (keeping widths modest) and expects substantial D-wave J/psi phi component (pure D-wave limit: f_L = 2/3)."
+    },
+    "1606.05872": {
+      "arxiv_id": "1606.05872",
+      "arxiv_version": "1606.05872v4",
+      "journal_ref": "Eur. Phys. J. C 77, 78 (2017)",
+      "doi": "10.1140/epjc/s10052-017-4640-0",
+      "source_url": "https://arxiv.org/abs/1606.05872v4",
+      "eprint_source_file": "RX4500-4700.tex",
+      "authors": ["Zhi-Gang Wang"],
+      "title": "Scalar tetraquark state candidates: X(3915), X(4500) and X(4700)",
+      "framework": "QCD sum rules for 2S radial excitation of [cs]_A[cbar sbar]_A (C gamma_mu x gamma^mu C) scalar tetraquark for X(4500), and ground-state [cs]_V[cbar sbar]_V (C gamma_mu gamma_5 x gamma_5 gamma^mu C) for X(4700)",
+      "mass_predictions_GeV": {
+        "X_4500_2S_scalar": {"val": 4.50, "err_plus": 0.08, "err_minus": 0.09},
+        "X_4700_1S_vector_diquark_scalar": {"val": 4.70, "err_plus": 0.08, "err_minus": 0.09}
+      },
+      "decay_wave_implication": "Fierz rearrangement produces direct non-derivative color-singlet vector-vector current (1/2) (cbar gamma_alpha c)(sbar gamma^alpha s), motivating the covariant contact benchmark f_L = x^2/(x^2+2) (and S-wave dominated scalar mixing)."
+    },
+    "1607.01385": {
+      "arxiv_id": "1607.01385",
+      "arxiv_version": "1607.01385v1",
+      "journal_ref": "Phys. Lett. B 766, 117 (2017)",
+      "doi": "10.1016/j.physletb.2017.01.008",
+      "source_url": "https://arxiv.org/abs/1607.01385v1",
+      "eprint_source_file": "X4500X4700.tex",
+      "authors": ["Xiao-Hai Liu"],
+      "title": "How to understand the underlying structures of X(4140), X(4274), X(4500) and X(4700)",
+      "framework": "Open-charmed D_sJ^{(*)} D_s^{(*)} and psi' phi rescattering triangle loops in B+ -> K+ J/psi phi",
+      "conclusions": {
+        "X_4140": "D_s*+ D_s- rescattering via open-charm loop can simulate threshold enhancement",
+        "X_4700": "S-wave psi' phi -> J/psi phi contact rescattering via psi' K_1 triangle loop near psi' phi threshold (4706 MeV) can simulate 0++ X(4700) with contact vertex (eps*(J/psi).eps*(phi)) => f_L = x^2/(x^2+2)",
+        "X_4274_and_X_4500": "Hard to explain by P-wave D_sJ D_s(*) threshold rescattering (suppressed near threshold); favors genuine resonance interpretations (e.g. chi_c1(3P) for X(4274), tetraquark/excited state for X(4500))."
+      }
+    }
+  }
+}

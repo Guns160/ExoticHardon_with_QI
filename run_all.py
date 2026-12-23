@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Master end-to-end reproducibility runner for PHYS-2026-001.
 
-Executes the full verified computation and test pipeline:
-  1. Shared QI tests and all channel/verification regression tests (pytest)
-  2. Independent foundation cross-checks (verification/verify_foundations.py)
-  3. Channel A symbolic verification (channel_a/verify_symbolic_A.py)
-  4. Channel A full numerical pipeline (channel_a/run_channel_a.py)
-  5. Channel B full numerical pipeline (channel_b/run_channel_b.py)
-  6. Channel C full numerical pipeline (channel_c/run_channel_c.py)
-  7. Conditional statistical calibration (verification/calibrate_channel_c.py)
+Executes the full verified computation and test pipeline across Phase 1
+(Channels A, B, C + Channel C conditional calibration) and Phase 2
+(Experimental Full-Tomography Calibration + Channels D, E, F):
+  1. Independent foundation cross-checks (verification/verify_foundations.py)
+  2. Channel A symbolic verification & numerical pipeline
+  3. Channel B numerical pipeline
+  4. Channel C numerical pipeline & conditional statistical calibration
+  5. Experimental calibration pipeline (calibration/run_calibration.py)
+  6. Channel D symbolic verification & numerical pipeline
+  7. Channel E symbolic verification & numerical pipeline
+  8. Channel F symbolic verification & numerical pipeline
+  9. Shared QI tests and all channel/calibration/verification tests (pytest),
+     executed after production stages so isolated `--check` runs validate
+     freshly regenerated result JSONs and PNG figures.
 
 Then verifies that all output JSONs, figures, and literature provenance files exist
 and parse cleanly, exiting with code 0 on full success.
@@ -40,8 +46,20 @@ RESULTS_BY_STEP = {
     "channel_b_run": "channel_b/results_B.json",
     "channel_c_run": "channel_c/results_C.json",
     "calibrate_c": "verification/calibration_C.json",
+    "calibration_run": "calibration/results_cal.json",
+    "channel_d_run": "channel_d/results_D.json",
+    "channel_e_run": "channel_e/results_E.json",
+    "channel_f_run": "channel_f/results_F.json",
 }
-INPUT_JSONS = [f"literature/data_{c}.json" for c in "ABC"]
+INPUT_JSONS = [
+    "literature/data_A.json",
+    "literature/data_B.json",
+    "literature/data_C.json",
+    "literature/data_cal.json",
+    "literature/data_D.json",
+    "literature/data_E.json",
+    "literature/data_F.json",
+]
 EXPECTED_JSONS = INPUT_JSONS + list(RESULTS_BY_STEP.values())
 
 EXPECTED_FIGURES = [
@@ -58,6 +76,21 @@ EXPECTED_FIGURES = [
     "channel_c/figures/fig2_4d_qi_observables.png",
     "channel_c/figures/fig3_angular_tomography_and_branches.png",
     "channel_c/figures/fig4_gap_c_kappaR_audit.png",
+    "calibration/figures/fig1_chic0_chic2_calibration.png",
+    "calibration/figures/fig2_chic1_bose_null_test.png",
+    "calibration/figures/fig3_psi3686_lambda_tomography.png",
+    "channel_d/figures/fig1_d1_x3872_phase_scan_and_cross_channel.png",
+    "channel_d/figures/fig2_d2_1pp_barriers_and_x4685_fisher.png",
+    "channel_d/figures/fig3_d3_0pp_x4500_x4700_folding_and_bands.png",
+    "channel_d/figures/fig4_d3_mixed_vs_pppp_fisher_comparison.png",
+    "channel_e/figures/fig1_belle_besiii_helicity_fits.png",
+    "channel_e/figures/fig2_pure_p_simplex_and_hqss_audit.png",
+    "channel_e/figures/fig3_qutrit_qi_tomography_and_phase_audit.png",
+    "channel_e/figures/fig4_cov_scale_and_pole_degeneracy_audit.png",
+    "channel_f/figures/fig1_spin2_qi_polarization.png",
+    "channel_f/figures/fig2_2pp_amplitude_space_map.png",
+    "channel_f/figures/fig3_fisher_reach_comparison.png",
+    "channel_f/figures/fig4_acceptance_and_layers_audit.png",
 ]
 
 
@@ -69,12 +102,6 @@ def resolve_python() -> str:
 
 def build_steps(py: str, work_root: Path) -> List[Tuple[str, List[str], Path]]:
     return [
-        (
-            "qi_core_pytest",
-            [py, "-I", "-m", "pytest", "-v", "-o", "pythonpath=.", "--rootdir=.",
-             "common", "channel_a", "channel_b", "channel_c", "verification"],
-            work_root,
-        ),
         (
             "verify_foundations",
             [py, "-I", str(work_root / "verification" / "verify_foundations.py")],
@@ -103,6 +130,48 @@ def build_steps(py: str, work_root: Path) -> List[Tuple[str, List[str], Path]]:
         (
             "calibrate_c",
             [py, "-I", str(work_root / "verification" / "calibrate_channel_c.py")],
+            work_root,
+        ),
+        (
+            "calibration_run",
+            [py, "-I", str(work_root / "calibration" / "run_calibration.py")],
+            work_root / "calibration",
+        ),
+        (
+            "channel_d_symbolic",
+            [py, "-I", str(work_root / "channel_d" / "verify_symbolic_D.py")],
+            work_root / "channel_d",
+        ),
+        (
+            "channel_d_run",
+            [py, "-I", str(work_root / "channel_d" / "run_channel_d.py")],
+            work_root / "channel_d",
+        ),
+        (
+            "channel_e_symbolic",
+            [py, "-I", str(work_root / "channel_e" / "verify_symbolic_E.py")],
+            work_root / "channel_e",
+        ),
+        (
+            "channel_e_run",
+            [py, "-I", str(work_root / "channel_e" / "run_channel_e.py")],
+            work_root / "channel_e",
+        ),
+        (
+            "channel_f_symbolic",
+            [py, "-I", str(work_root / "channel_f" / "verify_symbolic_F.py")],
+            work_root / "channel_f",
+        ),
+        (
+            "channel_f_run",
+            [py, "-I", str(work_root / "channel_f" / "run_channel_f.py")],
+            work_root / "channel_f",
+        ),
+        (
+            "qi_core_pytest",
+            [py, "-I", "-m", "pytest", "-v", "-o", "pythonpath=.", "--rootdir=.",
+             "common", "channel_a", "channel_b", "channel_c",
+             "calibration", "channel_d", "channel_e", "channel_f", "verification"],
             work_root,
         ),
     ]

@@ -26,12 +26,24 @@ def test_nonfinite_is_not_reference_data(tmp_path, text):
 
 def test_check_products_are_scoped_to_selected_stages():
     results, figures = runner.selected_outputs(None)
-    assert len(results) == 4 and len(figures) == 13
-    assert len({f.split('/')[-1] for f in results + figures}) == 17
+    assert len(results) == 8 and len(figures) == 28
+    assert len({f.split('/')[-1] for f in results + figures}) == 36
     results, figures = runner.selected_outputs(['channel_c_run'])
     assert results == ['channel_c/results_C.json']
     assert len(figures) == 4 and all(f.startswith('channel_c/') for f in figures)
+    results, figures = runner.selected_outputs(['calibration_run'])
+    assert results == ['calibration/results_cal.json']
+    assert len(figures) == 3 and all(f.startswith('calibration/') for f in figures)
+    for step, prefix, expected_res in (
+        ('channel_d_run', 'channel_d/', 'channel_d/results_D.json'),
+        ('channel_e_run', 'channel_e/', 'channel_e/results_E.json'),
+        ('channel_f_run', 'channel_f/', 'channel_f/results_F.json'),
+    ):
+        r, f = runner.selected_outputs([step])
+        assert r == [expected_res]
+        assert len(f) == 4 and all(img.startswith(prefix) for img in f)
     assert runner.selected_outputs(['verify_foundations']) == ([], [])
+    assert runner.selected_outputs(['channel_d_symbolic', 'channel_e_symbolic', 'channel_f_symbolic']) == ([], [])
 
 
 def test_stale_outputs_cannot_mask_noop_stage(tmp_path, monkeypatch, capsys):

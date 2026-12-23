@@ -1,0 +1,5722 @@
+{
+  "channel": "E",
+  "code": "C09",
+  "title": "e+e- -> D*+ D*- (1-- -> V Vbar) helicity-decomposed cross sections, Born line shape, and Y(4230) / psi(4040, 4160, 4415) benchmarks",
+  "extracted_at": "2026-12-23",
+  "extraction_method": "Direct verbatim extraction from arXiv LaTeX e-print source files (1707.09167v2, 2112.06477v1, 2402.03057v3, 2610.24634v2, 1201.1222v1, 1303.2949v1, 1307.1072v1, hep-ph/0602233)",
+  "physical_constants": {
+    "m_Dstar_plus_GeV": 2.01026,
+    "m_Dstar_zero_GeV": 2.00685,
+    "m_D_plus_GeV": 1.86966,
+    "m_D_zero_GeV": 1.86484,
+    "m_D1_2420_GeV": 2.4221,
+    "threshold_Dstar_plus_minus_GeV": 4.02052,
+    "threshold_D1_Dbar_GeV": 4.28694,
+    "pdg_vector_charmonia_GeV": {
+      "psi_4040": {
+        "M": 4.039,
+        "Gamma": 0.08,
+        "assignment": "3^3S_1"
+      },
+      "psi_4160": {
+        "M": 4.191,
+        "Gamma": 0.07,
+        "assignment": "2^3D_1",
+        "note": "Matches arXiv:2402.03057 Table II input (4191, 70) MeV"
+      },
+      "psi_4415": {
+        "M": 4.421,
+        "Gamma": 0.062,
+        "assignment": "4^3S_1"
+      }
+    }
+  },
+  "papers": {
+    "1707.09167": {
+      "arxiv_id": "1707.09167v2",
+      "source_url": "https://arxiv.org/abs/1707.09167",
+      "eprint_source_file": "ee_DstDst.tex",
+      "collaboration": "Belle Collaboration",
+      "title": "Angular analysis of the e+ e- -> D^{(*) +/-} D^{* -/+} process near the open charm threshold using initial-state radiation",
+      "journal_ref": "Phys. Rev. D 97, 012002 (2018)",
+      "doi": "10.1103/PhysRevD.97.012002",
+      "integrated_luminosity_fb_inv": 951.0,
+      "method": "Initial-state radiation (ISR) with full reconstruction of one D*+, detected gamma_ISR (>3 GeV), and slow pion from unreconstructed D*-; mass-constrained recoil refit gives resolution <3 MeV near threshold to 15 MeV at 6 GeV.",
+      "bin_width_GeV": 0.01,
+      "n_bins_total": 198,
+      "energy_range_GeV": [
+        4.025,
+        5.995
+      ],
+      "correlated_normalization_uncertainty_rel": 0.06,
+      "systematic_breakdown_percent": {
+        "background_subtraction": 2.0,
+        "reconstruction": 4.0,
+        "selection": 1.0,
+        "angular_distribution": 2.0,
+        "cross_section_calculation": 1.5,
+        "branching_fractions": 3.0,
+        "mc_statistics": 2.0,
+        "total": 7.0,
+        "correlated_scale": 6.0
+      },
+      "conventions_and_caveats": {
+        "helicity_components": "Binned 2D ML fit to (cos theta_f, cos theta_p) where theta_f (theta_p) is the D*+ (D*-) helicity angle between slow pion and D*+D*- system in D* rest frame. Decomposed into incoherent sum of TT, TL (= TL + LT), and LL cross sections (Table III / label tab2 in TeX).",
+        "tableII_vs_tableIII_difference": "Table II (tab1) subtracts background (4) (e+e- -> D*+D*- pi0_miss gamma_ISR) bin-by-bin, whereas Table III (tab2) includes only combinatorial background (1)-(3) in the 2D angular fit because backgrounds (4)-(5) are small; hence sigma_TT + sigma_TL + sigma_LL can differ slightly from sigma_tot in individual bins.",
+        "missing_or_gap": {
+          "within_bin_covariance": "GENUINELY_UNPUBLISHED_GAP: Table III publishes marginal stat/syst errors for (sigma_TT, sigma_TL, sigma_LL) without the 3x3 within-bin fit covariance matrix. Because the 2D PDFs (1-c1^2)(1-c2^2), (1-c1^2)c2^2+c1^2(1-c2^2), c1^2 c2^2 are non-orthogonal, empirical comparison of Table III vs Table II variances gives median sum(stat_c^2)/stat_tot^2 = 1.693 in [4.025, 4.60] GeV, proving negative off-diagonal correlations (theoretical 2D Fisher rho_{TT,TL} ~ rho_{TL,LL} ~ -0.53).",
+          "relative_helicity_phases": "GENUINELY_UNPUBLISHED_GAP: Integrating over production polar angle Theta and azimuthal decay angles (phi_1, phi_2) removes ALL dependence on the two physical relative phases delta_1 = arg(H_+0/H_00) and delta_2 = arg(H_++/H_00).",
+          "high_energy_low_stat_artifacts": "Above ~4.65 GeV, low event counts cause some 2D ML bins to fluctuate negative with very small nominal Hesse stat errors (e.g. 0.001-0.013 nb). Primary vector-region analysis therefore focuses on [4.025, 4.600] GeV (58 bins, overlapping BESIII)."
+        }
+      },
+      "all_198_bins": [
+        {
+          "sqrt_s_GeV": 4.025,
+          "sigma_tot_tableII_nb": {
+            "val": 0.788,
+            "stat": 0.156,
+            "syst_uncorr": 0.025
+          },
+          "sigma_TT_nb": {
+            "val": 0.359,
+            "stat": 0.13,
+            "syst_uncorr": 0.041
+          },
+          "sigma_TL_nb": {
+            "val": 0.517,
+            "stat": 0.171,
+            "syst_uncorr": 0.009
+          },
+          "sigma_LL_nb": {
+            "val": 0.023,
+            "stat": 0.08,
+            "syst_uncorr": 0.01
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.035,
+          "sigma_tot_tableII_nb": {
+            "val": 2.702,
+            "stat": 0.249,
+            "syst_uncorr": 0.085
+          },
+          "sigma_TT_nb": {
+            "val": 1.252,
+            "stat": 0.22,
+            "syst_uncorr": 0.131
+          },
+          "sigma_TL_nb": {
+            "val": 1.293,
+            "stat": 0.262,
+            "syst_uncorr": 0.03
+          },
+          "sigma_LL_nb": {
+            "val": 0.17,
+            "stat": 0.129,
+            "syst_uncorr": 0.031
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.045,
+          "sigma_tot_tableII_nb": {
+            "val": 2.958,
+            "stat": 0.272,
+            "syst_uncorr": 0.094
+          },
+          "sigma_TT_nb": {
+            "val": 1.023,
+            "stat": 0.211,
+            "syst_uncorr": 0.119
+          },
+          "sigma_TL_nb": {
+            "val": 1.37,
+            "stat": 0.277,
+            "syst_uncorr": 0.037
+          },
+          "sigma_LL_nb": {
+            "val": 0.384,
+            "stat": 0.16,
+            "syst_uncorr": 0.051
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.055,
+          "sigma_tot_tableII_nb": {
+            "val": 3.137,
+            "stat": 0.268,
+            "syst_uncorr": 0.101
+          },
+          "sigma_TT_nb": {
+            "val": 0.975,
+            "stat": 0.204,
+            "syst_uncorr": 0.105
+          },
+          "sigma_TL_nb": {
+            "val": 1.536,
+            "stat": 0.285,
+            "syst_uncorr": 0.016
+          },
+          "sigma_LL_nb": {
+            "val": 0.481,
+            "stat": 0.173,
+            "syst_uncorr": 0.049
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.065,
+          "sigma_tot_tableII_nb": {
+            "val": 2.932,
+            "stat": 0.26,
+            "syst_uncorr": 0.096
+          },
+          "sigma_TT_nb": {
+            "val": 1.199,
+            "stat": 0.227,
+            "syst_uncorr": 0.126
+          },
+          "sigma_TL_nb": {
+            "val": 1.103,
+            "stat": 0.273,
+            "syst_uncorr": 0.033
+          },
+          "sigma_LL_nb": {
+            "val": 0.522,
+            "stat": 0.153,
+            "syst_uncorr": 0.046
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.075,
+          "sigma_tot_tableII_nb": {
+            "val": 3.629,
+            "stat": 0.29,
+            "syst_uncorr": 0.12
+          },
+          "sigma_TT_nb": {
+            "val": 1.163,
+            "stat": 0.221,
+            "syst_uncorr": 0.128
+          },
+          "sigma_TL_nb": {
+            "val": 1.812,
+            "stat": 0.3,
+            "syst_uncorr": 0.025
+          },
+          "sigma_LL_nb": {
+            "val": 0.413,
+            "stat": 0.176,
+            "syst_uncorr": 0.055
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.085,
+          "sigma_tot_tableII_nb": {
+            "val": 3.514,
+            "stat": 0.281,
+            "syst_uncorr": 0.117
+          },
+          "sigma_TT_nb": {
+            "val": 1.077,
+            "stat": 0.213,
+            "syst_uncorr": 0.121
+          },
+          "sigma_TL_nb": {
+            "val": 1.627,
+            "stat": 0.295,
+            "syst_uncorr": 0.032
+          },
+          "sigma_LL_nb": {
+            "val": 0.525,
+            "stat": 0.184,
+            "syst_uncorr": 0.063
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.095,
+          "sigma_tot_tableII_nb": {
+            "val": 2.919,
+            "stat": 0.254,
+            "syst_uncorr": 0.098
+          },
+          "sigma_TT_nb": {
+            "val": 0.831,
+            "stat": 0.173,
+            "syst_uncorr": 0.093
+          },
+          "sigma_TL_nb": {
+            "val": 1.452,
+            "stat": 0.269,
+            "syst_uncorr": 0.021
+          },
+          "sigma_LL_nb": {
+            "val": 0.473,
+            "stat": 0.175,
+            "syst_uncorr": 0.059
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.105,
+          "sigma_tot_tableII_nb": {
+            "val": 2.574,
+            "stat": 0.251,
+            "syst_uncorr": 0.087
+          },
+          "sigma_TT_nb": {
+            "val": 0.702,
+            "stat": 0.163,
+            "syst_uncorr": 0.08
+          },
+          "sigma_TL_nb": {
+            "val": 1.498,
+            "stat": 0.241,
+            "syst_uncorr": 0.001
+          },
+          "sigma_LL_nb": {
+            "val": 0.392,
+            "stat": 0.14,
+            "syst_uncorr": 0.039
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.115,
+          "sigma_tot_tableII_nb": {
+            "val": 3.436,
+            "stat": 0.271,
+            "syst_uncorr": 0.118
+          },
+          "sigma_TT_nb": {
+            "val": 0.808,
+            "stat": 0.185,
+            "syst_uncorr": 0.099
+          },
+          "sigma_TL_nb": {
+            "val": 1.335,
+            "stat": 0.282,
+            "syst_uncorr": 0.03
+          },
+          "sigma_LL_nb": {
+            "val": 0.93,
+            "stat": 0.193,
+            "syst_uncorr": 0.079
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.125,
+          "sigma_tot_tableII_nb": {
+            "val": 3.1,
+            "stat": 0.278,
+            "syst_uncorr": 0.107
+          },
+          "sigma_TT_nb": {
+            "val": 0.616,
+            "stat": 0.173,
+            "syst_uncorr": 0.089
+          },
+          "sigma_TL_nb": {
+            "val": 1.791,
+            "stat": 0.289,
+            "syst_uncorr": 0.022
+          },
+          "sigma_LL_nb": {
+            "val": 0.753,
+            "stat": 0.192,
+            "syst_uncorr": 0.076
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.135,
+          "sigma_tot_tableII_nb": {
+            "val": 2.943,
+            "stat": 0.27,
+            "syst_uncorr": 0.103
+          },
+          "sigma_TT_nb": {
+            "val": 0.908,
+            "stat": 0.18,
+            "syst_uncorr": 0.101
+          },
+          "sigma_TL_nb": {
+            "val": 0.93,
+            "stat": 0.25,
+            "syst_uncorr": 0.039
+          },
+          "sigma_LL_nb": {
+            "val": 1.157,
+            "stat": 0.198,
+            "syst_uncorr": 0.089
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.145,
+          "sigma_tot_tableII_nb": {
+            "val": 3.102,
+            "stat": 0.264,
+            "syst_uncorr": 0.109
+          },
+          "sigma_TT_nb": {
+            "val": 1.096,
+            "stat": 0.19,
+            "syst_uncorr": 0.115
+          },
+          "sigma_TL_nb": {
+            "val": 0.888,
+            "stat": 0.246,
+            "syst_uncorr": 0.041
+          },
+          "sigma_LL_nb": {
+            "val": 0.902,
+            "stat": 0.18,
+            "syst_uncorr": 0.074
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.155,
+          "sigma_tot_tableII_nb": {
+            "val": 2.956,
+            "stat": 0.266,
+            "syst_uncorr": 0.105
+          },
+          "sigma_TT_nb": {
+            "val": 0.892,
+            "stat": 0.207,
+            "syst_uncorr": 0.119
+          },
+          "sigma_TL_nb": {
+            "val": 1.305,
+            "stat": 0.303,
+            "syst_uncorr": 0.052
+          },
+          "sigma_LL_nb": {
+            "val": 0.918,
+            "stat": 0.198,
+            "syst_uncorr": 0.083
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.165,
+          "sigma_tot_tableII_nb": {
+            "val": 3.178,
+            "stat": 0.277,
+            "syst_uncorr": 0.114
+          },
+          "sigma_TT_nb": {
+            "val": 0.83,
+            "stat": 0.19,
+            "syst_uncorr": 0.109
+          },
+          "sigma_TL_nb": {
+            "val": 1.461,
+            "stat": 0.272,
+            "syst_uncorr": 0.031
+          },
+          "sigma_LL_nb": {
+            "val": 0.766,
+            "stat": 0.171,
+            "syst_uncorr": 0.068
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.175,
+          "sigma_tot_tableII_nb": {
+            "val": 3.06,
+            "stat": 0.269,
+            "syst_uncorr": 0.11
+          },
+          "sigma_TT_nb": {
+            "val": 0.987,
+            "stat": 0.187,
+            "syst_uncorr": 0.111
+          },
+          "sigma_TL_nb": {
+            "val": 0.908,
+            "stat": 0.26,
+            "syst_uncorr": 0.049
+          },
+          "sigma_LL_nb": {
+            "val": 0.94,
+            "stat": 0.193,
+            "syst_uncorr": 0.083
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.185,
+          "sigma_tot_tableII_nb": {
+            "val": 2.78,
+            "stat": 0.255,
+            "syst_uncorr": 0.101
+          },
+          "sigma_TT_nb": {
+            "val": 0.75,
+            "stat": 0.163,
+            "syst_uncorr": 0.08
+          },
+          "sigma_TL_nb": {
+            "val": 1.309,
+            "stat": 0.256,
+            "syst_uncorr": 0.008
+          },
+          "sigma_LL_nb": {
+            "val": 0.599,
+            "stat": 0.169,
+            "syst_uncorr": 0.055
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.195,
+          "sigma_tot_tableII_nb": {
+            "val": 2.57,
+            "stat": 0.24,
+            "syst_uncorr": 0.094
+          },
+          "sigma_TT_nb": {
+            "val": 0.874,
+            "stat": 0.171,
+            "syst_uncorr": 0.089
+          },
+          "sigma_TL_nb": {
+            "val": 0.974,
+            "stat": 0.228,
+            "syst_uncorr": 0.015
+          },
+          "sigma_LL_nb": {
+            "val": 0.524,
+            "stat": 0.147,
+            "syst_uncorr": 0.045
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.205,
+          "sigma_tot_tableII_nb": {
+            "val": 2.226,
+            "stat": 0.226,
+            "syst_uncorr": 0.082
+          },
+          "sigma_TT_nb": {
+            "val": 0.966,
+            "stat": 0.165,
+            "syst_uncorr": 0.092
+          },
+          "sigma_TL_nb": {
+            "val": 0.53,
+            "stat": 0.199,
+            "syst_uncorr": 0.03
+          },
+          "sigma_LL_nb": {
+            "val": 0.587,
+            "stat": 0.147,
+            "syst_uncorr": 0.05
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.215,
+          "sigma_tot_tableII_nb": {
+            "val": 1.495,
+            "stat": 0.193,
+            "syst_uncorr": 0.056
+          },
+          "sigma_TT_nb": {
+            "val": 0.369,
+            "stat": 0.12,
+            "syst_uncorr": 0.045
+          },
+          "sigma_TL_nb": {
+            "val": 0.852,
+            "stat": 0.193,
+            "syst_uncorr": 0.008
+          },
+          "sigma_LL_nb": {
+            "val": 0.302,
+            "stat": 0.127,
+            "syst_uncorr": 0.032
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.225,
+          "sigma_tot_tableII_nb": {
+            "val": 1.1,
+            "stat": 0.168,
+            "syst_uncorr": 0.041
+          },
+          "sigma_TT_nb": {
+            "val": 0.298,
+            "stat": 0.132,
+            "syst_uncorr": 0.045
+          },
+          "sigma_TL_nb": {
+            "val": 0.496,
+            "stat": 0.197,
+            "syst_uncorr": 0.022
+          },
+          "sigma_LL_nb": {
+            "val": 0.357,
+            "stat": 0.123,
+            "syst_uncorr": 0.033
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.235,
+          "sigma_tot_tableII_nb": {
+            "val": 0.674,
+            "stat": 0.133,
+            "syst_uncorr": 0.025
+          },
+          "sigma_TT_nb": {
+            "val": 0.012,
+            "stat": 0.035,
+            "syst_uncorr": 0.019
+          },
+          "sigma_TL_nb": {
+            "val": 0.57,
+            "stat": 0.126,
+            "syst_uncorr": 0.007
+          },
+          "sigma_LL_nb": {
+            "val": 0.101,
+            "stat": 0.079,
+            "syst_uncorr": 0.014
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.245,
+          "sigma_tot_tableII_nb": {
+            "val": 0.303,
+            "stat": 0.122,
+            "syst_uncorr": 0.011
+          },
+          "sigma_TT_nb": {
+            "val": 0.185,
+            "stat": 0.091,
+            "syst_uncorr": 0.016
+          },
+          "sigma_TL_nb": {
+            "val": 0.123,
+            "stat": 0.121,
+            "syst_uncorr": 0.011
+          },
+          "sigma_LL_nb": {
+            "val": 0.137,
+            "stat": 0.081,
+            "syst_uncorr": 0.031
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.255,
+          "sigma_tot_tableII_nb": {
+            "val": 0.374,
+            "stat": 0.126,
+            "syst_uncorr": 0.014
+          },
+          "sigma_TT_nb": {
+            "val": 0.088,
+            "stat": 0.071,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TL_nb": {
+            "val": 0.274,
+            "stat": 0.108,
+            "syst_uncorr": 0.036
+          },
+          "sigma_LL_nb": {
+            "val": 0.027,
+            "stat": 0.051,
+            "syst_uncorr": 0.008
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.265,
+          "sigma_tot_tableII_nb": {
+            "val": 0.614,
+            "stat": 0.141,
+            "syst_uncorr": 0.024
+          },
+          "sigma_TT_nb": {
+            "val": 0.119,
+            "stat": 0.076,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TL_nb": {
+            "val": 0.379,
+            "stat": 0.118,
+            "syst_uncorr": 0.046
+          },
+          "sigma_LL_nb": {
+            "val": 0.112,
+            "stat": 0.071,
+            "syst_uncorr": 0.026
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.275,
+          "sigma_tot_tableII_nb": {
+            "val": 0.65,
+            "stat": 0.146,
+            "syst_uncorr": 0.025
+          },
+          "sigma_TT_nb": {
+            "val": 0.181,
+            "stat": 0.086,
+            "syst_uncorr": 0.014
+          },
+          "sigma_TL_nb": {
+            "val": 0.423,
+            "stat": 0.117,
+            "syst_uncorr": 0.058
+          },
+          "sigma_LL_nb": {
+            "val": -0.005,
+            "stat": 0.045,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.285,
+          "sigma_tot_tableII_nb": {
+            "val": 0.741,
+            "stat": 0.147,
+            "syst_uncorr": 0.029
+          },
+          "sigma_TT_nb": {
+            "val": 0.249,
+            "stat": 0.099,
+            "syst_uncorr": 0.022
+          },
+          "sigma_TL_nb": {
+            "val": 0.446,
+            "stat": 0.135,
+            "syst_uncorr": 0.058
+          },
+          "sigma_LL_nb": {
+            "val": 0.06,
+            "stat": 0.064,
+            "syst_uncorr": 0.016
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.295,
+          "sigma_tot_tableII_nb": {
+            "val": 0.507,
+            "stat": 0.124,
+            "syst_uncorr": 0.02
+          },
+          "sigma_TT_nb": {
+            "val": 0.229,
+            "stat": 0.083,
+            "syst_uncorr": 0.022
+          },
+          "sigma_TL_nb": {
+            "val": 0.195,
+            "stat": 0.094,
+            "syst_uncorr": 0.026
+          },
+          "sigma_LL_nb": {
+            "val": 0.049,
+            "stat": 0.046,
+            "syst_uncorr": 0.011
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.305,
+          "sigma_tot_tableII_nb": {
+            "val": 0.897,
+            "stat": 0.165,
+            "syst_uncorr": 0.035
+          },
+          "sigma_TT_nb": {
+            "val": 0.26,
+            "stat": 0.106,
+            "syst_uncorr": 0.022
+          },
+          "sigma_TL_nb": {
+            "val": 0.572,
+            "stat": 0.151,
+            "syst_uncorr": 0.074
+          },
+          "sigma_LL_nb": {
+            "val": 0.128,
+            "stat": 0.08,
+            "syst_uncorr": 0.029
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.315,
+          "sigma_tot_tableII_nb": {
+            "val": 0.735,
+            "stat": 0.143,
+            "syst_uncorr": 0.029
+          },
+          "sigma_TT_nb": {
+            "val": 0.16,
+            "stat": 0.093,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TL_nb": {
+            "val": 0.632,
+            "stat": 0.13,
+            "syst_uncorr": 0.085
+          },
+          "sigma_LL_nb": {
+            "val": -0.025,
+            "stat": 0.047,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.325,
+          "sigma_tot_tableII_nb": {
+            "val": 0.959,
+            "stat": 0.149,
+            "syst_uncorr": 0.038
+          },
+          "sigma_TT_nb": {
+            "val": 0.045,
+            "stat": 0.071,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.591,
+            "stat": 0.146,
+            "syst_uncorr": 0.07
+          },
+          "sigma_LL_nb": {
+            "val": 0.175,
+            "stat": 0.09,
+            "syst_uncorr": 0.04
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.335,
+          "sigma_tot_tableII_nb": {
+            "val": 1.191,
+            "stat": 0.167,
+            "syst_uncorr": 0.047
+          },
+          "sigma_TT_nb": {
+            "val": 0.302,
+            "stat": 0.117,
+            "syst_uncorr": 0.027
+          },
+          "sigma_TL_nb": {
+            "val": 0.375,
+            "stat": 0.166,
+            "syst_uncorr": 0.042
+          },
+          "sigma_LL_nb": {
+            "val": 0.365,
+            "stat": 0.115,
+            "syst_uncorr": 0.075
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.345,
+          "sigma_tot_tableII_nb": {
+            "val": 1.078,
+            "stat": 0.165,
+            "syst_uncorr": 0.043
+          },
+          "sigma_TT_nb": {
+            "val": 0.332,
+            "stat": 0.119,
+            "syst_uncorr": 0.028
+          },
+          "sigma_TL_nb": {
+            "val": 0.639,
+            "stat": 0.158,
+            "syst_uncorr": 0.085
+          },
+          "sigma_LL_nb": {
+            "val": 0.072,
+            "stat": 0.066,
+            "syst_uncorr": 0.019
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.355,
+          "sigma_tot_tableII_nb": {
+            "val": 1.221,
+            "stat": 0.169,
+            "syst_uncorr": 0.049
+          },
+          "sigma_TT_nb": {
+            "val": 0.221,
+            "stat": 0.11,
+            "syst_uncorr": 0.017
+          },
+          "sigma_TL_nb": {
+            "val": 0.81,
+            "stat": 0.176,
+            "syst_uncorr": 0.101
+          },
+          "sigma_LL_nb": {
+            "val": 0.07,
+            "stat": 0.085,
+            "syst_uncorr": 0.025
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.365,
+          "sigma_tot_tableII_nb": {
+            "val": 1.127,
+            "stat": 0.162,
+            "syst_uncorr": 0.045
+          },
+          "sigma_TT_nb": {
+            "val": 0.181,
+            "stat": 0.1,
+            "syst_uncorr": 0.013
+          },
+          "sigma_TL_nb": {
+            "val": 0.75,
+            "stat": 0.164,
+            "syst_uncorr": 0.096
+          },
+          "sigma_LL_nb": {
+            "val": 0.092,
+            "stat": 0.078,
+            "syst_uncorr": 0.025
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.375,
+          "sigma_tot_tableII_nb": {
+            "val": 1.241,
+            "stat": 0.169,
+            "syst_uncorr": 0.05
+          },
+          "sigma_TT_nb": {
+            "val": 0.298,
+            "stat": 0.112,
+            "syst_uncorr": 0.025
+          },
+          "sigma_TL_nb": {
+            "val": 0.79,
+            "stat": 0.143,
+            "syst_uncorr": 0.103
+          },
+          "sigma_LL_nb": {
+            "val": 0.009,
+            "stat": 0.028,
+            "syst_uncorr": 0.012
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.385,
+          "sigma_tot_tableII_nb": {
+            "val": 1.069,
+            "stat": 0.153,
+            "syst_uncorr": 0.043
+          },
+          "sigma_TT_nb": {
+            "val": 0.199,
+            "stat": 0.097,
+            "syst_uncorr": 0.016
+          },
+          "sigma_TL_nb": {
+            "val": 0.577,
+            "stat": 0.148,
+            "syst_uncorr": 0.072
+          },
+          "sigma_LL_nb": {
+            "val": 0.126,
+            "stat": 0.08,
+            "syst_uncorr": 0.031
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.395,
+          "sigma_tot_tableII_nb": {
+            "val": 1.285,
+            "stat": 0.163,
+            "syst_uncorr": 0.052
+          },
+          "sigma_TT_nb": {
+            "val": 0.164,
+            "stat": 0.088,
+            "syst_uncorr": 0.013
+          },
+          "sigma_TL_nb": {
+            "val": 0.769,
+            "stat": 0.154,
+            "syst_uncorr": 0.096
+          },
+          "sigma_LL_nb": {
+            "val": 0.086,
+            "stat": 0.08,
+            "syst_uncorr": 0.025
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.405,
+          "sigma_tot_tableII_nb": {
+            "val": 0.919,
+            "stat": 0.157,
+            "syst_uncorr": 0.037
+          },
+          "sigma_TT_nb": {
+            "val": 0.4,
+            "stat": 0.107,
+            "syst_uncorr": 0.039
+          },
+          "sigma_TL_nb": {
+            "val": 0.404,
+            "stat": 0.138,
+            "syst_uncorr": 0.048
+          },
+          "sigma_LL_nb": {
+            "val": 0.11,
+            "stat": 0.083,
+            "syst_uncorr": 0.029
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.415,
+          "sigma_tot_tableII_nb": {
+            "val": 1.272,
+            "stat": 0.172,
+            "syst_uncorr": 0.051
+          },
+          "sigma_TT_nb": {
+            "val": 0.231,
+            "stat": 0.103,
+            "syst_uncorr": 0.019
+          },
+          "sigma_TL_nb": {
+            "val": 0.74,
+            "stat": 0.168,
+            "syst_uncorr": 0.09
+          },
+          "sigma_LL_nb": {
+            "val": 0.13,
+            "stat": 0.094,
+            "syst_uncorr": 0.036
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.425,
+          "sigma_tot_tableII_nb": {
+            "val": 0.831,
+            "stat": 0.141,
+            "syst_uncorr": 0.034
+          },
+          "sigma_TT_nb": {
+            "val": 0.146,
+            "stat": 0.075,
+            "syst_uncorr": 0.013
+          },
+          "sigma_TL_nb": {
+            "val": 0.519,
+            "stat": 0.133,
+            "syst_uncorr": 0.061
+          },
+          "sigma_LL_nb": {
+            "val": 0.084,
+            "stat": 0.079,
+            "syst_uncorr": 0.025
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.435,
+          "sigma_tot_tableII_nb": {
+            "val": 0.951,
+            "stat": 0.143,
+            "syst_uncorr": 0.039
+          },
+          "sigma_TT_nb": {
+            "val": 0.179,
+            "stat": 0.087,
+            "syst_uncorr": 0.015
+          },
+          "sigma_TL_nb": {
+            "val": 0.494,
+            "stat": 0.135,
+            "syst_uncorr": 0.062
+          },
+          "sigma_LL_nb": {
+            "val": 0.118,
+            "stat": 0.076,
+            "syst_uncorr": 0.028
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.445,
+          "sigma_tot_tableII_nb": {
+            "val": 0.677,
+            "stat": 0.129,
+            "syst_uncorr": 0.028
+          },
+          "sigma_TT_nb": {
+            "val": 0.107,
+            "stat": 0.076,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TL_nb": {
+            "val": 0.471,
+            "stat": 0.147,
+            "syst_uncorr": 0.044
+          },
+          "sigma_LL_nb": {
+            "val": 0.08,
+            "stat": 0.096,
+            "syst_uncorr": 0.034
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.455,
+          "sigma_tot_tableII_nb": {
+            "val": 0.545,
+            "stat": 0.127,
+            "syst_uncorr": 0.022
+          },
+          "sigma_TT_nb": {
+            "val": 0.189,
+            "stat": 0.068,
+            "syst_uncorr": 0.019
+          },
+          "sigma_TL_nb": {
+            "val": 0.159,
+            "stat": 0.09,
+            "syst_uncorr": 0.016
+          },
+          "sigma_LL_nb": {
+            "val": 0.179,
+            "stat": 0.075,
+            "syst_uncorr": 0.036
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.465,
+          "sigma_tot_tableII_nb": {
+            "val": 0.725,
+            "stat": 0.128,
+            "syst_uncorr": 0.03
+          },
+          "sigma_TT_nb": {
+            "val": 0.21,
+            "stat": 0.088,
+            "syst_uncorr": 0.021
+          },
+          "sigma_TL_nb": {
+            "val": 0.326,
+            "stat": 0.136,
+            "syst_uncorr": 0.035
+          },
+          "sigma_LL_nb": {
+            "val": 0.091,
+            "stat": 0.084,
+            "syst_uncorr": 0.027
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.475,
+          "sigma_tot_tableII_nb": {
+            "val": 0.412,
+            "stat": 0.102,
+            "syst_uncorr": 0.017
+          },
+          "sigma_TT_nb": {
+            "val": 0.107,
+            "stat": 0.061,
+            "syst_uncorr": 0.009
+          },
+          "sigma_TL_nb": {
+            "val": 0.221,
+            "stat": 0.087,
+            "syst_uncorr": 0.029
+          },
+          "sigma_LL_nb": {
+            "val": 0.041,
+            "stat": 0.04,
+            "syst_uncorr": 0.01
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.485,
+          "sigma_tot_tableII_nb": {
+            "val": 0.44,
+            "stat": 0.107,
+            "syst_uncorr": 0.018
+          },
+          "sigma_TT_nb": {
+            "val": 0.114,
+            "stat": 0.069,
+            "syst_uncorr": 0.009
+          },
+          "sigma_TL_nb": {
+            "val": 0.258,
+            "stat": 0.091,
+            "syst_uncorr": 0.036
+          },
+          "sigma_LL_nb": {
+            "val": 0.024,
+            "stat": 0.04,
+            "syst_uncorr": 0.006
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.495,
+          "sigma_tot_tableII_nb": {
+            "val": 0.754,
+            "stat": 0.121,
+            "syst_uncorr": 0.031
+          },
+          "sigma_TT_nb": {
+            "val": 0.153,
+            "stat": 0.071,
+            "syst_uncorr": 0.014
+          },
+          "sigma_TL_nb": {
+            "val": 0.354,
+            "stat": 0.105,
+            "syst_uncorr": 0.044
+          },
+          "sigma_LL_nb": {
+            "val": 0.072,
+            "stat": 0.06,
+            "syst_uncorr": 0.018
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.505,
+          "sigma_tot_tableII_nb": {
+            "val": 0.635,
+            "stat": 0.115,
+            "syst_uncorr": 0.026
+          },
+          "sigma_TT_nb": {
+            "val": 0.136,
+            "stat": 0.087,
+            "syst_uncorr": 0.011
+          },
+          "sigma_TL_nb": {
+            "val": 0.31,
+            "stat": 0.131,
+            "syst_uncorr": 0.038
+          },
+          "sigma_LL_nb": {
+            "val": 0.076,
+            "stat": 0.071,
+            "syst_uncorr": 0.02
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.515,
+          "sigma_tot_tableII_nb": {
+            "val": 0.584,
+            "stat": 0.119,
+            "syst_uncorr": 0.024
+          },
+          "sigma_TT_nb": {
+            "val": -0.005,
+            "stat": 0.051,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.468,
+            "stat": 0.107,
+            "syst_uncorr": 0.061
+          },
+          "sigma_LL_nb": {
+            "val": 0.07,
+            "stat": 0.061,
+            "syst_uncorr": 0.018
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.525,
+          "sigma_tot_tableII_nb": {
+            "val": 0.573,
+            "stat": 0.104,
+            "syst_uncorr": 0.023
+          },
+          "sigma_TT_nb": {
+            "val": 0.241,
+            "stat": 0.087,
+            "syst_uncorr": 0.023
+          },
+          "sigma_TL_nb": {
+            "val": 0.192,
+            "stat": 0.106,
+            "syst_uncorr": 0.025
+          },
+          "sigma_LL_nb": {
+            "val": 0.042,
+            "stat": 0.055,
+            "syst_uncorr": 0.011
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.535,
+          "sigma_tot_tableII_nb": {
+            "val": 0.378,
+            "stat": 0.105,
+            "syst_uncorr": 0.015
+          },
+          "sigma_TT_nb": {
+            "val": 0.121,
+            "stat": 0.072,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TL_nb": {
+            "val": 0.328,
+            "stat": 0.101,
+            "syst_uncorr": 0.044
+          },
+          "sigma_LL_nb": {
+            "val": -0.004,
+            "stat": 0.035,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.545,
+          "sigma_tot_tableII_nb": {
+            "val": 0.652,
+            "stat": 0.119,
+            "syst_uncorr": 0.027
+          },
+          "sigma_TT_nb": {
+            "val": 0.014,
+            "stat": 0.031,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.453,
+            "stat": 0.118,
+            "syst_uncorr": 0.048
+          },
+          "sigma_LL_nb": {
+            "val": 0.086,
+            "stat": 0.082,
+            "syst_uncorr": 0.027
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.555,
+          "sigma_tot_tableII_nb": {
+            "val": 0.275,
+            "stat": 0.091,
+            "syst_uncorr": 0.011
+          },
+          "sigma_TT_nb": {
+            "val": 0.067,
+            "stat": 0.052,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TL_nb": {
+            "val": 0.271,
+            "stat": 0.062,
+            "syst_uncorr": 0.036
+          },
+          "sigma_LL_nb": {
+            "val": -0.034,
+            "stat": 0.02,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.565,
+          "sigma_tot_tableII_nb": {
+            "val": 0.566,
+            "stat": 0.121,
+            "syst_uncorr": 0.023
+          },
+          "sigma_TT_nb": {
+            "val": 0.089,
+            "stat": 0.071,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TL_nb": {
+            "val": 0.425,
+            "stat": 0.128,
+            "syst_uncorr": 0.049
+          },
+          "sigma_LL_nb": {
+            "val": 0.038,
+            "stat": 0.071,
+            "syst_uncorr": 0.016
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.575,
+          "sigma_tot_tableII_nb": {
+            "val": 0.776,
+            "stat": 0.124,
+            "syst_uncorr": 0.031
+          },
+          "sigma_TT_nb": {
+            "val": 0.119,
+            "stat": 0.071,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TL_nb": {
+            "val": 0.447,
+            "stat": 0.111,
+            "syst_uncorr": 0.058
+          },
+          "sigma_LL_nb": {
+            "val": 0.028,
+            "stat": 0.051,
+            "syst_uncorr": 0.01
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.585,
+          "sigma_tot_tableII_nb": {
+            "val": 0.452,
+            "stat": 0.096,
+            "syst_uncorr": 0.018
+          },
+          "sigma_TT_nb": {
+            "val": 0.056,
+            "stat": 0.051,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.26,
+            "stat": 0.086,
+            "syst_uncorr": 0.033
+          },
+          "sigma_LL_nb": {
+            "val": 0.067,
+            "stat": 0.049,
+            "syst_uncorr": 0.014
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.595,
+          "sigma_tot_tableII_nb": {
+            "val": 0.396,
+            "stat": 0.091,
+            "syst_uncorr": 0.016
+          },
+          "sigma_TT_nb": {
+            "val": 0.173,
+            "stat": 0.08,
+            "syst_uncorr": 0.014
+          },
+          "sigma_TL_nb": {
+            "val": 0.3,
+            "stat": 0.103,
+            "syst_uncorr": 0.036
+          },
+          "sigma_LL_nb": {
+            "val": 0.002,
+            "stat": 0.037,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.605,
+          "sigma_tot_tableII_nb": {
+            "val": 0.323,
+            "stat": 0.088,
+            "syst_uncorr": 0.013
+          },
+          "sigma_TT_nb": {
+            "val": 0.113,
+            "stat": 0.059,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TL_nb": {
+            "val": 0.115,
+            "stat": 0.077,
+            "syst_uncorr": 0.012
+          },
+          "sigma_LL_nb": {
+            "val": 0.125,
+            "stat": 0.061,
+            "syst_uncorr": 0.02
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.615,
+          "sigma_tot_tableII_nb": {
+            "val": 0.387,
+            "stat": 0.094,
+            "syst_uncorr": 0.016
+          },
+          "sigma_TT_nb": {
+            "val": 0.087,
+            "stat": 0.066,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.333,
+            "stat": 0.093,
+            "syst_uncorr": 0.04
+          },
+          "sigma_LL_nb": {
+            "val": -0.009,
+            "stat": 0.031,
+            "syst_uncorr": 0.0
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.625,
+          "sigma_tot_tableII_nb": {
+            "val": 0.507,
+            "stat": 0.101,
+            "syst_uncorr": 0.02
+          },
+          "sigma_TT_nb": {
+            "val": 0.078,
+            "stat": 0.056,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.239,
+            "stat": 0.09,
+            "syst_uncorr": 0.026
+          },
+          "sigma_LL_nb": {
+            "val": 0.142,
+            "stat": 0.066,
+            "syst_uncorr": 0.024
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.635,
+          "sigma_tot_tableII_nb": {
+            "val": 0.479,
+            "stat": 0.098,
+            "syst_uncorr": 0.019
+          },
+          "sigma_TT_nb": {
+            "val": 0.058,
+            "stat": 0.068,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.323,
+            "stat": 0.123,
+            "syst_uncorr": 0.036
+          },
+          "sigma_LL_nb": {
+            "val": 0.105,
+            "stat": 0.076,
+            "syst_uncorr": 0.02
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.645,
+          "sigma_tot_tableII_nb": {
+            "val": 0.438,
+            "stat": 0.103,
+            "syst_uncorr": 0.017
+          },
+          "sigma_TT_nb": {
+            "val": 0.058,
+            "stat": 0.08,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.379,
+            "stat": 0.132,
+            "syst_uncorr": 0.043
+          },
+          "sigma_LL_nb": {
+            "val": 0.031,
+            "stat": 0.066,
+            "syst_uncorr": 0.009
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.655,
+          "sigma_tot_tableII_nb": {
+            "val": 0.434,
+            "stat": 0.103,
+            "syst_uncorr": 0.017
+          },
+          "sigma_TT_nb": {
+            "val": 0.08,
+            "stat": 0.06,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.435,
+            "stat": 0.078,
+            "syst_uncorr": 0.05
+          },
+          "sigma_LL_nb": {
+            "val": -0.051,
+            "stat": 0.024,
+            "syst_uncorr": 0.005
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.665,
+          "sigma_tot_tableII_nb": {
+            "val": 0.456,
+            "stat": 0.097,
+            "syst_uncorr": 0.018
+          },
+          "sigma_TT_nb": {
+            "val": 0.141,
+            "stat": 0.074,
+            "syst_uncorr": 0.012
+          },
+          "sigma_TL_nb": {
+            "val": 0.337,
+            "stat": 0.093,
+            "syst_uncorr": 0.031
+          },
+          "sigma_LL_nb": {
+            "val": 0.0,
+            "stat": 0.009,
+            "syst_uncorr": 0.009
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.675,
+          "sigma_tot_tableII_nb": {
+            "val": 0.551,
+            "stat": 0.096,
+            "syst_uncorr": 0.022
+          },
+          "sigma_TT_nb": {
+            "val": 0.081,
+            "stat": 0.056,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TL_nb": {
+            "val": 0.315,
+            "stat": 0.096,
+            "syst_uncorr": 0.034
+          },
+          "sigma_LL_nb": {
+            "val": 0.082,
+            "stat": 0.06,
+            "syst_uncorr": 0.015
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.685,
+          "sigma_tot_tableII_nb": {
+            "val": 0.357,
+            "stat": 0.088,
+            "syst_uncorr": 0.014
+          },
+          "sigma_TT_nb": {
+            "val": 0.154,
+            "stat": 0.071,
+            "syst_uncorr": 0.013
+          },
+          "sigma_TL_nb": {
+            "val": 0.104,
+            "stat": 0.087,
+            "syst_uncorr": 0.012
+          },
+          "sigma_LL_nb": {
+            "val": 0.084,
+            "stat": 0.055,
+            "syst_uncorr": 0.015
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.695,
+          "sigma_tot_tableII_nb": {
+            "val": 0.653,
+            "stat": 0.106,
+            "syst_uncorr": 0.025
+          },
+          "sigma_TT_nb": {
+            "val": -0.018,
+            "stat": 0.062,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.738,
+            "stat": 0.14,
+            "syst_uncorr": 0.078
+          },
+          "sigma_LL_nb": {
+            "val": -0.162,
+            "stat": 0.08,
+            "syst_uncorr": 0.011
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.705,
+          "sigma_tot_tableII_nb": {
+            "val": 0.391,
+            "stat": 0.093,
+            "syst_uncorr": 0.015
+          },
+          "sigma_TT_nb": {
+            "val": 0.189,
+            "stat": 0.076,
+            "syst_uncorr": 0.016
+          },
+          "sigma_TL_nb": {
+            "val": 0.187,
+            "stat": 0.093,
+            "syst_uncorr": 0.021
+          },
+          "sigma_LL_nb": {
+            "val": 0.05,
+            "stat": 0.054,
+            "syst_uncorr": 0.01
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.715,
+          "sigma_tot_tableII_nb": {
+            "val": 0.517,
+            "stat": 0.093,
+            "syst_uncorr": 0.02
+          },
+          "sigma_TT_nb": {
+            "val": 0.102,
+            "stat": 0.065,
+            "syst_uncorr": 0.008
+          },
+          "sigma_TL_nb": {
+            "val": 0.304,
+            "stat": 0.106,
+            "syst_uncorr": 0.034
+          },
+          "sigma_LL_nb": {
+            "val": 0.062,
+            "stat": 0.057,
+            "syst_uncorr": 0.012
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.725,
+          "sigma_tot_tableII_nb": {
+            "val": 0.481,
+            "stat": 0.098,
+            "syst_uncorr": 0.018
+          },
+          "sigma_TT_nb": {
+            "val": 0.153,
+            "stat": 0.07,
+            "syst_uncorr": 0.013
+          },
+          "sigma_TL_nb": {
+            "val": 0.215,
+            "stat": 0.096,
+            "syst_uncorr": 0.022
+          },
+          "sigma_LL_nb": {
+            "val": 0.113,
+            "stat": 0.068,
+            "syst_uncorr": 0.021
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.735,
+          "sigma_tot_tableII_nb": {
+            "val": 0.565,
+            "stat": 0.102,
+            "syst_uncorr": 0.022
+          },
+          "sigma_TT_nb": {
+            "val": -0.057,
+            "stat": 0.025,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.513,
+            "stat": 0.089,
+            "syst_uncorr": 0.051
+          },
+          "sigma_LL_nb": {
+            "val": 0.094,
+            "stat": 0.075,
+            "syst_uncorr": 0.022
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.745,
+          "sigma_tot_tableII_nb": {
+            "val": 0.481,
+            "stat": 0.101,
+            "syst_uncorr": 0.018
+          },
+          "sigma_TT_nb": {
+            "val": 0.024,
+            "stat": 0.057,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TL_nb": {
+            "val": 0.421,
+            "stat": 0.118,
+            "syst_uncorr": 0.046
+          },
+          "sigma_LL_nb": {
+            "val": 0.075,
+            "stat": 0.069,
+            "syst_uncorr": 0.015
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.755,
+          "sigma_tot_tableII_nb": {
+            "val": 0.254,
+            "stat": 0.078,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TT_nb": {
+            "val": 0.101,
+            "stat": 0.064,
+            "syst_uncorr": 0.008
+          },
+          "sigma_TL_nb": {
+            "val": 0.139,
+            "stat": 0.088,
+            "syst_uncorr": 0.016
+          },
+          "sigma_LL_nb": {
+            "val": 0.047,
+            "stat": 0.049,
+            "syst_uncorr": 0.009
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.765,
+          "sigma_tot_tableII_nb": {
+            "val": 0.255,
+            "stat": 0.081,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TT_nb": {
+            "val": 0.028,
+            "stat": 0.03,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.235,
+            "stat": 0.08,
+            "syst_uncorr": 0.024
+          },
+          "sigma_LL_nb": {
+            "val": 0.052,
+            "stat": 0.055,
+            "syst_uncorr": 0.011
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.775,
+          "sigma_tot_tableII_nb": {
+            "val": 0.32,
+            "stat": 0.076,
+            "syst_uncorr": 0.012
+          },
+          "sigma_TT_nb": {
+            "val": -0.066,
+            "stat": 0.033,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TL_nb": {
+            "val": 0.332,
+            "stat": 0.067,
+            "syst_uncorr": 0.038
+          },
+          "sigma_LL_nb": {
+            "val": 0.01,
+            "stat": 0.039,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.785,
+          "sigma_tot_tableII_nb": {
+            "val": 0.498,
+            "stat": 0.091,
+            "syst_uncorr": 0.018
+          },
+          "sigma_TT_nb": {
+            "val": -0.171,
+            "stat": 0.084,
+            "syst_uncorr": 0.024
+          },
+          "sigma_TL_nb": {
+            "val": 0.585,
+            "stat": 0.134,
+            "syst_uncorr": 0.07
+          },
+          "sigma_LL_nb": {
+            "val": -0.021,
+            "stat": 0.046,
+            "syst_uncorr": 0.0
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.795,
+          "sigma_tot_tableII_nb": {
+            "val": 0.465,
+            "stat": 0.088,
+            "syst_uncorr": 0.017
+          },
+          "sigma_TT_nb": {
+            "val": 0.213,
+            "stat": 0.072,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.08,
+            "stat": 0.076,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": 0.158,
+            "stat": 0.069,
+            "syst_uncorr": 0.011
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.805,
+          "sigma_tot_tableII_nb": {
+            "val": 0.392,
+            "stat": 0.09,
+            "syst_uncorr": 0.014
+          },
+          "sigma_TT_nb": {
+            "val": 0.023,
+            "stat": 0.044,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.335,
+            "stat": 0.095,
+            "syst_uncorr": 0.037
+          },
+          "sigma_LL_nb": {
+            "val": 0.035,
+            "stat": 0.052,
+            "syst_uncorr": 0.008
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.815,
+          "sigma_tot_tableII_nb": {
+            "val": 0.399,
+            "stat": 0.084,
+            "syst_uncorr": 0.014
+          },
+          "sigma_TT_nb": {
+            "val": -0.006,
+            "stat": 0.024,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.333,
+            "stat": 0.084,
+            "syst_uncorr": 0.035
+          },
+          "sigma_LL_nb": {
+            "val": 0.024,
+            "stat": 0.052,
+            "syst_uncorr": 0.008
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.825,
+          "sigma_tot_tableII_nb": {
+            "val": 0.237,
+            "stat": 0.073,
+            "syst_uncorr": 0.008
+          },
+          "sigma_TT_nb": {
+            "val": 0.053,
+            "stat": 0.054,
+            "syst_uncorr": 0.018
+          },
+          "sigma_TL_nb": {
+            "val": 0.163,
+            "stat": 0.077,
+            "syst_uncorr": 0.008
+          },
+          "sigma_LL_nb": {
+            "val": 0.04,
+            "stat": 0.051,
+            "syst_uncorr": 0.022
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.835,
+          "sigma_tot_tableII_nb": {
+            "val": 0.426,
+            "stat": 0.079,
+            "syst_uncorr": 0.015
+          },
+          "sigma_TT_nb": {
+            "val": 0.161,
+            "stat": 0.064,
+            "syst_uncorr": 0.015
+          },
+          "sigma_TL_nb": {
+            "val": 0.106,
+            "stat": 0.074,
+            "syst_uncorr": 0.012
+          },
+          "sigma_LL_nb": {
+            "val": 0.076,
+            "stat": 0.049,
+            "syst_uncorr": 0.012
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.845,
+          "sigma_tot_tableII_nb": {
+            "val": 0.374,
+            "stat": 0.082,
+            "syst_uncorr": 0.013
+          },
+          "sigma_TT_nb": {
+            "val": 0.123,
+            "stat": 0.065,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TL_nb": {
+            "val": 0.1,
+            "stat": 0.081,
+            "syst_uncorr": 0.012
+          },
+          "sigma_LL_nb": {
+            "val": 0.134,
+            "stat": 0.06,
+            "syst_uncorr": 0.021
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.855,
+          "sigma_tot_tableII_nb": {
+            "val": 0.341,
+            "stat": 0.074,
+            "syst_uncorr": 0.012
+          },
+          "sigma_TT_nb": {
+            "val": 0.064,
+            "stat": 0.045,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TL_nb": {
+            "val": 0.139,
+            "stat": 0.067,
+            "syst_uncorr": 0.014
+          },
+          "sigma_LL_nb": {
+            "val": 0.085,
+            "stat": 0.053,
+            "syst_uncorr": 0.015
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.865,
+          "sigma_tot_tableII_nb": {
+            "val": 0.229,
+            "stat": 0.073,
+            "syst_uncorr": 0.008
+          },
+          "sigma_TT_nb": {
+            "val": 0.084,
+            "stat": 0.055,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.105,
+            "stat": 0.074,
+            "syst_uncorr": 0.013
+          },
+          "sigma_LL_nb": {
+            "val": 0.048,
+            "stat": 0.054,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.875,
+          "sigma_tot_tableII_nb": {
+            "val": 0.319,
+            "stat": 0.07,
+            "syst_uncorr": 0.011
+          },
+          "sigma_TT_nb": {
+            "val": 0.023,
+            "stat": 0.037,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.275,
+            "stat": 0.079,
+            "syst_uncorr": 0.028
+          },
+          "sigma_LL_nb": {
+            "val": -0.016,
+            "stat": 0.045,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.885,
+          "sigma_tot_tableII_nb": {
+            "val": 0.158,
+            "stat": 0.054,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TT_nb": {
+            "val": 0.064,
+            "stat": 0.045,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.077,
+            "stat": 0.038,
+            "syst_uncorr": 0.01
+          },
+          "sigma_LL_nb": {
+            "val": -0.011,
+            "stat": 0.006,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.895,
+          "sigma_tot_tableII_nb": {
+            "val": 0.357,
+            "stat": 0.074,
+            "syst_uncorr": 0.012
+          },
+          "sigma_TT_nb": {
+            "val": 0.082,
+            "stat": 0.055,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.167,
+            "stat": 0.076,
+            "syst_uncorr": 0.02
+          },
+          "sigma_LL_nb": {
+            "val": 0.097,
+            "stat": 0.05,
+            "syst_uncorr": 0.016
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.905,
+          "sigma_tot_tableII_nb": {
+            "val": 0.384,
+            "stat": 0.073,
+            "syst_uncorr": 0.013
+          },
+          "sigma_TT_nb": {
+            "val": 0.0,
+            "stat": 0.029,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.329,
+            "stat": 0.056,
+            "syst_uncorr": 0.037
+          },
+          "sigma_LL_nb": {
+            "val": -0.039,
+            "stat": 0.017,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.915,
+          "sigma_tot_tableII_nb": {
+            "val": 0.222,
+            "stat": 0.072,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TT_nb": {
+            "val": 0.068,
+            "stat": 0.047,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.185,
+            "stat": 0.073,
+            "syst_uncorr": 0.021
+          },
+          "sigma_LL_nb": {
+            "val": 0.011,
+            "stat": 0.035,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.925,
+          "sigma_tot_tableII_nb": {
+            "val": 0.273,
+            "stat": 0.068,
+            "syst_uncorr": 0.009
+          },
+          "sigma_TT_nb": {
+            "val": 0.107,
+            "stat": 0.055,
+            "syst_uncorr": 0.019
+          },
+          "sigma_TL_nb": {
+            "val": 0.122,
+            "stat": 0.071,
+            "syst_uncorr": 0.008
+          },
+          "sigma_LL_nb": {
+            "val": 0.106,
+            "stat": 0.052,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.935,
+          "sigma_tot_tableII_nb": {
+            "val": 0.351,
+            "stat": 0.076,
+            "syst_uncorr": 0.011
+          },
+          "sigma_TT_nb": {
+            "val": -0.018,
+            "stat": 0.037,
+            "syst_uncorr": 0.027
+          },
+          "sigma_TL_nb": {
+            "val": 0.386,
+            "stat": 0.079,
+            "syst_uncorr": 0.009
+          },
+          "sigma_LL_nb": {
+            "val": -0.001,
+            "stat": 0.032,
+            "syst_uncorr": 0.009
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.945,
+          "sigma_tot_tableII_nb": {
+            "val": 0.328,
+            "stat": 0.069,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TT_nb": {
+            "val": 0.103,
+            "stat": 0.057,
+            "syst_uncorr": 0.008
+          },
+          "sigma_TL_nb": {
+            "val": 0.149,
+            "stat": 0.078,
+            "syst_uncorr": 0.017
+          },
+          "sigma_LL_nb": {
+            "val": 0.057,
+            "stat": 0.048,
+            "syst_uncorr": 0.011
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.955,
+          "sigma_tot_tableII_nb": {
+            "val": 0.343,
+            "stat": 0.081,
+            "syst_uncorr": 0.011
+          },
+          "sigma_TT_nb": {
+            "val": -0.025,
+            "stat": 0.011,
+            "syst_uncorr": 0.044
+          },
+          "sigma_TL_nb": {
+            "val": 0.409,
+            "stat": 0.013,
+            "syst_uncorr": 0.015
+          },
+          "sigma_LL_nb": {
+            "val": 0.029,
+            "stat": 0.013,
+            "syst_uncorr": 0.0
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.965,
+          "sigma_tot_tableII_nb": {
+            "val": 0.293,
+            "stat": 0.066,
+            "syst_uncorr": 0.009
+          },
+          "sigma_TT_nb": {
+            "val": 0.026,
+            "stat": 0.033,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.097,
+            "stat": 0.069,
+            "syst_uncorr": 0.008
+          },
+          "sigma_LL_nb": {
+            "val": 0.147,
+            "stat": 0.062,
+            "syst_uncorr": 0.024
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.975,
+          "sigma_tot_tableII_nb": {
+            "val": 0.229,
+            "stat": 0.063,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TT_nb": {
+            "val": 0.01,
+            "stat": 0.028,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.142,
+            "stat": 0.066,
+            "syst_uncorr": 0.014
+          },
+          "sigma_LL_nb": {
+            "val": 0.077,
+            "stat": 0.051,
+            "syst_uncorr": 0.014
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.985,
+          "sigma_tot_tableII_nb": {
+            "val": 0.257,
+            "stat": 0.061,
+            "syst_uncorr": 0.008
+          },
+          "sigma_TT_nb": {
+            "val": 0.091,
+            "stat": 0.047,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.125,
+            "stat": 0.079,
+            "syst_uncorr": 0.002
+          },
+          "sigma_LL_nb": {
+            "val": 0.03,
+            "stat": 0.036,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.995,
+          "sigma_tot_tableII_nb": {
+            "val": 0.17,
+            "stat": 0.058,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TT_nb": {
+            "val": 0.032,
+            "stat": 0.046,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.154,
+            "stat": 0.065,
+            "syst_uncorr": 0.019
+          },
+          "sigma_LL_nb": {
+            "val": 0.002,
+            "stat": 0.021,
+            "syst_uncorr": 0.0
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.005,
+          "sigma_tot_tableII_nb": {
+            "val": 0.233,
+            "stat": 0.061,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TT_nb": {
+            "val": 0.047,
+            "stat": 0.044,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.172,
+            "stat": 0.049,
+            "syst_uncorr": 0.021
+          },
+          "sigma_LL_nb": {
+            "val": -0.021,
+            "stat": 0.015,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.015,
+          "sigma_tot_tableII_nb": {
+            "val": 0.172,
+            "stat": 0.055,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TT_nb": {
+            "val": -0.017,
+            "stat": 0.017,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.155,
+            "stat": 0.044,
+            "syst_uncorr": 0.02
+          },
+          "sigma_LL_nb": {
+            "val": 0.022,
+            "stat": 0.028,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.025,
+          "sigma_tot_tableII_nb": {
+            "val": 0.26,
+            "stat": 0.06,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TT_nb": {
+            "val": -0.03,
+            "stat": 0.039,
+            "syst_uncorr": 0.026
+          },
+          "sigma_TL_nb": {
+            "val": 0.33,
+            "stat": 0.059,
+            "syst_uncorr": 0.02
+          },
+          "sigma_LL_nb": {
+            "val": -0.028,
+            "stat": 0.019,
+            "syst_uncorr": 0.007
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.035,
+          "sigma_tot_tableII_nb": {
+            "val": 0.244,
+            "stat": 0.061,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TT_nb": {
+            "val": 0.043,
+            "stat": 0.043,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.156,
+            "stat": 0.082,
+            "syst_uncorr": 0.014
+          },
+          "sigma_LL_nb": {
+            "val": 0.044,
+            "stat": 0.056,
+            "syst_uncorr": 0.011
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.045,
+          "sigma_tot_tableII_nb": {
+            "val": 0.282,
+            "stat": 0.065,
+            "syst_uncorr": 0.008
+          },
+          "sigma_TT_nb": {
+            "val": 0.023,
+            "stat": 0.042,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.209,
+            "stat": 0.079,
+            "syst_uncorr": 0.023
+          },
+          "sigma_LL_nb": {
+            "val": 0.036,
+            "stat": 0.045,
+            "syst_uncorr": 0.008
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.055,
+          "sigma_tot_tableII_nb": {
+            "val": 0.261,
+            "stat": 0.062,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TT_nb": {
+            "val": -0.011,
+            "stat": 0.025,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.251,
+            "stat": 0.07,
+            "syst_uncorr": 0.032
+          },
+          "sigma_LL_nb": {
+            "val": -0.017,
+            "stat": 0.046,
+            "syst_uncorr": 0.015
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.065,
+          "sigma_tot_tableII_nb": {
+            "val": 0.185,
+            "stat": 0.054,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TT_nb": {
+            "val": -0.01,
+            "stat": 0.027,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.227,
+            "stat": 0.044,
+            "syst_uncorr": 0.027
+          },
+          "sigma_LL_nb": {
+            "val": -0.027,
+            "stat": 0.014,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.075,
+          "sigma_tot_tableII_nb": {
+            "val": 0.265,
+            "stat": 0.062,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TT_nb": {
+            "val": 0.039,
+            "stat": 0.033,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.164,
+            "stat": 0.067,
+            "syst_uncorr": 0.017
+          },
+          "sigma_LL_nb": {
+            "val": 0.094,
+            "stat": 0.052,
+            "syst_uncorr": 0.016
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.085,
+          "sigma_tot_tableII_nb": {
+            "val": 0.16,
+            "stat": 0.053,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TT_nb": {
+            "val": -0.021,
+            "stat": 0.016,
+            "syst_uncorr": 0.009
+          },
+          "sigma_TL_nb": {
+            "val": 0.196,
+            "stat": 0.048,
+            "syst_uncorr": 0.015
+          },
+          "sigma_LL_nb": {
+            "val": -0.01,
+            "stat": 0.035,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.095,
+          "sigma_tot_tableII_nb": {
+            "val": 0.182,
+            "stat": 0.063,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TT_nb": {
+            "val": 0.058,
+            "stat": 0.041,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.199,
+            "stat": 0.05,
+            "syst_uncorr": 0.024
+          },
+          "sigma_LL_nb": {
+            "val": -0.024,
+            "stat": 0.011,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.105,
+          "sigma_tot_tableII_nb": {
+            "val": 0.178,
+            "stat": 0.055,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TT_nb": {
+            "val": 0.056,
+            "stat": 0.044,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.307,
+            "stat": 0.048,
+            "syst_uncorr": 0.025
+          },
+          "sigma_LL_nb": {
+            "val": -0.057,
+            "stat": 0.017,
+            "syst_uncorr": 0.011
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.115,
+          "sigma_tot_tableII_nb": {
+            "val": 0.221,
+            "stat": 0.057,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TT_nb": {
+            "val": 0.073,
+            "stat": 0.039,
+            "syst_uncorr": 0.013
+          },
+          "sigma_TL_nb": {
+            "val": 0.086,
+            "stat": 0.053,
+            "syst_uncorr": 0.013
+          },
+          "sigma_LL_nb": {
+            "val": 0.104,
+            "stat": 0.044,
+            "syst_uncorr": 0.014
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.125,
+          "sigma_tot_tableII_nb": {
+            "val": 0.25,
+            "stat": 0.061,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TT_nb": {
+            "val": 0.087,
+            "stat": 0.031,
+            "syst_uncorr": 0.012
+          },
+          "sigma_TL_nb": {
+            "val": 0.296,
+            "stat": 0.053,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": -0.014,
+            "stat": 0.021,
+            "syst_uncorr": 0.005
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.135,
+          "sigma_tot_tableII_nb": {
+            "val": 0.17,
+            "stat": 0.053,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TT_nb": {
+            "val": 0.1,
+            "stat": 0.044,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TL_nb": {
+            "val": 0.034,
+            "stat": 0.051,
+            "syst_uncorr": 0.002
+          },
+          "sigma_LL_nb": {
+            "val": 0.036,
+            "stat": 0.036,
+            "syst_uncorr": 0.008
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.145,
+          "sigma_tot_tableII_nb": {
+            "val": 0.183,
+            "stat": 0.055,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TT_nb": {
+            "val": 0.058,
+            "stat": 0.036,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.16,
+            "stat": 0.048,
+            "syst_uncorr": 0.01
+          },
+          "sigma_LL_nb": {
+            "val": -0.016,
+            "stat": 0.016,
+            "syst_uncorr": 0.005
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.155,
+          "sigma_tot_tableII_nb": {
+            "val": 0.042,
+            "stat": 0.042,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.012,
+            "stat": 0.008,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TL_nb": {
+            "val": -0.008,
+            "stat": 0.003,
+            "syst_uncorr": 0.001
+          },
+          "sigma_LL_nb": {
+            "val": 0.119,
+            "stat": 0.033,
+            "syst_uncorr": 0.018
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.165,
+          "sigma_tot_tableII_nb": {
+            "val": 0.108,
+            "stat": 0.043,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": -0.003,
+            "stat": 0.002,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TL_nb": {
+            "val": 0.117,
+            "stat": 0.041,
+            "syst_uncorr": 0.011
+          },
+          "sigma_LL_nb": {
+            "val": 0.02,
+            "stat": 0.034,
+            "syst_uncorr": 0.006
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.175,
+          "sigma_tot_tableII_nb": {
+            "val": 0.245,
+            "stat": 0.053,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TT_nb": {
+            "val": 0.0,
+            "stat": 0.02,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.195,
+            "stat": 0.06,
+            "syst_uncorr": 0.019
+          },
+          "sigma_LL_nb": {
+            "val": -0.009,
+            "stat": 0.037,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.185,
+          "sigma_tot_tableII_nb": {
+            "val": 0.22,
+            "stat": 0.054,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TT_nb": {
+            "val": 0.047,
+            "stat": 0.023,
+            "syst_uncorr": 0.013
+          },
+          "sigma_TL_nb": {
+            "val": 0.182,
+            "stat": 0.053,
+            "syst_uncorr": 0.002
+          },
+          "sigma_LL_nb": {
+            "val": 0.027,
+            "stat": 0.04,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.195,
+          "sigma_tot_tableII_nb": {
+            "val": 0.08,
+            "stat": 0.036,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": -0.004,
+            "stat": 0.03,
+            "syst_uncorr": 0.018
+          },
+          "sigma_TL_nb": {
+            "val": 0.154,
+            "stat": 0.033,
+            "syst_uncorr": 0.015
+          },
+          "sigma_LL_nb": {
+            "val": -0.044,
+            "stat": 0.016,
+            "syst_uncorr": 0.007
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.205,
+          "sigma_tot_tableII_nb": {
+            "val": 0.196,
+            "stat": 0.05,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TT_nb": {
+            "val": 0.038,
+            "stat": 0.033,
+            "syst_uncorr": 0.014
+          },
+          "sigma_TL_nb": {
+            "val": 0.073,
+            "stat": 0.054,
+            "syst_uncorr": 0.012
+          },
+          "sigma_LL_nb": {
+            "val": 0.007,
+            "stat": 0.025,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.215,
+          "sigma_tot_tableII_nb": {
+            "val": 0.07,
+            "stat": 0.038,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.042,
+            "stat": 0.005,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TL_nb": {
+            "val": 0.12,
+            "stat": 0.015,
+            "syst_uncorr": 0.013
+          },
+          "sigma_LL_nb": {
+            "val": 0.02,
+            "stat": 0.027,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.225,
+          "sigma_tot_tableII_nb": {
+            "val": 0.121,
+            "stat": 0.046,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": -0.006,
+            "stat": 0.027,
+            "syst_uncorr": 0.012
+          },
+          "sigma_TL_nb": {
+            "val": 0.175,
+            "stat": 0.047,
+            "syst_uncorr": 0.007
+          },
+          "sigma_LL_nb": {
+            "val": 0.032,
+            "stat": 0.025,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.235,
+          "sigma_tot_tableII_nb": {
+            "val": 0.166,
+            "stat": 0.044,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TT_nb": {
+            "val": 0.046,
+            "stat": 0.037,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.183,
+            "stat": 0.039,
+            "syst_uncorr": 0.018
+          },
+          "sigma_LL_nb": {
+            "val": -0.148,
+            "stat": 0.045,
+            "syst_uncorr": 0.027
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.245,
+          "sigma_tot_tableII_nb": {
+            "val": 0.149,
+            "stat": 0.051,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": -0.022,
+            "stat": 0.03,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TL_nb": {
+            "val": 0.154,
+            "stat": 0.063,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": 0.007,
+            "stat": 0.031,
+            "syst_uncorr": 0.005
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.255,
+          "sigma_tot_tableII_nb": {
+            "val": 0.126,
+            "stat": 0.042,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.069,
+            "stat": 0.031,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TL_nb": {
+            "val": 0.13,
+            "stat": 0.036,
+            "syst_uncorr": 0.014
+          },
+          "sigma_LL_nb": {
+            "val": 0.032,
+            "stat": 0.029,
+            "syst_uncorr": 0.0
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.265,
+          "sigma_tot_tableII_nb": {
+            "val": 0.108,
+            "stat": 0.042,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.051,
+            "stat": 0.03,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TL_nb": {
+            "val": 0.008,
+            "stat": 0.037,
+            "syst_uncorr": 0.0
+          },
+          "sigma_LL_nb": {
+            "val": 0.054,
+            "stat": 0.033,
+            "syst_uncorr": 0.009
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.275,
+          "sigma_tot_tableII_nb": {
+            "val": 0.197,
+            "stat": 0.049,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TT_nb": {
+            "val": 0.008,
+            "stat": 0.043,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.143,
+            "stat": 0.065,
+            "syst_uncorr": 0.017
+          },
+          "sigma_LL_nb": {
+            "val": 0.004,
+            "stat": 0.028,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.285,
+          "sigma_tot_tableII_nb": {
+            "val": 0.142,
+            "stat": 0.048,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": -0.052,
+            "stat": 0.037,
+            "syst_uncorr": 0.009
+          },
+          "sigma_TL_nb": {
+            "val": 0.244,
+            "stat": 0.044,
+            "syst_uncorr": 0.03
+          },
+          "sigma_LL_nb": {
+            "val": -0.028,
+            "stat": 0.011,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.295,
+          "sigma_tot_tableII_nb": {
+            "val": 0.145,
+            "stat": 0.047,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.021,
+            "stat": 0.029,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.154,
+            "stat": 0.055,
+            "syst_uncorr": 0.015
+          },
+          "sigma_LL_nb": {
+            "val": -0.004,
+            "stat": 0.033,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.305,
+          "sigma_tot_tableII_nb": {
+            "val": 0.07,
+            "stat": 0.032,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.004,
+            "stat": 0.026,
+            "syst_uncorr": 0.008
+          },
+          "sigma_TL_nb": {
+            "val": 0.175,
+            "stat": 0.06,
+            "syst_uncorr": 0.006
+          },
+          "sigma_LL_nb": {
+            "val": -0.152,
+            "stat": 0.114,
+            "syst_uncorr": 0.017
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.315,
+          "sigma_tot_tableII_nb": {
+            "val": 0.169,
+            "stat": 0.045,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.066,
+            "stat": 0.035,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.061,
+            "stat": 0.049,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": 0.021,
+            "stat": 0.035,
+            "syst_uncorr": 0.005
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.325,
+          "sigma_tot_tableII_nb": {
+            "val": 0.153,
+            "stat": 0.043,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.031,
+            "stat": 0.049,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.116,
+            "stat": 0.078,
+            "syst_uncorr": 0.013
+          },
+          "sigma_LL_nb": {
+            "val": 0.01,
+            "stat": 0.038,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.335,
+          "sigma_tot_tableII_nb": {
+            "val": 0.199,
+            "stat": 0.047,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.104,
+            "stat": 0.043,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.085,
+            "stat": 0.039,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": -0.011,
+            "stat": 0.013,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.345,
+          "sigma_tot_tableII_nb": {
+            "val": 0.179,
+            "stat": 0.044,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.038,
+            "stat": 0.019,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.185,
+            "stat": 0.045,
+            "syst_uncorr": 0.024
+          },
+          "sigma_LL_nb": {
+            "val": 0.022,
+            "stat": 0.032,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.355,
+          "sigma_tot_tableII_nb": {
+            "val": 0.104,
+            "stat": 0.036,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.01,
+            "stat": 0.019,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.062,
+            "stat": 0.041,
+            "syst_uncorr": 0.003
+          },
+          "sigma_LL_nb": {
+            "val": -0.016,
+            "stat": 0.019,
+            "syst_uncorr": 0.006
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.365,
+          "sigma_tot_tableII_nb": {
+            "val": 0.245,
+            "stat": 0.051,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.039,
+            "stat": 0.035,
+            "syst_uncorr": 0.014
+          },
+          "sigma_TL_nb": {
+            "val": 0.087,
+            "stat": 0.058,
+            "syst_uncorr": 0.006
+          },
+          "sigma_LL_nb": {
+            "val": 0.129,
+            "stat": 0.052,
+            "syst_uncorr": 0.009
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.375,
+          "sigma_tot_tableII_nb": {
+            "val": 0.205,
+            "stat": 0.05,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": -0.006,
+            "stat": 0.021,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.1,
+            "stat": 0.047,
+            "syst_uncorr": 0.01
+          },
+          "sigma_LL_nb": {
+            "val": 0.087,
+            "stat": 0.042,
+            "syst_uncorr": 0.015
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.385,
+          "sigma_tot_tableII_nb": {
+            "val": 0.201,
+            "stat": 0.047,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": -0.028,
+            "stat": 0.014,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.246,
+            "stat": 0.044,
+            "syst_uncorr": 0.024
+          },
+          "sigma_LL_nb": {
+            "val": -0.041,
+            "stat": 0.031,
+            "syst_uncorr": 0.006
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.395,
+          "sigma_tot_tableII_nb": {
+            "val": 0.112,
+            "stat": 0.037,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.045,
+            "stat": 0.017,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.133,
+            "stat": 0.029,
+            "syst_uncorr": 0.013
+          },
+          "sigma_LL_nb": {
+            "val": 0.006,
+            "stat": 0.03,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.405,
+          "sigma_tot_tableII_nb": {
+            "val": 0.156,
+            "stat": 0.041,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.019,
+            "stat": 0.027,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.162,
+            "stat": 0.048,
+            "syst_uncorr": 0.004
+          },
+          "sigma_LL_nb": {
+            "val": -0.017,
+            "stat": 0.017,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.415,
+          "sigma_tot_tableII_nb": {
+            "val": 0.147,
+            "stat": 0.044,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.018,
+            "stat": 0.025,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.071,
+            "stat": 0.051,
+            "syst_uncorr": 0.004
+          },
+          "sigma_LL_nb": {
+            "val": 0.074,
+            "stat": 0.042,
+            "syst_uncorr": 0.014
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.425,
+          "sigma_tot_tableII_nb": {
+            "val": 0.134,
+            "stat": 0.039,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.069,
+            "stat": 0.037,
+            "syst_uncorr": 0.018
+          },
+          "sigma_TL_nb": {
+            "val": 0.143,
+            "stat": 0.059,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": 0.045,
+            "stat": 0.037,
+            "syst_uncorr": 0.005
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.435,
+          "sigma_tot_tableII_nb": {
+            "val": 0.133,
+            "stat": 0.038,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.015,
+            "stat": 0.014,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.145,
+            "stat": 0.035,
+            "syst_uncorr": 0.017
+          },
+          "sigma_LL_nb": {
+            "val": -0.014,
+            "stat": 0.016,
+            "syst_uncorr": 0.0
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.445,
+          "sigma_tot_tableII_nb": {
+            "val": 0.152,
+            "stat": 0.041,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.014,
+            "stat": 0.017,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.087,
+            "stat": 0.042,
+            "syst_uncorr": 0.007
+          },
+          "sigma_LL_nb": {
+            "val": 0.045,
+            "stat": 0.031,
+            "syst_uncorr": 0.006
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.455,
+          "sigma_tot_tableII_nb": {
+            "val": 0.165,
+            "stat": 0.041,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.0,
+            "stat": 0.017,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.169,
+            "stat": 0.035,
+            "syst_uncorr": 0.019
+          },
+          "sigma_LL_nb": {
+            "val": -0.02,
+            "stat": 0.013,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.465,
+          "sigma_tot_tableII_nb": {
+            "val": 0.066,
+            "stat": 0.029,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": -0.014,
+            "stat": 0.011,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.057,
+            "stat": 0.017,
+            "syst_uncorr": 0.003
+          },
+          "sigma_LL_nb": {
+            "val": -0.067,
+            "stat": 0.019,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.475,
+          "sigma_tot_tableII_nb": {
+            "val": 0.138,
+            "stat": 0.038,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.071,
+            "stat": 0.032,
+            "syst_uncorr": 0.013
+          },
+          "sigma_TL_nb": {
+            "val": 0.1,
+            "stat": 0.042,
+            "syst_uncorr": 0.006
+          },
+          "sigma_LL_nb": {
+            "val": 0.028,
+            "stat": 0.029,
+            "syst_uncorr": 0.01
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.485,
+          "sigma_tot_tableII_nb": {
+            "val": 0.192,
+            "stat": 0.042,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.005,
+            "stat": 0.021,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TL_nb": {
+            "val": 0.178,
+            "stat": 0.041,
+            "syst_uncorr": 0.006
+          },
+          "sigma_LL_nb": {
+            "val": -0.02,
+            "stat": 0.015,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.495,
+          "sigma_tot_tableII_nb": {
+            "val": 0.181,
+            "stat": 0.043,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.028,
+            "stat": 0.027,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TL_nb": {
+            "val": 0.125,
+            "stat": 0.049,
+            "syst_uncorr": 0.004
+          },
+          "sigma_LL_nb": {
+            "val": 0.023,
+            "stat": 0.029,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.505,
+          "sigma_tot_tableII_nb": {
+            "val": 0.158,
+            "stat": 0.039,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.044,
+            "stat": 0.029,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.064,
+            "stat": 0.047,
+            "syst_uncorr": 0.003
+          },
+          "sigma_LL_nb": {
+            "val": 0.019,
+            "stat": 0.02,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.515,
+          "sigma_tot_tableII_nb": {
+            "val": 0.11,
+            "stat": 0.037,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.017,
+            "stat": 0.024,
+            "syst_uncorr": 0.01
+          },
+          "sigma_TL_nb": {
+            "val": 0.114,
+            "stat": 0.042,
+            "syst_uncorr": 0.009
+          },
+          "sigma_LL_nb": {
+            "val": -0.006,
+            "stat": 0.024,
+            "syst_uncorr": 0.012
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.525,
+          "sigma_tot_tableII_nb": {
+            "val": 0.176,
+            "stat": 0.042,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.015,
+            "stat": 0.024,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TL_nb": {
+            "val": 0.171,
+            "stat": 0.033,
+            "syst_uncorr": 0.021
+          },
+          "sigma_LL_nb": {
+            "val": -0.02,
+            "stat": 0.009,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.535,
+          "sigma_tot_tableII_nb": {
+            "val": 0.163,
+            "stat": 0.039,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.011,
+            "stat": 0.008,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TL_nb": {
+            "val": 0.123,
+            "stat": 0.008,
+            "syst_uncorr": 0.013
+          },
+          "sigma_LL_nb": {
+            "val": 0.005,
+            "stat": 0.008,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.545,
+          "sigma_tot_tableII_nb": {
+            "val": 0.072,
+            "stat": 0.028,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": -0.002,
+            "stat": 0.005,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.073,
+            "stat": 0.029,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": 0.003,
+            "stat": 0.014,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.555,
+          "sigma_tot_tableII_nb": {
+            "val": 0.074,
+            "stat": 0.03,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.023,
+            "stat": 0.015,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TL_nb": {
+            "val": 0.072,
+            "stat": 0.022,
+            "syst_uncorr": 0.011
+          },
+          "sigma_LL_nb": {
+            "val": 0.003,
+            "stat": 0.007,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.565,
+          "sigma_tot_tableII_nb": {
+            "val": 0.042,
+            "stat": 0.028,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.003,
+            "stat": 0.015,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TL_nb": {
+            "val": 0.053,
+            "stat": 0.031,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": 0.007,
+            "stat": 0.022,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.575,
+          "sigma_tot_tableII_nb": {
+            "val": 0.089,
+            "stat": 0.032,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.003,
+            "stat": 0.01,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TL_nb": {
+            "val": 0.078,
+            "stat": 0.036,
+            "syst_uncorr": 0.008
+          },
+          "sigma_LL_nb": {
+            "val": 0.022,
+            "stat": 0.026,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.585,
+          "sigma_tot_tableII_nb": {
+            "val": 0.069,
+            "stat": 0.03,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.006,
+            "stat": 0.029,
+            "syst_uncorr": 0.018
+          },
+          "sigma_TL_nb": {
+            "val": 0.15,
+            "stat": 0.119,
+            "syst_uncorr": 0.01
+          },
+          "sigma_LL_nb": {
+            "val": 0.005,
+            "stat": 0.014,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.595,
+          "sigma_tot_tableII_nb": {
+            "val": 0.156,
+            "stat": 0.038,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.047,
+            "stat": 0.028,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.095,
+            "stat": 0.041,
+            "syst_uncorr": 0.001
+          },
+          "sigma_LL_nb": {
+            "val": 0.02,
+            "stat": 0.023,
+            "syst_uncorr": 0.0
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.605,
+          "sigma_tot_tableII_nb": {
+            "val": 0.039,
+            "stat": 0.021,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.015,
+            "stat": 0.018,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TL_nb": {
+            "val": 0.043,
+            "stat": 0.015,
+            "syst_uncorr": 0.006
+          },
+          "sigma_LL_nb": {
+            "val": -0.014,
+            "stat": 0.006,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.615,
+          "sigma_tot_tableII_nb": {
+            "val": 0.063,
+            "stat": 0.026,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": 0.031,
+            "stat": 0.018,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.042,
+            "stat": 0.035,
+            "syst_uncorr": 0.004
+          },
+          "sigma_LL_nb": {
+            "val": 0.032,
+            "stat": 0.014,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.625,
+          "sigma_tot_tableII_nb": {
+            "val": 0.035,
+            "stat": 0.025,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": -0.01,
+            "stat": 0.015,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.027,
+            "stat": 0.021,
+            "syst_uncorr": 0.013
+          },
+          "sigma_LL_nb": {
+            "val": 0.06,
+            "stat": 0.027,
+            "syst_uncorr": 0.008
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.635,
+          "sigma_tot_tableII_nb": {
+            "val": 0.106,
+            "stat": 0.037,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.053,
+            "stat": 0.04,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.056,
+            "stat": 0.062,
+            "syst_uncorr": 0.006
+          },
+          "sigma_LL_nb": {
+            "val": 0.017,
+            "stat": 0.032,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.645,
+          "sigma_tot_tableII_nb": {
+            "val": 0.077,
+            "stat": 0.026,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.011,
+            "stat": 0.014,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.073,
+            "stat": 0.028,
+            "syst_uncorr": 0.0
+          },
+          "sigma_LL_nb": {
+            "val": 0.006,
+            "stat": 0.011,
+            "syst_uncorr": 0.0
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.655,
+          "sigma_tot_tableII_nb": {
+            "val": 0.094,
+            "stat": 0.029,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.033,
+            "stat": 0.024,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TL_nb": {
+            "val": 0.039,
+            "stat": 0.036,
+            "syst_uncorr": 0.013
+          },
+          "sigma_LL_nb": {
+            "val": 0.014,
+            "stat": 0.015,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.665,
+          "sigma_tot_tableII_nb": {
+            "val": 0.051,
+            "stat": 0.021,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TT_nb": {
+            "val": -0.012,
+            "stat": 0.027,
+            "syst_uncorr": 0.008
+          },
+          "sigma_TL_nb": {
+            "val": 0.091,
+            "stat": 0.024,
+            "syst_uncorr": 0.029
+          },
+          "sigma_LL_nb": {
+            "val": 0.028,
+            "stat": 0.018,
+            "syst_uncorr": 0.006
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.675,
+          "sigma_tot_tableII_nb": {
+            "val": 0.055,
+            "stat": 0.026,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.047,
+            "stat": 0.012,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.111,
+            "stat": 0.015,
+            "syst_uncorr": 0.013
+          },
+          "sigma_LL_nb": {
+            "val": -0.012,
+            "stat": 0.006,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.685,
+          "sigma_tot_tableII_nb": {
+            "val": 0.123,
+            "stat": 0.032,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.019,
+            "stat": 0.019,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.083,
+            "stat": 0.031,
+            "syst_uncorr": 0.004
+          },
+          "sigma_LL_nb": {
+            "val": -0.004,
+            "stat": 0.014,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.695,
+          "sigma_tot_tableII_nb": {
+            "val": 0.098,
+            "stat": 0.028,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.03,
+            "stat": 0.019,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.045,
+            "stat": 0.026,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": 0.003,
+            "stat": 0.014,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.705,
+          "sigma_tot_tableII_nb": {
+            "val": 0.142,
+            "stat": 0.034,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.016,
+            "stat": 0.016,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.085,
+            "stat": 0.032,
+            "syst_uncorr": 0.009
+          },
+          "sigma_LL_nb": {
+            "val": 0.018,
+            "stat": 0.019,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.715,
+          "sigma_tot_tableII_nb": {
+            "val": 0.102,
+            "stat": 0.03,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.037,
+            "stat": 0.026,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.052,
+            "stat": 0.039,
+            "syst_uncorr": 0.0
+          },
+          "sigma_LL_nb": {
+            "val": 0.012,
+            "stat": 0.025,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.725,
+          "sigma_tot_tableII_nb": {
+            "val": 0.085,
+            "stat": 0.029,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.007,
+            "stat": 0.005,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.079,
+            "stat": 0.007,
+            "syst_uncorr": 0.004
+          },
+          "sigma_LL_nb": {
+            "val": 0.012,
+            "stat": 0.006,
+            "syst_uncorr": 0.0
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.735,
+          "sigma_tot_tableII_nb": {
+            "val": 0.102,
+            "stat": 0.028,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.028,
+            "stat": 0.044,
+            "syst_uncorr": 0.006
+          },
+          "sigma_TL_nb": {
+            "val": 0.058,
+            "stat": 0.06,
+            "syst_uncorr": 0.013
+          },
+          "sigma_LL_nb": {
+            "val": 0.033,
+            "stat": 0.049,
+            "syst_uncorr": 0.005
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.745,
+          "sigma_tot_tableII_nb": {
+            "val": 0.059,
+            "stat": 0.025,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.028,
+            "stat": 0.027,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.024,
+            "stat": 0.031,
+            "syst_uncorr": 0.004
+          },
+          "sigma_LL_nb": {
+            "val": 0.015,
+            "stat": 0.016,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.755,
+          "sigma_tot_tableII_nb": {
+            "val": 0.097,
+            "stat": 0.028,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.005,
+            "stat": 0.019,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.098,
+            "stat": 0.033,
+            "syst_uncorr": 0.012
+          },
+          "sigma_LL_nb": {
+            "val": 0.007,
+            "stat": 0.017,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.765,
+          "sigma_tot_tableII_nb": {
+            "val": 0.088,
+            "stat": 0.029,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.006,
+            "stat": 0.012,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": -0.001,
+            "stat": 0.01,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": 0.062,
+            "stat": 0.023,
+            "syst_uncorr": 0.008
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.775,
+          "sigma_tot_tableII_nb": {
+            "val": 0.071,
+            "stat": 0.023,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.017,
+            "stat": 0.014,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.057,
+            "stat": 0.012,
+            "syst_uncorr": 0.006
+          },
+          "sigma_LL_nb": {
+            "val": -0.02,
+            "stat": 0.005,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.785,
+          "sigma_tot_tableII_nb": {
+            "val": 0.055,
+            "stat": 0.025,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.015,
+            "stat": 0.005,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.069,
+            "stat": 0.024,
+            "syst_uncorr": 0.008
+          },
+          "sigma_LL_nb": {
+            "val": 0.021,
+            "stat": 0.02,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.795,
+          "sigma_tot_tableII_nb": {
+            "val": 0.078,
+            "stat": 0.025,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.048,
+            "stat": 0.025,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TL_nb": {
+            "val": 0.041,
+            "stat": 0.026,
+            "syst_uncorr": 0.0
+          },
+          "sigma_LL_nb": {
+            "val": 0.001,
+            "stat": 0.011,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.805,
+          "sigma_tot_tableII_nb": {
+            "val": 0.103,
+            "stat": 0.028,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": -0.005,
+            "stat": 0.012,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.101,
+            "stat": 0.032,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": -0.015,
+            "stat": 0.013,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.815,
+          "sigma_tot_tableII_nb": {
+            "val": 0.085,
+            "stat": 0.025,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": -0.009,
+            "stat": 0.013,
+            "syst_uncorr": 0.008
+          },
+          "sigma_TL_nb": {
+            "val": 0.11,
+            "stat": 0.03,
+            "syst_uncorr": 0.007
+          },
+          "sigma_LL_nb": {
+            "val": -0.019,
+            "stat": 0.021,
+            "syst_uncorr": 0.005
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.825,
+          "sigma_tot_tableII_nb": {
+            "val": 0.088,
+            "stat": 0.026,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.052,
+            "stat": 0.026,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.019,
+            "stat": 0.024,
+            "syst_uncorr": 0.003
+          },
+          "sigma_LL_nb": {
+            "val": 0.01,
+            "stat": 0.012,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.835,
+          "sigma_tot_tableII_nb": {
+            "val": 0.114,
+            "stat": 0.028,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.039,
+            "stat": 0.015,
+            "syst_uncorr": 0.007
+          },
+          "sigma_TL_nb": {
+            "val": 0.037,
+            "stat": 0.019,
+            "syst_uncorr": 0.005
+          },
+          "sigma_LL_nb": {
+            "val": 0.06,
+            "stat": 0.02,
+            "syst_uncorr": 0.005
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.845,
+          "sigma_tot_tableII_nb": {
+            "val": 0.058,
+            "stat": 0.021,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.016,
+            "stat": 0.013,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TL_nb": {
+            "val": 0.061,
+            "stat": 0.027,
+            "syst_uncorr": 0.001
+          },
+          "sigma_LL_nb": {
+            "val": -0.013,
+            "stat": 0.02,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.855,
+          "sigma_tot_tableII_nb": {
+            "val": 0.095,
+            "stat": 0.029,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": -0.012,
+            "stat": 0.004,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.115,
+            "stat": 0.03,
+            "syst_uncorr": 0.013
+          },
+          "sigma_LL_nb": {
+            "val": 0.002,
+            "stat": 0.023,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.865,
+          "sigma_tot_tableII_nb": {
+            "val": 0.041,
+            "stat": 0.019,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.04,
+            "stat": 0.009,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.107,
+            "stat": 0.014,
+            "syst_uncorr": 0.012
+          },
+          "sigma_LL_nb": {
+            "val": -0.051,
+            "stat": 0.02,
+            "syst_uncorr": 0.006
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.875,
+          "sigma_tot_tableII_nb": {
+            "val": 0.041,
+            "stat": 0.018,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.011,
+            "stat": 0.009,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.106,
+            "stat": 0.012,
+            "syst_uncorr": 0.014
+          },
+          "sigma_LL_nb": {
+            "val": -0.085,
+            "stat": 0.011,
+            "syst_uncorr": 0.011
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.885,
+          "sigma_tot_tableII_nb": {
+            "val": 0.103,
+            "stat": 0.027,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.042,
+            "stat": 0.022,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.015,
+            "stat": 0.026,
+            "syst_uncorr": 0.001
+          },
+          "sigma_LL_nb": {
+            "val": 0.038,
+            "stat": 0.021,
+            "syst_uncorr": 0.006
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.895,
+          "sigma_tot_tableII_nb": {
+            "val": 0.07,
+            "stat": 0.022,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": -0.008,
+            "stat": 0.01,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.054,
+            "stat": 0.024,
+            "syst_uncorr": 0.006
+          },
+          "sigma_LL_nb": {
+            "val": 0.023,
+            "stat": 0.018,
+            "syst_uncorr": 0.004
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.905,
+          "sigma_tot_tableII_nb": {
+            "val": 0.08,
+            "stat": 0.023,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.002,
+            "stat": 0.011,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.05,
+            "stat": 0.028,
+            "syst_uncorr": 0.009
+          },
+          "sigma_LL_nb": {
+            "val": 0.002,
+            "stat": 0.009,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.915,
+          "sigma_tot_tableII_nb": {
+            "val": 0.073,
+            "stat": 0.022,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.007,
+            "stat": 0.012,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.069,
+            "stat": 0.023,
+            "syst_uncorr": 0.004
+          },
+          "sigma_LL_nb": {
+            "val": -0.007,
+            "stat": 0.008,
+            "syst_uncorr": 0.0
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.925,
+          "sigma_tot_tableII_nb": {
+            "val": 0.079,
+            "stat": 0.023,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.01,
+            "stat": 0.024,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.03,
+            "stat": 0.033,
+            "syst_uncorr": 0.002
+          },
+          "sigma_LL_nb": {
+            "val": 0.009,
+            "stat": 0.013,
+            "syst_uncorr": 0.0
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.935,
+          "sigma_tot_tableII_nb": {
+            "val": 0.065,
+            "stat": 0.02,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.007,
+            "stat": 0.014,
+            "syst_uncorr": 0.0
+          },
+          "sigma_TL_nb": {
+            "val": 0.049,
+            "stat": 0.011,
+            "syst_uncorr": 0.006
+          },
+          "sigma_LL_nb": {
+            "val": -0.006,
+            "stat": 0.001,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.945,
+          "sigma_tot_tableII_nb": {
+            "val": 0.03,
+            "stat": 0.016,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": -0.014,
+            "stat": 0.022,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.056,
+            "stat": 0.014,
+            "syst_uncorr": 0.007
+          },
+          "sigma_LL_nb": {
+            "val": -0.007,
+            "stat": 0.002,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.955,
+          "sigma_tot_tableII_nb": {
+            "val": 0.056,
+            "stat": 0.023,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.034,
+            "stat": 0.011,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TL_nb": {
+            "val": 0.069,
+            "stat": 0.021,
+            "syst_uncorr": 0.009
+          },
+          "sigma_LL_nb": {
+            "val": 0.032,
+            "stat": 0.022,
+            "syst_uncorr": 0.001
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.965,
+          "sigma_tot_tableII_nb": {
+            "val": 0.107,
+            "stat": 0.025,
+            "syst_uncorr": 0.003
+          },
+          "sigma_TT_nb": {
+            "val": -0.011,
+            "stat": 0.016,
+            "syst_uncorr": 0.004
+          },
+          "sigma_TL_nb": {
+            "val": 0.158,
+            "stat": 0.026,
+            "syst_uncorr": 0.014
+          },
+          "sigma_LL_nb": {
+            "val": -0.046,
+            "stat": 0.011,
+            "syst_uncorr": 0.008
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.975,
+          "sigma_tot_tableII_nb": {
+            "val": 0.056,
+            "stat": 0.019,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TT_nb": {
+            "val": 0.033,
+            "stat": 0.011,
+            "syst_uncorr": 0.002
+          },
+          "sigma_TL_nb": {
+            "val": 0.079,
+            "stat": 0.019,
+            "syst_uncorr": 0.008
+          },
+          "sigma_LL_nb": {
+            "val": -0.006,
+            "stat": 0.003,
+            "syst_uncorr": 0.002
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.985,
+          "sigma_tot_tableII_nb": {
+            "val": 0.042,
+            "stat": 0.017,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.019,
+            "stat": 0.013,
+            "syst_uncorr": 0.005
+          },
+          "sigma_TL_nb": {
+            "val": 0.041,
+            "stat": 0.022,
+            "syst_uncorr": 0.004
+          },
+          "sigma_LL_nb": {
+            "val": 0.029,
+            "stat": 0.022,
+            "syst_uncorr": 0.003
+          }
+        },
+        {
+          "sqrt_s_GeV": 5.995,
+          "sigma_tot_tableII_nb": {
+            "val": 0.038,
+            "stat": 0.015,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TT_nb": {
+            "val": 0.052,
+            "stat": 0.012,
+            "syst_uncorr": 0.001
+          },
+          "sigma_TL_nb": {
+            "val": 0.009,
+            "stat": 0.019,
+            "syst_uncorr": 0.002
+          },
+          "sigma_LL_nb": {
+            "val": 0.013,
+            "stat": 0.009,
+            "syst_uncorr": 0.0
+          }
+        }
+      ]
+    },
+    "2112.06477": {
+      "arxiv_id": "2112.06477v1",
+      "source_url": "https://arxiv.org/abs/2112.06477",
+      "eprint_source_file": "dstardstar.tex",
+      "collaboration": "BESIII Collaboration",
+      "title": "Cross section measurements of the e+e- -> D*+D*- and e+e- -> D*+D- processes at center-of-mass energies from 4.085 to 4.600 GeV",
+      "journal_ref": "JHEP 05 (2022) 155",
+      "doi": "10.1007/JHEP05(2022)155",
+      "integrated_luminosity_fb_inv": 15.7,
+      "n_energy_points": 28,
+      "energy_range_GeV": [
+        4.0854,
+        4.5995
+      ],
+      "common_systematic_uncertainty_rel": 0.0449,
+      "common_syst_breakdown_percent": {
+        "luminosity": 1.0,
+        "tracking_per_track": 1.0,
+        "pid_per_track": 1.0,
+        "BF_Dstar_to_D0pi": 0.74,
+        "BF_D0_to_Kpi": 0.78,
+        "total_common": 4.49
+      },
+      "note": "sigma_Born_avg_pb is the D'Agostini correlated average of reconstructed D*+ and D*- tags; its quoted err_tot includes statistical, uncommon systematic, and 4.49% common systematic uncertainties.",
+      "table_1_28_energy_points": [
+        {
+          "sqrt_s_GeV": 4.0854,
+          "L_int_pb_inv": 52.9,
+          "Dstar_plus": {
+            "N_sig": 188,
+            "N_sig_err": 15,
+            "eff": 0.055,
+            "isr_vp_factor": 0.845,
+            "sigma_Born_pb": {
+              "val": 2867.0,
+              "stat": 228.0,
+              "syst": 174.0
+            },
+            "syst_uncommon_percent": 4.07
+          },
+          "Dstar_minus": {
+            "N_sig": 194,
+            "N_sig_err": 16,
+            "eff": 0.054,
+            "isr_vp_factor": 0.838,
+            "sigma_Born_pb": {
+              "val": 3009.0,
+              "stat": 241.0,
+              "syst": 144.0
+            },
+            "syst_uncommon_percent": 1.67
+          },
+          "sigma_Born_avg_pb": {
+            "val": 2949.0,
+            "err_tot": 259.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 2.949,
+            "err_tot": 0.259
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.1285,
+          "L_int_pb_inv": 393.4,
+          "Dstar_plus": {
+            "N_sig": 2374,
+            "N_sig_err": 53,
+            "eff": 0.082,
+            "isr_vp_factor": 0.863,
+            "sigma_Born_pb": {
+              "val": 3205.0,
+              "stat": 72.0,
+              "syst": 168.0
+            },
+            "syst_uncommon_percent": 2.73
+          },
+          "Dstar_minus": {
+            "N_sig": 2379,
+            "N_sig_err": 53,
+            "eff": 0.083,
+            "isr_vp_factor": 0.874,
+            "sigma_Born_pb": {
+              "val": 3121.0,
+              "stat": 70.0,
+              "syst": 159.0
+            },
+            "syst_uncommon_percent": 2.43
+          },
+          "sigma_Born_avg_pb": {
+            "val": 3158.0,
+            "err_tot": 178.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 3.158,
+            "err_tot": 0.178
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.1574,
+          "L_int_pb_inv": 406.9,
+          "Dstar_plus": {
+            "N_sig": 3086,
+            "N_sig_err": 61,
+            "eff": 0.1,
+            "isr_vp_factor": 0.893,
+            "sigma_Born_pb": {
+              "val": 3177.0,
+              "stat": 63.0,
+              "syst": 164.0
+            },
+            "syst_uncommon_percent": 2.56
+          },
+          "Dstar_minus": {
+            "N_sig": 2972,
+            "N_sig_err": 60,
+            "eff": 0.1,
+            "isr_vp_factor": 0.897,
+            "sigma_Born_pb": {
+              "val": 3052.0,
+              "stat": 61.0,
+              "syst": 154.0
+            },
+            "syst_uncommon_percent": 2.33
+          },
+          "sigma_Born_avg_pb": {
+            "val": 3106.0,
+            "err_tot": 170.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 3.106,
+            "err_tot": 0.17
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.178,
+          "L_int_pb_inv": 3189.0,
+          "Dstar_plus": {
+            "N_sig": 25370,
+            "N_sig_err": 171,
+            "eff": 0.12,
+            "isr_vp_factor": 0.935,
+            "sigma_Born_pb": {
+              "val": 2652.0,
+              "stat": 18.0,
+              "syst": 122.0
+            },
+            "syst_uncommon_percent": 1.05
+          },
+          "Dstar_minus": {
+            "N_sig": 25697,
+            "N_sig_err": 171,
+            "eff": 0.12,
+            "isr_vp_factor": 0.932,
+            "sigma_Born_pb": {
+              "val": 2701.0,
+              "stat": 18.0,
+              "syst": 137.0
+            },
+            "syst_uncommon_percent": 2.38
+          },
+          "sigma_Born_avg_pb": {
+            "val": 2662.0,
+            "err_tot": 126.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 2.662,
+            "err_tot": 0.126
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.1886,
+          "L_int_pb_inv": 570.0,
+          "Dstar_plus": {
+            "N_sig": 4358,
+            "N_sig_err": 72,
+            "eff": 0.121,
+            "isr_vp_factor": 0.946,
+            "sigma_Born_pb": {
+              "val": 2496.0,
+              "stat": 41.0,
+              "syst": 119.0
+            },
+            "syst_uncommon_percent": 1.65
+          },
+          "Dstar_minus": {
+            "N_sig": 4276,
+            "N_sig_err": 71,
+            "eff": 0.122,
+            "isr_vp_factor": 0.958,
+            "sigma_Born_pb": {
+              "val": 2394.0,
+              "stat": 40.0,
+              "syst": 119.0
+            },
+            "syst_uncommon_percent": 2.17
+          },
+          "sigma_Born_avg_pb": {
+            "val": 2448.0,
+            "err_tot": 126.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 2.448,
+            "err_tot": 0.126
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.1989,
+          "L_int_pb_inv": 526.0,
+          "Dstar_plus": {
+            "N_sig": 3608,
+            "N_sig_err": 65,
+            "eff": 0.125,
+            "isr_vp_factor": 1.0,
+            "sigma_Born_pb": {
+              "val": 2046.0,
+              "stat": 37.0,
+              "syst": 98.0
+            },
+            "syst_uncommon_percent": 1.69
+          },
+          "Dstar_minus": {
+            "N_sig": 3651,
+            "N_sig_err": 66,
+            "eff": 0.126,
+            "isr_vp_factor": 0.987,
+            "sigma_Born_pb": {
+              "val": 2081.0,
+              "stat": 37.0,
+              "syst": 104.0
+            },
+            "syst_uncommon_percent": 2.24
+          },
+          "sigma_Born_avg_pb": {
+            "val": 2061.0,
+            "err_tot": 107.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 2.061,
+            "err_tot": 0.107
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.2092,
+          "L_int_pb_inv": 572.1,
+          "Dstar_plus": {
+            "N_sig": 3318,
+            "N_sig_err": 64,
+            "eff": 0.128,
+            "isr_vp_factor": 1.057,
+            "sigma_Born_pb": {
+              "val": 1600.0,
+              "stat": 31.0,
+              "syst": 84.0
+            },
+            "syst_uncommon_percent": 2.78
+          },
+          "Dstar_minus": {
+            "N_sig": 3440,
+            "N_sig_err": 65,
+            "eff": 0.128,
+            "isr_vp_factor": 1.037,
+            "sigma_Born_pb": {
+              "val": 1689.0,
+              "stat": 32.0,
+              "syst": 91.0
+            },
+            "syst_uncommon_percent": 2.98
+          },
+          "sigma_Born_avg_pb": {
+            "val": 1638.0,
+            "err_tot": 92.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 1.638,
+            "err_tot": 0.092
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.2171,
+          "L_int_pb_inv": 569.2,
+          "Dstar_plus": {
+            "N_sig": 2653,
+            "N_sig_err": 59,
+            "eff": 0.127,
+            "isr_vp_factor": 1.208,
+            "sigma_Born_pb": {
+              "val": 1136.0,
+              "stat": 25.0,
+              "syst": 55.0
+            },
+            "syst_uncommon_percent": 1.76
+          },
+          "Dstar_minus": {
+            "N_sig": 2710,
+            "N_sig_err": 59,
+            "eff": 0.124,
+            "isr_vp_factor": 1.228,
+            "sigma_Born_pb": {
+              "val": 1170.0,
+              "stat": 26.0,
+              "syst": 59.0
+            },
+            "syst_uncommon_percent": 2.27
+          },
+          "sigma_Born_avg_pb": {
+            "val": 1150.0,
+            "err_tot": 62.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 1.15,
+            "err_tot": 0.062
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.2263,
+          "L_int_pb_inv": 1100.9,
+          "Dstar_plus": {
+            "N_sig": 4150,
+            "N_sig_err": 77,
+            "eff": 0.137,
+            "isr_vp_factor": 1.365,
+            "sigma_Born_pb": {
+              "val": 754.0,
+              "stat": 14.0,
+              "syst": 36.0
+            },
+            "syst_uncommon_percent": 1.68
+          },
+          "Dstar_minus": {
+            "N_sig": 3890,
+            "N_sig_err": 74,
+            "eff": 0.136,
+            "isr_vp_factor": 1.463,
+            "sigma_Born_pb": {
+              "val": 665.0,
+              "stat": 13.0,
+              "syst": 32.0
+            },
+            "syst_uncommon_percent": 1.7
+          },
+          "sigma_Born_avg_pb": {
+            "val": 696.0,
+            "err_tot": 36.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.696,
+            "err_tot": 0.036
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.2357,
+          "L_int_pb_inv": 530.3,
+          "Dstar_plus": {
+            "N_sig": 1233,
+            "N_sig_err": 48,
+            "eff": 0.128,
+            "isr_vp_factor": 2.105,
+            "sigma_Born_pb": {
+              "val": 323.0,
+              "stat": 12.0,
+              "syst": 19.0
+            },
+            "syst_uncommon_percent": 3.67
+          },
+          "Dstar_minus": {
+            "N_sig": 1188,
+            "N_sig_err": 45,
+            "eff": 0.126,
+            "isr_vp_factor": 1.994,
+            "sigma_Born_pb": {
+              "val": 332.0,
+              "stat": 13.0,
+              "syst": 19.0
+            },
+            "syst_uncommon_percent": 3.69
+          },
+          "sigma_Born_avg_pb": {
+            "val": 327.0,
+            "err_tot": 23.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.327,
+            "err_tot": 0.023
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.2438,
+          "L_int_pb_inv": 538.1,
+          "Dstar_plus": {
+            "N_sig": 1030,
+            "N_sig_err": 45,
+            "eff": 0.123,
+            "isr_vp_factor": 2.249,
+            "sigma_Born_pb": {
+              "val": 258.0,
+              "stat": 11.0,
+              "syst": 16.0
+            },
+            "syst_uncommon_percent": 4.07
+          },
+          "Dstar_minus": {
+            "N_sig": 954,
+            "N_sig_err": 44,
+            "eff": 0.123,
+            "isr_vp_factor": 2.313,
+            "sigma_Born_pb": {
+              "val": 234.0,
+              "stat": 11.0,
+              "syst": 14.0
+            },
+            "syst_uncommon_percent": 4.21
+          },
+          "sigma_Born_avg_pb": {
+            "val": 245.0,
+            "err_tot": 19.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.245,
+            "err_tot": 0.019
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.258,
+          "L_int_pb_inv": 828.4,
+          "Dstar_plus": {
+            "N_sig": 1474,
+            "N_sig_err": 52,
+            "eff": 0.133,
+            "isr_vp_factor": 2.024,
+            "sigma_Born_pb": {
+              "val": 247.0,
+              "stat": 9.0,
+              "syst": 15.0
+            },
+            "syst_uncommon_percent": 3.84
+          },
+          "Dstar_minus": {
+            "N_sig": 1561,
+            "N_sig_err": 57,
+            "eff": 0.135,
+            "isr_vp_factor": 2.026,
+            "sigma_Born_pb": {
+              "val": 258.0,
+              "stat": 9.0,
+              "syst": 15.0
+            },
+            "syst_uncommon_percent": 3.63
+          },
+          "sigma_Born_avg_pb": {
+            "val": 252.0,
+            "err_tot": 17.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.252,
+            "err_tot": 0.017
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.2668,
+          "L_int_pb_inv": 531.1,
+          "Dstar_plus": {
+            "N_sig": 990,
+            "N_sig_err": 43,
+            "eff": 0.135,
+            "isr_vp_factor": 1.755,
+            "sigma_Born_pb": {
+              "val": 295.0,
+              "stat": 13.0,
+              "syst": 16.0
+            },
+            "syst_uncommon_percent": 3.29
+          },
+          "Dstar_minus": {
+            "N_sig": 1032,
+            "N_sig_err": 43,
+            "eff": 0.134,
+            "isr_vp_factor": 1.703,
+            "sigma_Born_pb": {
+              "val": 318.0,
+              "stat": 13.0,
+              "syst": 16.0
+            },
+            "syst_uncommon_percent": 2.01
+          },
+          "sigma_Born_avg_pb": {
+            "val": 308.0,
+            "err_tot": 20.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.308,
+            "err_tot": 0.02
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.2777,
+          "L_int_pb_inv": 175.7,
+          "Dstar_plus": {
+            "N_sig": 338,
+            "N_sig_err": 23,
+            "eff": 0.135,
+            "isr_vp_factor": 1.582,
+            "sigma_Born_pb": {
+              "val": 336.0,
+              "stat": 23.0,
+              "syst": 21.0
+            },
+            "syst_uncommon_percent": 4.53
+          },
+          "Dstar_minus": {
+            "N_sig": 367,
+            "N_sig_err": 25,
+            "eff": 0.136,
+            "isr_vp_factor": 1.532,
+            "sigma_Born_pb": {
+              "val": 375.0,
+              "stat": 25.0,
+              "syst": 19.0
+            },
+            "syst_uncommon_percent": 2.6
+          },
+          "sigma_Born_avg_pb": {
+            "val": 357.0,
+            "err_tot": 30.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.357,
+            "err_tot": 0.03
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.2879,
+          "L_int_pb_inv": 491.5,
+          "Dstar_plus": {
+            "N_sig": 1074,
+            "N_sig_err": 40,
+            "eff": 0.138,
+            "isr_vp_factor": 1.312,
+            "sigma_Born_pb": {
+              "val": 452.0,
+              "stat": 17.0,
+              "syst": 23.0
+            },
+            "syst_uncommon_percent": 2.46
+          },
+          "Dstar_minus": {
+            "N_sig": 1079,
+            "N_sig_err": 40,
+            "eff": 0.137,
+            "isr_vp_factor": 1.314,
+            "sigma_Born_pb": {
+              "val": 455.0,
+              "stat": 17.0,
+              "syst": 24.0
+            },
+            "syst_uncommon_percent": 2.57
+          },
+          "sigma_Born_avg_pb": {
+            "val": 454.0,
+            "err_tot": 29.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.454,
+            "err_tot": 0.029
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.3079,
+          "L_int_pb_inv": 45.1,
+          "Dstar_plus": {
+            "N_sig": 118,
+            "N_sig_err": 13,
+            "eff": 0.157,
+            "isr_vp_factor": 1.216,
+            "sigma_Born_pb": {
+              "val": 511.0,
+              "stat": 55.0,
+              "syst": 35.0
+            },
+            "syst_uncommon_percent": 5.12
+          },
+          "Dstar_minus": {
+            "N_sig": 158,
+            "N_sig_err": 14,
+            "eff": 0.164,
+            "isr_vp_factor": 1.094,
+            "sigma_Born_pb": {
+              "val": 726.0,
+              "stat": 65.0,
+              "syst": 45.0
+            },
+            "syst_uncommon_percent": 4.3
+          },
+          "sigma_Born_avg_pb": {
+            "val": 596.0,
+            "err_tot": 68.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.596,
+            "err_tot": 0.068
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.3121,
+          "L_int_pb_inv": 492.1,
+          "Dstar_plus": {
+            "N_sig": 1453,
+            "N_sig_err": 43,
+            "eff": 0.156,
+            "isr_vp_factor": 1.068,
+            "sigma_Born_pb": {
+              "val": 661.0,
+              "stat": 20.0,
+              "syst": 33.0
+            },
+            "syst_uncommon_percent": 2.15
+          },
+          "Dstar_minus": {
+            "N_sig": 1496,
+            "N_sig_err": 44,
+            "eff": 0.155,
+            "isr_vp_factor": 1.135,
+            "sigma_Born_pb": {
+              "val": 645.0,
+              "stat": 19.0,
+              "syst": 30.0
+            },
+            "syst_uncommon_percent": 1.49
+          },
+          "sigma_Born_avg_pb": {
+            "val": 651.0,
+            "err_tot": 37.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.651,
+            "err_tot": 0.037
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.3374,
+          "L_int_pb_inv": 501.1,
+          "Dstar_plus": {
+            "N_sig": 1998,
+            "N_sig_err": 49,
+            "eff": 0.169,
+            "isr_vp_factor": 1.034,
+            "sigma_Born_pb": {
+              "val": 854.0,
+              "stat": 21.0,
+              "syst": 43.0
+            },
+            "syst_uncommon_percent": 2.32
+          },
+          "Dstar_minus": {
+            "N_sig": 1980,
+            "N_sig_err": 49,
+            "eff": 0.168,
+            "isr_vp_factor": 1.013,
+            "sigma_Born_pb": {
+              "val": 869.0,
+              "stat": 21.0,
+              "syst": 43.0
+            },
+            "syst_uncommon_percent": 2.07
+          },
+          "sigma_Born_avg_pb": {
+            "val": 861.0,
+            "err_tot": 48.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.861,
+            "err_tot": 0.048
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.3583,
+          "L_int_pb_inv": 543.9,
+          "Dstar_plus": {
+            "N_sig": 2550,
+            "N_sig_err": 55,
+            "eff": 0.183,
+            "isr_vp_factor": 0.999,
+            "sigma_Born_pb": {
+              "val": 958.0,
+              "stat": 21.0,
+              "syst": 49.0
+            },
+            "syst_uncommon_percent": 2.47
+          },
+          "Dstar_minus": {
+            "N_sig": 2555,
+            "N_sig_err": 55,
+            "eff": 0.186,
+            "isr_vp_factor": 1.008,
+            "sigma_Born_pb": {
+              "val": 937.0,
+              "stat": 20.0,
+              "syst": 44.0
+            },
+            "syst_uncommon_percent": 1.52
+          },
+          "sigma_Born_avg_pb": {
+            "val": 945.0,
+            "err_tot": 50.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.945,
+            "err_tot": 0.05
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.3774,
+          "L_int_pb_inv": 522.8,
+          "Dstar_plus": {
+            "N_sig": 2403,
+            "N_sig_err": 53,
+            "eff": 0.181,
+            "isr_vp_factor": 1.007,
+            "sigma_Born_pb": {
+              "val": 946.0,
+              "stat": 21.0,
+              "syst": 49.0
+            },
+            "syst_uncommon_percent": 2.68
+          },
+          "Dstar_minus": {
+            "N_sig": 2507,
+            "N_sig_err": 54,
+            "eff": 0.179,
+            "isr_vp_factor": 0.999,
+            "sigma_Born_pb": {
+              "val": 1001.0,
+              "stat": 21.0,
+              "syst": 51.0
+            },
+            "syst_uncommon_percent": 2.33
+          },
+          "sigma_Born_avg_pb": {
+            "val": 973.0,
+            "err_tot": 54.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.973,
+            "err_tot": 0.054
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.3874,
+          "L_int_pb_inv": 55.6,
+          "Dstar_plus": {
+            "N_sig": 323,
+            "N_sig_err": 19,
+            "eff": 0.195,
+            "isr_vp_factor": 0.947,
+            "sigma_Born_pb": {
+              "val": 1180.0,
+              "stat": 70.0,
+              "syst": 63.0
+            },
+            "syst_uncommon_percent": 2.84
+          },
+          "Dstar_minus": {
+            "N_sig": 259,
+            "N_sig_err": 18,
+            "eff": 0.19,
+            "isr_vp_factor": 1.058,
+            "sigma_Born_pb": {
+              "val": 868.0,
+              "stat": 59.0,
+              "syst": 43.0
+            },
+            "syst_uncommon_percent": 2.16
+          },
+          "sigma_Born_avg_pb": {
+            "val": 969.0,
+            "err_tot": 76.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.969,
+            "err_tot": 0.076
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.3964,
+          "L_int_pb_inv": 505.0,
+          "Dstar_plus": {
+            "N_sig": 2462,
+            "N_sig_err": 53,
+            "eff": 0.185,
+            "isr_vp_factor": 1.03,
+            "sigma_Born_pb": {
+              "val": 959.0,
+              "stat": 21.0,
+              "syst": 46.0
+            },
+            "syst_uncommon_percent": 1.69
+          },
+          "Dstar_minus": {
+            "N_sig": 2403,
+            "N_sig_err": 53,
+            "eff": 0.188,
+            "isr_vp_factor": 0.997,
+            "sigma_Born_pb": {
+              "val": 951.0,
+              "stat": 21.0,
+              "syst": 50.0
+            },
+            "syst_uncommon_percent": 2.67
+          },
+          "sigma_Born_avg_pb": {
+            "val": 956.0,
+            "err_tot": 52.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.956,
+            "err_tot": 0.052
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.4156,
+          "L_int_pb_inv": 1090.7,
+          "Dstar_plus": {
+            "N_sig": 4963,
+            "N_sig_err": 76,
+            "eff": 0.193,
+            "isr_vp_factor": 1.044,
+            "sigma_Born_pb": {
+              "val": 845.0,
+              "stat": 13.0,
+              "syst": 40.0
+            },
+            "syst_uncommon_percent": 1.53
+          },
+          "Dstar_minus": {
+            "N_sig": 4963,
+            "N_sig_err": 76,
+            "eff": 0.193,
+            "isr_vp_factor": 1.06,
+            "sigma_Born_pb": {
+              "val": 833.0,
+              "stat": 13.0,
+              "syst": 40.0
+            },
+            "syst_uncommon_percent": 1.78
+          },
+          "sigma_Born_avg_pb": {
+            "val": 839.0,
+            "err_tot": 42.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.839,
+            "err_tot": 0.042
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.4362,
+          "L_int_pb_inv": 568.1,
+          "Dstar_plus": {
+            "N_sig": 2211,
+            "N_sig_err": 52,
+            "eff": 0.189,
+            "isr_vp_factor": 1.119,
+            "sigma_Born_pb": {
+              "val": 690.0,
+              "stat": 16.0,
+              "syst": 34.0
+            },
+            "syst_uncommon_percent": 1.94
+          },
+          "Dstar_minus": {
+            "N_sig": 2397,
+            "N_sig_err": 54,
+            "eff": 0.192,
+            "isr_vp_factor": 1.082,
+            "sigma_Born_pb": {
+              "val": 759.0,
+              "stat": 17.0,
+              "syst": 36.0
+            },
+            "syst_uncommon_percent": 1.6
+          },
+          "sigma_Born_avg_pb": {
+            "val": 721.0,
+            "err_tot": 39.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.721,
+            "err_tot": 0.039
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.4671,
+          "L_int_pb_inv": 111.1,
+          "Dstar_plus": {
+            "N_sig": 327,
+            "N_sig_err": 20,
+            "eff": 0.188,
+            "isr_vp_factor": 1.261,
+            "sigma_Born_pb": {
+              "val": 465.0,
+              "stat": 29.0,
+              "syst": 25.0
+            },
+            "syst_uncommon_percent": 2.97
+          },
+          "Dstar_minus": {
+            "N_sig": 333,
+            "N_sig_err": 21,
+            "eff": 0.188,
+            "isr_vp_factor": 1.288,
+            "sigma_Born_pb": {
+              "val": 463.0,
+              "stat": 29.0,
+              "syst": 23.0
+            },
+            "syst_uncommon_percent": 2.04
+          },
+          "sigma_Born_avg_pb": {
+            "val": 464.0,
+            "err_tot": 35.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.464,
+            "err_tot": 0.035
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.5271,
+          "L_int_pb_inv": 112.1,
+          "Dstar_plus": {
+            "N_sig": 280,
+            "N_sig_err": 19,
+            "eff": 0.191,
+            "isr_vp_factor": 1.246,
+            "sigma_Born_pb": {
+              "val": 394.0,
+              "stat": 27.0,
+              "syst": 22.0
+            },
+            "syst_uncommon_percent": 3.24
+          },
+          "Dstar_minus": {
+            "N_sig": 302,
+            "N_sig_err": 20,
+            "eff": 0.198,
+            "isr_vp_factor": 1.192,
+            "sigma_Born_pb": {
+              "val": 428.0,
+              "stat": 28.0,
+              "syst": 24.0
+            },
+            "syst_uncommon_percent": 3.2
+          },
+          "sigma_Born_avg_pb": {
+            "val": 410.0,
+            "err_tot": 34.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.41,
+            "err_tot": 0.034
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.5745,
+          "L_int_pb_inv": 48.9,
+          "Dstar_plus": {
+            "N_sig": 145,
+            "N_sig_err": 13,
+            "eff": 0.206,
+            "isr_vp_factor": 1.13,
+            "sigma_Born_pb": {
+              "val": 475.0,
+              "stat": 44.0,
+              "syst": 24.0
+            },
+            "syst_uncommon_percent": 2.31
+          },
+          "Dstar_minus": {
+            "N_sig": 145,
+            "N_sig_err": 13,
+            "eff": 0.201,
+            "isr_vp_factor": 1.192,
+            "sigma_Born_pb": {
+              "val": 462.0,
+              "stat": 42.0,
+              "syst": 32.0
+            },
+            "syst_uncommon_percent": 5.31
+          },
+          "sigma_Born_avg_pb": {
+            "val": 469.0,
+            "err_tot": 47.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.469,
+            "err_tot": 0.047
+          }
+        },
+        {
+          "sqrt_s_GeV": 4.5995,
+          "L_int_pb_inv": 586.9,
+          "Dstar_plus": {
+            "N_sig": 1479,
+            "N_sig_err": 43,
+            "eff": 0.204,
+            "isr_vp_factor": 1.238,
+            "sigma_Born_pb": {
+              "val": 373.0,
+              "stat": 11.0,
+              "syst": 18.0
+            },
+            "syst_uncommon_percent": 1.42
+          },
+          "Dstar_minus": {
+            "N_sig": 1473,
+            "N_sig_err": 43,
+            "eff": 0.202,
+            "isr_vp_factor": 1.219,
+            "sigma_Born_pb": {
+              "val": 381.0,
+              "stat": 11.0,
+              "syst": 18.0
+            },
+            "syst_uncommon_percent": 1.66
+          },
+          "sigma_Born_avg_pb": {
+            "val": 377.0,
+            "err_tot": 21.0
+          },
+          "sigma_Born_avg_nb": {
+            "val": 0.377,
+            "err_tot": 0.021
+          }
+        }
+      ]
+    },
+    "2402.03057": {
+      "arxiv_id": "2402.03057v3",
+      "source_url": "https://arxiv.org/abs/2402.03057",
+      "eprint_source_file": "paper.tex",
+      "authors": [
+        "Leon von Detten",
+        "Vadim Baru",
+        "Christoph Hanhart",
+        "Qian Wang",
+        "Daniel Winney",
+        "Qiang Zhao"
+      ],
+      "title": "How many vector charmonium(-like) states sit in the energy range from 4.2 to 4.35 GeV?",
+      "journal_ref": "Phys. Rev. D 109, 116002 (2024)",
+      "fit_range_GeV": [
+        4.2,
+        4.35
+      ],
+      "Y4230_pole_MeV": {
+        "Re_sqrt_s": 4227.0,
+        "Re_err": 4.0,
+        "Gamma_pole": 50.0,
+        "Gamma_err_plus": 8.0,
+        "Gamma_err_minus": 2.0,
+        "interpretation": "D_1(2420) Dbar molecular state interfering with conventional psi(4160) (4191, 70 MeV); notes that dips in e+e- -> D* Dbar* and Ds* Dbars* are consistent with interference from a D_1 Dbar molecular Y(4230) whose direct coupling to two-body open charm is smaller than vector charmonia."
+      },
+      "BESIII_Jpsipipi_BW_reference_MeV": {
+        "M_Y4230": 4221.4,
+        "M_stat": 1.5,
+        "M_syst": 2.0,
+        "Gamma_Y4230": 41.8,
+        "Gamma_stat": 2.9,
+        "Gamma_syst": 2.7
+      }
+    },
+    "2610.24634": {
+      "arxiv_id": "2610.24634v2",
+      "source_url": "https://arxiv.org/abs/2610.24634",
+      "eprint_source_file": "main.arxiv.tex",
+      "authors": [
+        "Cheng-Xi Liu",
+        "Tian-Le Gao",
+        "Cheng-Ping Shen",
+        "Xiang Liu"
+      ],
+      "title": "ISR Reconstruction of Radiative C=+1 Charmonia as the Origin of the Belle--BESIII Line-Shape Puzzle",
+      "caveat_for_DstarDstar": "Partially reconstructed Belle ISR samples (reconstructing one hadron + energetic photon >3 GeV) can admix radiative C=+1 charmonia (e+e- -> gamma_rad R, R -> h1 h2, amplified by L_B / L_ISR ~ 10^4). Section IV explicitly notes that many Belle points in D*+D*- between 4.2 and 4.4 GeV lie above BESIII measurements (overall scale ratio ~1.22 in our nearest-bin audit, vs 7.49% combined common norm error), motivating separate Belle-only and scale-marginalized Belle+BESIII cross-checks."
+    },
+    "hqss_theory_references": {
+      "DeRujula_Georgi_Glashow_1977": "PRL 38, 317 (1977): spin-counting ratio D Dbar : D Dbar*+cc : D* Dbar* = 1 : 4 : 7",
+      "Brodsky_Hiller_1992": "PRD 46, 2141 (1992): relativistic spin-1 electromagnetic form factors (G_C, G_M, G_Q)",
+      "Grozin_Neubert_1997": "PRD 55, 272 (1997): HQET high-energy TL dominance in e+e- -> D*+ D*-",
+      "Voloshin_2006": "hep-ph/0602233: coupled-channel threshold effects at D* Dbar* threshold",
+      "Voloshin_2012": "arXiv:1201.1222 / PRD 85, 034024 (2012): HQSS H x SLB decomposition of P-wave D* Dbar* (Eq. 6) and angular distribution (Eq. 10)",
+      "Li_Voloshin_2013a": "arXiv:1303.2949 / PRD 87, 094033 (2013): pion-exchange partial-wave mixing of (^1P_1, ^5P_1, ^5F_1) near threshold",
+      "Li_Voloshin_2013b": "arXiv:1307.1072 / PRD 88, 034012 (2013): HQSS 3S1 amplitude ratio A_2 = -2 sqrt(5) A_0, A_F = 0 (Eq. 4) and S-wave D_1 Dbar spin decomposition (Eq. 2)"
+    }
+  }
+}
